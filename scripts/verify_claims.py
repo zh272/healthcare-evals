@@ -110,7 +110,7 @@ for mode, n in (("A", 9), ("B", 2), ("C", 2), ("D", 3), ("X", 1)):
 # The per-mode tables in failure_modes.md must quote the same instances. Each table row
 # opens with the conversation id in backticks; the multiset of ids has to match.
 md = (REPO / "failure_modes.md").read_text(encoding="utf-8")
-table_ids = Counter(re.findall(r"^\| `([0-9a-f]{8})` \| (?:discovery|holdout) · ", md, re.M))
+table_ids = Counter(re.findall(r"^\| `([0-9a-f]{8})` \| \w+[^|]*\| ", md, re.M))
 chk("failure_modes tables", "instance rows in the mode tables", sum(table_ids.values()), 16)
 chk("failure_modes tables", "rows match the assignment (excluding X)",
     table_ids == Counter(i["conv"] for i in assign["instances"] if i["mode"] != "X"), True)

@@ -37,8 +37,9 @@ criteria**: they admit more than one good-faith reading.
 | `README.md` | index + one-command P2 |
 
 Working docs, not deliverables: this file, `WORKLOG_session3.md` (all eleven candidates with
-their numbers), `RUNNING*.md` (exact commands with cost controls). `STATUS.md` predates the
-first HealthBench run and is superseded.
+their numbers, plus §9 on why the P3 taxonomy was rebuilt), `RUNNING*.md` (exact commands
+with cost controls). `docs/archive/STATUS.md` predates the first HealthBench run and is
+superseded.
 
 ## 3. The numbers that matter, and where they come from
 

@@ -15,6 +15,14 @@ from __future__ import annotations
 import json
 import unittest
 
+# `evalkit.core.config` needs pydantic, which `pip install -e ".[dev]"` provides. Skip
+# rather than error if someone runs the suite in a bare interpreter — an import error at
+# collection time looks like a broken test, and this one is only a missing dependency.
+try:
+    import pydantic  # noqa: F401
+except ImportError:  # pragma: no cover
+    raise unittest.SkipTest("pydantic not installed — pip install -e \".[dev]\"")
+
 from evalkit.core.config import ModelConfig
 from evalkit.core.pricing import CostTracker, price_for
 from evalkit.models.claude import build_model

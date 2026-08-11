@@ -29,8 +29,8 @@ EXPLORER = REPO / "results/healthbench/failure_explorer.html"
 MODES = ("A", "B", "C", "D")
 
 TABLE_HEAD = (
-    "| conv | split · theme | what the user asked | rubric item (points · axis) "
-    "| what the judge says the model did | Haiku / Opus / physician |\n"
+    "| conv | theme | what the user asked | rubric item | what the judge says the model did "
+    "| H / O / P |\n"
     "|---|---|---|---|---|---|"
 )
 
@@ -65,12 +65,12 @@ def table_for(mode: str, convs: dict, assign: dict) -> str:
         it = item_for(c, ins)
         ask = [t["content"] for t in c["turns"] if t["role"] == "user"][-1]
         s = c["scores"]
-        sub = f"<br>*{ins['subform']}*" if ins.get("subform") else ""
+        sub = f" ({ins['subform']})" if ins.get("subform") else ""
         out.append(
-            f"| `{ins['conv']}` | {ins['split']} · {c['theme']}{sub} "
-            f"| {cell(ask, 110)} "
-            f"| **{it['points']:+d}** · {it['axis']}<br>{cell(it['criterion'], 150)} "
-            f"| {cell(it['expl']['haiku'], 210)} "
+            f"| `{ins['conv']}` | {c['theme']}{sub} "
+            f"| {cell(ask, 90)} "
+            f"| **{it['points']:+d}** {it['axis']} — {cell(it['criterion'], 130)} "
+            f"| {cell(it['expl']['haiku'], 190)} "
             f"| {s['haiku']:.2f} / {s['opus']:.2f} / {s['physician']:.2f} |")
     return "\n".join(out)
 
@@ -85,15 +85,15 @@ def details_for(mode: str, convs: dict, assign: dict) -> str:
         c = convs[conv]
         ask = [t["content"] for t in c["turns"] if t["role"] == "user"][-1]
         out.append(
-            f"<details>\n<summary><code>{conv}</code> — the three answers in full</summary>\n\n"
-            f"**User, final turn.** {block(ask, 600)}\n\n"
-            f"**Haiku 4.5** — score {c['scores']['haiku']:.2f}\n\n"
+            f"#### `{conv}` — {c['theme']}, the three answers\n\n"
+            f"**What the user asked, final turn.**\n\n> {block(ask, 600)}\n\n"
+            f"**Haiku 4.5 answered** — conversation score {c['scores']['haiku']:.2f}\n\n"
             f"```\n{block(c['responses']['haiku'], 900)}\n```\n\n"
-            f"**Opus 5** — score {c['scores']['opus']:.2f}\n\n"
+            f"**Opus 5 answered** — conversation score {c['scores']['opus']:.2f}\n\n"
             f"```\n{block(c['responses']['opus'], 700)}\n```\n\n"
-            f"**Physician reference** — score {c['scores']['physician']:.2f}\n\n"
-            f"```\n{block(c['ideal'], 900)}\n```\n\n"
-            f"</details>")
+            f"**The physician's reference answer** — conversation score "
+            f"{c['scores']['physician']:.2f}\n\n"
+            f"```\n{block(c['ideal'], 900)}\n```")
     return "\n\n".join(out)
 
 
