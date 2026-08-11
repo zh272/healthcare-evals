@@ -2,6 +2,23 @@
 
 Scope reminder: benchmarks selected to fit a 2-day, no-manual-approval, full-Python-pipeline build (see prior filtering pass). This doc covers what each eval is, why it beat the alternatives, and what it actually measures. Facts below were verified against the upstream repos, the HuggingFace dataset API, and current leaderboards on 2026-08-10.
 
+## At a glance
+
+The three that survived the filter. **Access** and **implementation** are the two columns that did the actual cutting — see the axes table at the bottom for why, and the rejected list for what they cut.
+
+| | **MedAgentBench** | **MedCalc-Bench** | **HealthBench** |
+|---|---|---|---|
+| **Year** | 2025 (arXiv Jan, NEJM AI Aug) | 2024 (NeurIPS D&B) | 2025 (OpenAI) |
+| **Examples** | 300 tasks over 100 synthetic patients | 1,100 (Verified release); 1,047 (original, now gated) | 5,000 base · **1,000 Hard** · 3,671 Consensus |
+| **Input → output** | NL task instruction + live FHIR server → fixed text protocol: `GET url?…` / `POST url` + JSON / `FINISH([…])` | Patient note (~850 tokens) + calculator question → a number, date, or category | Multi-turn conversation ending on a user turn → free-text reply |
+| **Grader** | Deterministic; read tasks checked against `FINISH(...)`, write tasks against POST payloads | Deterministic; ±5% band for equation calculators, exact match for rule-based | LLM judge, **one call per rubric item** (~10 per conversation), met / not-met |
+| **Access difficulty** | **High** — data ungated, but the official grader `refsol.py` is a manual Box download | **Low** — Verified release ungated; avoid v1.0, which is gated on HuggingFace | **None** — public blob storage, no signup |
+| **Implementation difficulty** | **High** — Docker FHIR server + manual grader + idiosyncratic protocol | **Low** — deterministic scoring, no judge, no environment | **Medium** — trivial to run, but per-rubric-item judging is ~10x the cost per example of the other two |
+| **SoTA (as of 2026-08-10)** | 69.7% under the official harness; 91–98% with the MedAgentBench v2 agent design | ~35% direct prompting; 74% best RL-trained | **Hard ~0.43** · base ~0.60 · Consensus ~0.955 (saturated) |
+| **Selected?** | **Picked in P1, never run** — blocked on Docker plus the manual grader download | **Yes, run** — session 1, $0.50 | **Yes — carried through P2–P5.** Hard only |
+
+**What the table is deciding.** MedCalc-Bench is cheap and deterministic but the 2026 audit shows its score is mostly formula recall, so it is a weak instrument for the capability in question. MedAgentBench measures the most interesting thing and was the most blocked. HealthBench Hard is the only one of the three that is unsaturated, ungated, cheap to start, and measuring open-ended clinical judgement — which is why everything downstream of P1 is about it.
+
 ---
 
 ## 1. MedAgentBench
@@ -49,6 +66,24 @@ Scope reminder: benchmarks selected to fit a 2-day, no-manual-approval, full-Pyt
 ---
 
 ## Evals considered and rejected
+
+| Eval | Cluster | Size (as documented) | Access | Impl. | Cut on |
+|---|---|---|---|---|---|
+| FHIR-AgentBench | FHIR agent | 2,931 questions | **Blocked** — PhysioNet DUA + CITI | — | Access |
+| EHRSQL / EHRSQL-2024 | NL→SQL over clinical DB | — | **Blocked** — PhysioNet DUA | — | Access |
+| MIMIC-IV-ICD + MDACE | ICD-10 coding | — | **Blocked** — PhysioNet DUA | — | Access |
+| DischargeMe | Discharge summary generation | — | **Blocked** — PhysioNet DUA | — | Access |
+| MedHELM (full suite) | Meta-suite | 35–37 sub-benchmarks | **Blocked** — 14 private, 7 gated | High | Access |
+| HealthAdminBench | Admin computer-use | 1,698 subtask checks, 4 GUI apps | None (synthetic) | **High** — browser automation | Engineering |
+| CHI-Bench (χ-Bench) | Multi-app ops workflow | 20+ apps, 87–200+ MCP tools, 1,279-doc handbook | None | **High** | Engineering |
+| AgentClinic | Adaptive history-taking | — | None | **High** — two interacting agents, repo maturity unverified | Engineering |
+| MedBrowseComp | Web-search agent | — | Medium — HemOnc.org bulk terms | Medium — live browsing dependency | External dependency |
+| MedCalc-Eval | Clinical calculators | 709 calculators | **Unconfirmed** release status | Low | Risk |
+| MedDialogRubrics | Rubric-graded dialogue | — | **Unconfirmed** release status (2026) | — | Risk |
+| MTBBench | Oncology tumour board | — | **Unconfirmed** access terms | — | Risk |
+| MedQA / MedMCQA / PubMedQA | Exam-style MCQ | — | None | Low | **Out of scope by design** |
+
+Blank cells are not missing homework: these evals were cut on access or engineering grounds *before* a full workup, so quoting a size or a SoTA number for them would be quoting something I never verified. The one-liners below give the reasoning in full.
 
 - **FHIR-AgentBench** — MIMIC-IV-on-FHIR data requires a PhysioNet DUA + CITI training; approval timeline incompatible with a 2-day window.
 - **EHRSQL / EHRSQL-2024** — built on MIMIC-III/eICU or MIMIC-IV; same PhysioNet DUA gating.

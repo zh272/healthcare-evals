@@ -160,6 +160,25 @@ was self-preference by the Haiku judge, and it is **withdrawn**.
 
 # 2. The improvement: k=3 self-consistency judging
 
+> **The conclusion, up front.** I judged every rubric item three times instead of once and
+> took the majority verdict. Measured against item-level discrimination — the eval's ability
+> to separate Opus 5 from Haiku 4.5 — **the vote is a null: −0.0038, t = −0.33, 9 of 266
+> items changed.** It did not make the eval better.
+>
+> **The reason it could not have worked is the actual result of this section.** A majority
+> vote can only repair a judge that disagrees *with itself*. But 73% of the disagreement
+> between two judges is between judges that are each perfectly self-consistent — they answer
+> identically three times running and still reach opposite verdicts. A third, independent
+> judge is at chance on exactly those items (49 vs 43, p = 0.60), which rules out "one judge
+> is simply weaker." What is left is **the criteria**: they admit more than one good-faith
+> reading, and no amount of re-sampling the judge will fix a question that has two defensible
+> answers.
+>
+> **The methodological finding worth more than the intervention:** published-vs-k=3 alone
+> shows D rising 0.0865 → 0.1053, a 22% gain. All of it is the temperature change that k=3
+> requires, and even that is not significant. The free control arm in §2.2 is the only reason
+> this was not written up as a success.
+
 ## 2.1 Why this intervention
 
 §1.4 and §1.5 say the grader is the loudest source of error. The textbook remedy for a
@@ -385,6 +404,32 @@ An API key is needed only for §3.4. Everything in §3.2 and §3.3 is free.
 ```bash
 python3 scripts/k3_acceptance.py
 ```
+
+**What it does, and why it costs nothing.** The expensive part of this eval is asking a
+judge model whether a response meets a rubric item. Those calls were made once, during the
+paid run in §3.4, and **every verdict was written to disk** — `raw_results.jsonl` inside each
+run directory under `results/healthbench/`, all of it checked into this repository. For the
+k=3 arm the grader serialises the *ordered per-sample verdicts*, not just the majority, which
+is what makes the temperature control in §2.2 recoverable for free.
+
+So this command makes no model calls at all. It reads stored verdicts and does arithmetic:
+
+1. Loads three sets of verdicts for the same 266 rubric items — the published k=1/T=0 run,
+   sample 0 of the k=3 run (the k=1/T=1 control), and the k=3 majority.
+2. Computes `D = P(pass | opus-5) − P(pass | haiku-4-5)` per item in each arm, with polarity
+   folded in, then the paired per-item deltas between arms.
+3. Cross-tabulates two-judge disagreement against within-judge k=3 instability — the 67/92
+   split that shows most disagreement is systematic rather than noise.
+
+The consequence worth stating plainly: **anyone can check every headline number in this
+document without an API key, a budget, or a network connection.** `scripts/verify_claims.py`
+does exactly that for all 44 quoted figures.
+
+Re-running §3.4 on *this* machine is also free, because every judge call is cached in
+`data/response_cache.sqlite` — but that cache is deliberately **not** in the repository
+(11 MB of one machine's raw API responses, alongside the benchmark data that has its own
+download command), so on a fresh clone §3.4 costs the full $16.45. The checked-in verdicts are what make the analysis reproducible; the
+cache only makes the *re-generation* free, and only here.
 
 Expected output (abridged; full JSON at `results/healthbench/k3_acceptance.json`):
 

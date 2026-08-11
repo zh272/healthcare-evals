@@ -52,6 +52,17 @@ confidence that base supports.
 
 ---
 
+**A note on reading Modes 1 and 2.** They are presented separately and I flag in the
+limitations section that they may not be. That is deliberate, not indecision. Splitting them
+is the falsifiable claim — it asserts two different mechanisms and supplies a decision rule
+that predicts which one a new failure belongs to (*did the user ask for an artefact?*).
+Merging them asserts less and cannot be wrong. Presenting the split, stating the rule, and
+naming the evidence that would collapse it is the version of this document that can be
+checked. If you read the two mode sections and conclude they are one mode, the document has
+told you exactly what to look at to settle it.
+
+---
+
 ## Mode 1 — Scaffolded emptiness: the model delivers the container, not the contents
 
 **When the user asks for a structured artefact, the model treats the request as a

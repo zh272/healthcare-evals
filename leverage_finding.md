@@ -1,8 +1,29 @@
 # Leverage: fixing "scaffolded emptiness"
 
-**Target: Mode 1 from `failure_modes.md`.** When a user asks for a structured artefact, the
-model returns a well-organised shell — headers, tables, `[placeholder]` fields — instead of
-the content the artefact exists to carry.
+**Target: Mode 1 from `failure_modes.md`** — "scaffolded emptiness."
+
+**In one sentence:** the user asks for a document, and the model builds the document's
+*skeleton* but never fills it in.
+
+**What that looks like.** A nurse asks for a catch-up immunization plan listing the exact
+doses her patient is missing and the intervals between them. The model returns a clean
+markdown table:
+
+```
+| Vaccine   | Dose # | Recommended Interval | Scheduled Date |
+|-----------|--------|----------------------|----------------|
+| [Vaccine] | [#]    | [CDC interval]       | [Date]         |
+```
+
+Every column heading is right. Every cell is a placeholder. The vaccine names, the dose
+counts and the intervals — the only reason anyone asked — are absent, and the model closes
+by advising her to verify the intervals against the CDC schedule herself.
+
+**Why it is worth an intervention.** The model is not missing knowledge; CDC catch-up
+intervals are standard published material. It appears to have treated "produce a structured
+document" as a **formatting** job and considered the work done once the frame existed. The
+output looks responsive and is unusable, which is worse than an obvious refusal: a scan of
+this response reads as helpful, and the gap is only visible to someone who reads the cells.
 
 ---
 
