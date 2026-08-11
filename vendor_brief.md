@@ -45,6 +45,26 @@ An item that two SMEs grade differently is worth zero to us regardless of how go
 clinical content is. Please brief writers on this directly; it is the opposite of the usual
 "more coverage" instinct.
 
+### Why we are buying items rather than scaling a grader
+
+Worth stating plainly, because it is not the usual reason for a commission like this. We
+built and measured a grader improvement first — judging every criterion three times and
+taking the majority vote, which is the textbook repair for a noisy grader. **It was a null:**
+it moved the eval's ability to separate a strong model from a weak one by −0.0038 (t = −0.33,
+9 of 266 items). We are not scaling it, because there is nothing there to scale.
+
+What the same experiment established is why it could not have worked. A majority vote repairs
+a grader that disagrees *with itself*. But 73% of the disagreement between two judges is
+between judges that are each perfectly self-consistent, and a third independent judge is at
+chance on exactly those contested items — so it is not that one judge is weaker. What is left
+is the criteria: they admit more than one good-faith reading, and no amount of re-sampling a
+grader fixes a question with two defensible answers.
+
+That is the finding this commission acts on. The defect is upstream of any grader, in how the
+criteria are written, and the only place to fix it is at the point the criteria are written.
+Hence: new items, drafted to the rules in §2.1, accepted on agreement. Full working in
+`claude_run_eval_improvement.md` §2.4–2.5 of the repository this brief comes from.
+
 ---
 
 ## 2. Task specification

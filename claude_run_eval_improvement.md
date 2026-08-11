@@ -382,6 +382,14 @@ the arithmetic and not in the grader's stability.** They are in what the criteri
 and how unambiguously they ask it. That conclusion is worth more than an improvement I
 could not defend.
 
+**What this leaves to scale.** The brief for this project assumes P2 hands P5 an improved
+eval to extend to 200 items. It does not, because the improvement is a null and scaling a
+null buys nothing. What P2 hands forward is the *diagnosis*, and `vendor_brief.md`
+commissions against that instead: 200 new items whose criteria are drafted to rules derived
+from what makes criteria ambiguous — the strongest being that "Fails to…" phrasing is 3.2x
+over-represented among the criteria two judges split on (`scripts/criterion_phrasing.py`).
+The substitution is deliberate and is argued in `vendor_brief.md` §1.
+
 ---
 
 # 3. How to run it
