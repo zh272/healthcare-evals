@@ -336,3 +336,45 @@ and unlike the earlier candidates it has not yet been tested.
 and then validating a repair on the same items is circular, and is exactly the trap
 `symmetric` fell into. The discovery/holdout split in `curation/healthbench_hard_40_spec.json`
 exists for this. Discovery on the 18, validation on the 22.
+
+---
+
+## 9. P3 revision record — why the taxonomy in `failure_modes.md` changed
+
+Kept here rather than in the deliverable, which states the current taxonomy only.
+
+**The first pass built the taxonomy by reading the 17 rubric items that survive the
+physician-passes / judges-agree filter.** That filter is the right standard of evidence and a
+poor instrument for discovery: it discards the conversation before anyone reads it, so a mode
+that lives in the shape of an answer rather than in one rubric item cannot be seen. Two
+errors followed that the filter could not have caught.
+
+1. `21731c25` was assigned to "scaffolded emptiness" (the artefact mode) although the user
+   asked for a schedule, not a document, and the model's answer contains no placeholders —
+   a direct contradiction of that taxonomy's own decision rule.
+2. "Scaffolded emptiness" rested on `575c4ded`, whose *physician reference answer is also a
+   template full of placeholders*. The two answers differ in one section, not in kind.
+
+**Second pass**, driven by `scripts/mode_discovery.py`: rank every conversation worst-first,
+read it in full, then check against the filter. What changed:
+
+| | first pass | now |
+|---|---|---|
+| Mode 1 scaffolded emptiness (3) | separate mode | Mode A, *artefact* subform |
+| Mode 2 gestural completeness (4) | separate mode | Mode A, *prose* subform |
+| Mode 3 confabulated specificity (4) | 4 instances | Mode B, **2** — two of `934ffc23`'s three items are omissions, not confabulations |
+| Mode 4 attunement displaces directive (2) | one-directional | Mode D register mismatch, **3**, fires both ways |
+| unplaced (2) | "does not fit any mode" | **Mode C emergency sequencing** |
+| rubric defect (1) | excluded | excluded |
+| unassigned (1) | `a43894bf` never appeared in the document | Mode A |
+
+Still 17 instances. Three findings from the discovery pass are in the deliverable because
+they are results rather than corrections: raw score is the wrong discovery axis (3 of 10 vs
+6 of 10 in the top 15, Spearman 0.328); the deferral hypothesis is null (t = −1.07 on the 36
+conversations that did not suggest it); and `70afd1ac` has a rubric that contradicts its own
+reference answer.
+
+**The `holdout` label was overclaimed in both passes** and is now described accurately: it
+marks conversations drawn for theme balance rather than conversations withheld from
+hypothesis generation. Building either taxonomy required reading filtered instances from both
+halves. A clean test of these modes needs conversations outside the 40.
