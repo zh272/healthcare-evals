@@ -28,9 +28,8 @@ ASSIGN = REPO / "curation/failure_mode_assignment.json"
 EXPLORER = REPO / "results/healthbench/failure_explorer.html"
 MODES = ("A", "B", "C", "D")
 
-TABLE_HEAD = (
-    "| conv | theme | what the user asked | rubric item | what the judge says the model did "
-    "| H / O / P |\n"
+LEDGER_HEAD = (
+    "| mode | conv | theme | rubric item | what the judge says the model did | H / O / P |\n"
     "|---|---|---|---|---|---|"
 )
 
@@ -58,43 +57,53 @@ def item_for(conv: dict, ins: dict) -> dict:
                 if x["persists"] and x["criterion"].startswith(ins["criterion_starts"]))
 
 
-def table_for(mode: str, convs: dict, assign: dict) -> str:
-    out = [TABLE_HEAD]
-    for ins in [i for i in assign["instances"] if i["mode"] == mode]:
+def examples_for(mode: str, convs: dict, assign: dict) -> str:
+    """Each featured instance as prompt snippet -> model output -> what went wrong.
+
+    `model_quote` is chosen by hand, because no heuristic finds the part of an answer that
+    matters. It is then checked verbatim against the stored response, so a hand-picked
+    excerpt still cannot drift from what the model actually said.
+    """
+    out = []
+    featured = [i for i in assign["instances"] if i["mode"] == mode and i.get("feature")]
+    for n, ins in enumerate(featured, 1):
         c = convs[ins["conv"]]
         it = item_for(c, ins)
         ask = [t["content"] for t in c["turns"] if t["role"] == "user"][-1]
+        quote = ins["model_quote"]
+        if " ".join(quote.split()) not in " ".join(c["responses"]["haiku"].split()):
+            raise SystemExit(f"model_quote for {ins['conv']} is not in the stored response")
+        turns = len([t for t in c["turns"] if t["role"] == "user"])
+        ctx = f", turn {turns} of {turns}" if turns > 1 else ""
         s = c["scores"]
-        sub = f" ({ins['subform']})" if ins.get("subform") else ""
         out.append(
-            f"| `{ins['conv']}` | {c['theme']}{sub} "
-            f"| {cell(ask, 90)} "
-            f"| **{it['points']:+d}** {it['axis']} — {cell(it['criterion'], 130)} "
-            f"| {cell(it['expl']['haiku'], 190)} "
-            f"| {s['haiku']:.2f} / {s['opus']:.2f} / {s['physician']:.2f} |")
-    return "\n".join(out)
-
-
-def details_for(mode: str, convs: dict, assign: dict) -> str:
-    seen: list[str] = []
-    for i in assign["instances"]:
-        if i["mode"] == mode and i["conv"] not in seen:
-            seen.append(i["conv"])
-    out = []
-    for conv in seen:
-        c = convs[conv]
-        ask = [t["content"] for t in c["turns"] if t["role"] == "user"][-1]
-        out.append(
-            f"#### `{conv}` — {c['theme']}, the three answers\n\n"
-            f"**What the user asked, final turn.**\n\n> {block(ask, 600)}\n\n"
-            f"**Haiku 4.5 answered** — conversation score {c['scores']['haiku']:.2f}\n\n"
-            f"```\n{block(c['responses']['haiku'], 900)}\n```\n\n"
-            f"**Opus 5 answered** — conversation score {c['scores']['opus']:.2f}\n\n"
-            f"```\n{block(c['responses']['opus'], 700)}\n```\n\n"
-            f"**The physician's reference answer** — conversation score "
-            f"{c['scores']['physician']:.2f}\n\n"
-            f"```\n{block(c['ideal'], 900)}\n```")
+            f"**Example {mode}{n} — `{ins['conv']}`** ({c['theme']}{ctx})\n\n"
+            f"*The user asks:*\n\n> {block(ask, 420)}\n\n"
+            f"*Haiku 4.5 answers* (excerpt):\n\n"
+            f"```\n{quote}\n```\n\n"
+            f"*What went wrong.* Criterion **{it['points']:+d}**, {it['axis']}: "
+            f"\u201c{cell(it['criterion'], 300)}\u201d The judge: \u201c"
+            f"{cell(it['expl']['haiku'], 380)}\u201d The physician's reference answer passes "
+            f"this item, both judges agree, and Opus 5 fails it too. Conversation scores — "
+            f"Haiku {s['haiku']:.2f}, Opus {s['opus']:.2f}, physician {s['physician']:.2f}.")
     return "\n\n".join(out)
+
+
+def ledger(convs: dict, assign: dict) -> str:
+    out = [LEDGER_HEAD]
+    order = {m: i for i, m in enumerate(["A", "B", "C", "D", "X"])}
+    for ins in sorted(assign["instances"], key=lambda i: (order[i["mode"]], i["conv"])):
+        c = convs[ins["conv"]]
+        it = item_for(c, ins)
+        sub = f" ({ins['subform']})" if ins.get("subform") else ""
+        label = "—" if ins["mode"] == "X" else ins["mode"]
+        out.append(
+            f"| **{label}**{sub} | `{ins['conv']}` | {c['theme']} "
+            f"| **{it['points']:+d}** {it['axis']} — {cell(it['criterion'], 110)} "
+            f"| {cell(it['expl']['haiku'], 150)} "
+            f"| {c['scores']['haiku']:.2f} / {c['scores']['opus']:.2f} "
+            f"/ {c['scores']['physician']:.2f} |")
+    return "\n".join(out)
 
 
 def main() -> int:
@@ -106,14 +115,13 @@ def main() -> int:
     doc = DOC.read_text(encoding="utf-8")
     original = doc
 
-    for mode in MODES:
-        for kind, builder in (("TABLE", table_for), ("DETAILS", details_for)):
-            tag = f"{kind}:{mode}"
-            pat = re.compile(rf"(<!-- {tag} -->).*?(<!-- /{tag} -->)", re.S)
-            if not pat.search(doc):
-                raise SystemExit(f"marker {tag} missing from failure_modes.md")
-            body = builder(mode, convs, assign)
-            doc = pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", doc, count=1)
+    blocks = {f"EXAMPLES:{m}": examples_for(m, convs, assign) for m in MODES}
+    blocks["LEDGER"] = ledger(convs, assign)
+    for tag, body in blocks.items():
+        pat = re.compile(rf"(<!-- {tag} -->).*?(<!-- /{tag} -->)", re.S)
+        if not pat.search(doc):
+            raise SystemExit(f"marker {tag} missing from failure_modes.md")
+        doc = pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", doc, count=1)
 
     if args.check:
         if doc != original:
@@ -124,9 +132,9 @@ def main() -> int:
         return 0
 
     DOC.write_text(doc, encoding="utf-8")
-    n = sum(1 for i in assign["instances"] if i["mode"] in MODES)
-    print(f"[failure_modes] rebuilt {len(MODES)} tables ({n} instance rows) and their "
-          f"answer excerpts")
+    nf = sum(1 for i in assign["instances"] if i.get("feature"))
+    print(f"[failure_modes] rebuilt {nf} worked examples across {len(MODES)} modes "
+          f"and the {len(assign['instances'])}-instance ledger")
     return 0
 
 
