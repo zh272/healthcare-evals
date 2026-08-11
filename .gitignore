@@ -6,10 +6,13 @@ __pycache__/
 .DS_Store
 *.sqlite
 
-# Benchmark source data is NOT checked in — it is redistributable only from its own
-# source, and every script that needs it prints the download command. Fetch with:
+# The benchmark source data at the repo root is NOT checked in — it is redistributable
+# only from its own source, and every script that needs it prints the download command:
 #   python3 scripts/download_healthbench.py --subset hard
-data/
+# The leading slash matters. Unanchored `data/` also matched
+# evalkit/benchmarks/medcalcbench/data/calculator_flags.json, which is source, not data,
+# and its absence failed three tests on a fresh clone while passing here.
+/data/
 
 # Everything under results/ IS checked in, deliberately. It is 27 MB with no single file
 # over 5 MB, and it is what makes `python3 scripts/verify_claims.py` and the free

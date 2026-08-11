@@ -1,0 +1,51 @@
+{
+  "source": {
+    "title": "MedCalc-Bench Doesn't Measure What You Think: A Benchmark Audit and the Case for Open-Book Evaluation",
+    "author": "Artus Krohn-Grimberghe",
+    "url": "https://arxiv.org/abs/2603.02222",
+    "retrieved": "2026-08-09",
+    "summary": "Audit of all 55 MedCalc-Bench calculator implementations; 20+ errors found across formula/logic, runtime, threshold and rounding categories. The paper states that several of these propagate to ground-truth labels, and names two explicitly (CCI, APACHE-II)."
+  },
+
+  "_matching": "Entries match on `match` as a case-insensitive substring of the dataset's Calculator Name (the paper reports calculator names, not IDs). Add IDs to flagged_calculator_ids if you prefer to pin them after inspecting the real data.",
+
+  "_tiers": {
+    "ground_truth_affected": "Paper explicitly attributes wrong ground-truth LABELS to these. Graded normally but marked flagged=true; the aggregator emits overall_excluding_flagged without them.",
+    "implementation_error": "Audit found a bug in the calculator implementation, but the paper does not confirm it corrupts the shipped labels. Informational only (details.audit_note); NOT excluded from any score."
+  },
+
+  "flagged_calculator_ids": [],
+
+  "ground_truth_affected": [
+    {
+      "match": "charlson",
+      "issue": "Key typo liver_diease -> liver_disease silently zeroes liver-disease points for every patient with liver disease, producing systematically incorrect reference scores.",
+      "confidence": "high — named in the paper as propagating to ground truth"
+    },
+    {
+      "match": "apache",
+      "issue": "Mapping mismatch (severe_organ_failure_or_immunocompromise vs organ_failure_immunocompromise) prevents chronic health points from being applied. Accounted for 10 of 19 confirmed ground-truth errors in the paper's residual-error audit.",
+      "confidence": "high — named in the paper as propagating to ground truth"
+    }
+  ],
+
+  "implementation_errors": [
+    {"match": "ckd-epi",              "category": "logic/formula", "issue": "CKD-EPI 2021 male coefficient 0.7 -> 0.9"},
+    {"match": "meld",                 "category": "logic/formula", "issue": "MELD-Na should be updated to MELD 3.0"},
+    {"match": "homa",                 "category": "logic/formula", "issue": "unit conversion inverted (multiply vs divide)"},
+    {"match": "child-pugh",           "category": "logic/formula", "issue": "bilirubin molecular weight 548.66 -> 584.66"},
+    {"match": "morphine",             "category": "logic/formula", "issue": "MME fentanyl patch factor 0.13 -> 2.4 per CDC 2022"},
+    {"match": "heart score",          "category": "logic/formula", "issue": "atherosclerotic disease logic"},
+    {"match": "sirs",                 "category": "logic/formula", "issue": "missing band neutrophil criterion"},
+    {"match": "sofa",                 "category": "logic/formula", "issue": "FiO2 handling and vasopressor ranges"},
+    {"match": "glasgow coma",         "category": "logic/formula", "issue": "'Not Testable' handling"},
+    {"match": "framingham",           "category": "runtime",       "issue": "argument order mismatch in the unit converter"},
+    {"match": "revised cardiac risk", "category": "runtime",       "issue": "key typo 'ischemetic'"},
+    {"match": "mdrd",                 "category": "runtime",       "issue": "broken file path"},
+    {"match": "curb-65",              "category": "runtime",       "issue": "broken file path; BUN threshold >19 -> >20 mg/dL"},
+    {"match": "glasgow-blatchford",   "category": "threshold",     "issue": "BUN=70 boundary 4 -> 6 points"},
+    {"match": "fib-4",                "category": "threshold",     "issue": "platelet scaling"},
+    {"match": "steroid",              "category": "precision",     "issue": "intermediate rounding"},
+    {"match": "qtc",                  "category": "precision",     "issue": "Framingham QTc display formula (divide vs add)"}
+  ]
+}
