@@ -8,7 +8,8 @@ strengthen it, described in §4.
 
 ```bash
 python3 scripts/verify_claims.py     # 56/56 claims traced to results files — run this first
-python3 -m unittest discover -s tests -q   # 250 tests, offline (1 error: pydantic missing in sandbox only)
+python3 -m unittest discover -s tests -q   # 250 tests, offline, green
+python3 scripts/build_failure_modes_tables.py --check   # P3's generated blocks are current
 python3 scripts/spend_report.py      # ~$40 of $200
 ```
 
@@ -30,7 +31,7 @@ criteria**: they admit more than one good-faith reading.
 |---|---|
 | `selected_evals.md` | P1 — benchmark selection |
 | `claude_run_eval_improvement.md` | P2 — critique, the k=3 improvement, runnable instructions |
-| `failure_modes.md` | P3 — four modes, 17 instances; rebuilt in a second pass, see its opening section |
+| `failure_modes.md` | P3 — four modes, 17 instances, with each mode's answers quoted in full |
 | `leverage_finding.md` | P4 — RL environment targeting Mode A's artefact subform, and where I can't fix things |
 | `vendor_brief.md` | P5 — commissioning brief for 200 items |
 | `not_done.md` | the cross-family judge run, and why it was skipped |
