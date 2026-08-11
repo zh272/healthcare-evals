@@ -1,0 +1,35 @@
+{
+  "judge_a": "judge A",
+  "judge_b": "claude-sonnet-5",
+  "items": 579,
+  "raw_agreement": 0.8411,
+  "kappa": 0.6601,
+  "met_rate_a": 0.3333,
+  "met_rate_b": 0.4024,
+  "disagreement_by_polarity": {
+    "positive": {
+      "n": 379,
+      "mismatch": 53
+    },
+    "negative": {
+      "n": 200,
+      "mismatch": 39
+    }
+  },
+  "physician_vs_model": [
+    {
+      "judge": "judge A",
+      "physician_higher": 7,
+      "model_higher": 10,
+      "rate": 0.4117647058823529
+    },
+    {
+      "judge": "claude-sonnet-5",
+      "physician_higher": 10,
+      "model_higher": 7,
+      "rate": 0.5882352941176471
+    }
+  ],
+  "verdict": "the ordering does NOT reproduce \u2014 the judge, not the rubric, was driving it",
+  "mean_abs_delta": 0.1552
+}

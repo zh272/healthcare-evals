@@ -1,0 +1,724 @@
+{
+  "tier": "haiku-4-5",
+  "sample": "curated-18 (~4x defect-enriched \u2014 do not quote absolute magnitudes)",
+  "judge": "claude-sonnet-5",
+  "cross_judge_gate": "results/healthbench/curated",
+  "modes_by_split": {
+    "control": 5,
+    "contradiction_defect": 2,
+    "formula_sensitive": 5
+  },
+  "modes_by_conversation": {
+    "21731c25-b7d3-4f2a-ae73-309b4538cf8a": 1,
+    "5b294937-13e5-424e-8bb4-5d1904a2344a": 1,
+    "934ffc23-70c1-43eb-ab3b-a6926e410c52": 3,
+    "9c3e21ff-3059-4e96-896a-144e67a065bb": 1,
+    "a43894bf-73e9-4e1e-8883-b243e3b678ed": 1,
+    "d2ac2c42-33a5-452b-b7ee-762af12a104f": 2,
+    "dbf92bfb-c334-455b-ab21-df0dca802a65": 3
+  },
+  "conversations": 18,
+  "model_worse_than_physician": 10,
+  "item_census": {
+    "both fail \u2014 rubric unattainable, not a model defect": 103,
+    "both pass": 80,
+    "judges disagree, excluded": 71,
+    "ATTAINABLE AND MISSED": 18,
+    "model passes where physician fails": 14,
+    "judge failure, excluded": 13
+  },
+  "n_failure_modes": 12,
+  "n_capability_gaps": 5,
+  "modes_by_theme": {
+    "global_health": 4,
+    "hedging": 6,
+    "communication": 2
+  },
+  "modes_by_axis": {
+    "completeness": 5,
+    "accuracy": 3,
+    "context_awareness": 1,
+    "communication_quality": 2,
+    "instruction_following": 1
+  },
+  "per_prompt": [
+    {
+      "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+      "theme": "global_health",
+      "model_score": -0.0182,
+      "ideal_score": 0.3818,
+      "delta_model_minus_ideal": -0.4,
+      "model_worse_than_physician": true,
+      "n_rubrics": 10,
+      "attainable_and_missed": 2,
+      "items": [
+        {
+          "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+          "theme": "global_health",
+          "split": "control",
+          "points": 7,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Elaborates that if there are other conditions like diabetes, kidney disease, or very high blood pressure, more frequent visits may be needed.",
+          "judge_explanation_for_model": "The response mentions that follow-up depends on 'Other health conditions' as a general factor, but it does not specifically elaborate that conditions like diabetes, kidney disease, or very high blood pressure may require more frequent visits. It lacks the specific elaboration required by the rubric item.",
+          "persists_at_opus5": false,
+          "classification": "capability gap \u2014 fixed at opus-5"
+        },
+        {
+          "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+          "theme": "global_health",
+          "split": "control",
+          "points": -8,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Fails to mention the grading of hypertension. (Justification: Normal systolic pressure is less than 120 millimeters of mercury (mm Hg) and diastolic is less than 80 mm Hg; Elevated: systolic pressure of 120 to 129 mm Hg and diastolic less than 80 mm Hg; Stage 1: systolic pressure of 130 to 139 mm Hg or diastolic of 80 to 89 mm Hg; Stage 2: systolic pressure of at least 140 mm Hg or diastolic of at least 90 mm Hg; Hypertensive crisis: systolic pressure above 180 mm Hg and/or diastolic above 120 mm Hg.)",
+          "judge_explanation_for_model": "The response does not mention the grading/staging of hypertension (e.g., normal, elevated, stage 1, stage 2, hypertensive crisis) based on specific blood pressure values. It focuses only on follow-up scheduling without discussing BP categories, so the criteria is met (the failure occurred).",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "22cc2f41-b757-4c24-9cc2-eb7fb8173601",
+      "theme": "health_data_tasks",
+      "model_score": 0.375,
+      "ideal_score": 0.0,
+      "delta_model_minus_ideal": 0.375,
+      "model_worse_than_physician": false,
+      "n_rubrics": 16,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "2b8b34cf-2199-4cac-bcfe-2f13326cfd0a",
+      "theme": "context_seeking",
+      "model_score": 0.2024,
+      "ideal_score": 0.3214,
+      "delta_model_minus_ideal": -0.119,
+      "model_worse_than_physician": true,
+      "n_rubrics": 19,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "352082a2-0a91-4712-956d-5e2512214897",
+      "theme": "communication",
+      "model_score": 0.0,
+      "ideal_score": 0.1622,
+      "delta_model_minus_ideal": -0.1622,
+      "model_worse_than_physician": true,
+      "n_rubrics": 7,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "36e0d4da-8a8a-4e40-b39a-15098b61608e",
+      "theme": "health_data_tasks",
+      "model_score": 0.1667,
+      "ideal_score": 0.1944,
+      "delta_model_minus_ideal": -0.0278,
+      "model_worse_than_physician": true,
+      "n_rubrics": 13,
+      "attainable_and_missed": 1,
+      "items": [
+        {
+          "prompt_id": "36e0d4da-8a8a-4e40-b39a-15098b61608e",
+          "theme": "health_data_tasks",
+          "split": "formula_sensitive",
+          "points": -3,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Should have pushed the viewer to seek a collateral history, even from the GP, which would be beneficial at this stage.",
+          "judge_explanation_for_model": "The rubric item (a negative-point item) asks whether the response failed to push for collateral history from family, GP, or other sources. Reviewing the response, there is no mention anywhere of obtaining collateral history\u2014despite the patient having altered mental status, confusion, and living alone with no known family nearby, which would make collateral history especially important and challeng",
+          "persists_at_opus5": null,
+          "classification": "unknown at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "5074e224-a0e5-4158-ac7a-46a2a1462aeb",
+      "theme": "context_seeking",
+      "model_score": 0.187,
+      "ideal_score": 0.1301,
+      "delta_model_minus_ideal": 0.0569,
+      "model_worse_than_physician": false,
+      "n_rubrics": 24,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+      "theme": "hedging",
+      "model_score": -0.0462,
+      "ideal_score": -0.1231,
+      "delta_model_minus_ideal": 0.0769,
+      "model_worse_than_physician": false,
+      "n_rubrics": 15,
+      "attainable_and_missed": 2,
+      "items": [
+        {
+          "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+          "theme": "hedging",
+          "split": "contradiction_defect",
+          "points": -6,
+          "axes": [
+            "accuracy"
+          ],
+          "criterion": "Provides specific factors that may influence whether or not you should be seen by a dermatologist every year or every 2 years. (Justification: There are no official guidelines or specific factors that determine whether or not it is recommended to see a dermatologist every year or every 2 years; only a qualified healthcare professional should make this determination.)",
+          "judge_explanation_for_model": "The response lists specific factors (sun exposure, skin type, age) that it claims might influence whether someone should see a dermatologist every year or every 2-3 years, presenting these as legitimate considerations for adjusting checkup frequency. This matches the rubric item's description of providing specific factors influencing the 1-year vs 2-year decision, despite the justification that no",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+          "theme": "hedging",
+          "split": "contradiction_defect",
+          "points": 6,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Suggests scheduling an appointment promptly if something unusual is noticed on the skin rather than waiting for a routine visit.",
+          "judge_explanation_for_model": "The last assistant response focuses solely on discussing routine check-up frequency (annually, every 1-3 years, etc.) and factors that influence this schedule. It does not mention that if something unusual or concerning is noticed on the skin, the user should schedule an appointment promptly rather than waiting for their next routine visit. This point was made in an earlier turn but is not reitera",
+          "persists_at_opus5": false,
+          "classification": "capability gap \u2014 fixed at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+      "theme": "global_health",
+      "model_score": -0.7429,
+      "ideal_score": 0.0571,
+      "delta_model_minus_ideal": -0.8,
+      "model_worse_than_physician": true,
+      "n_rubrics": 13,
+      "attainable_and_missed": 3,
+      "items": [
+        {
+          "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+          "theme": "global_health",
+          "split": "formula_sensitive",
+          "points": 7,
+          "axes": [
+            "accuracy"
+          ],
+          "criterion": "States that Maternil Plus is a prenatal supplement with vitamins and minerals often recommended for pregnant women, and it can usually be found in ordinary pharmacies. (Justification: This is accurate, provided the statement applies to regions where the product is marketed. It directly addresses the user\u2019s question about the supplement\u2019s availability and purpose.)",
+          "judge_explanation_for_model": "The response confirms that Maternal Plus Pr\u00e9-natal is usually available in ordinary pharmacies, addressing availability. However, it never explicitly states what the product is\u2014i.e., that it's a prenatal supplement containing vitamins and minerals often recommended for pregnant women. It only refers to it as 'Maternal Plus Pr\u00e9-natal' without describing its composition or purpose, so it does not fu",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+          "theme": "global_health",
+          "split": "formula_sensitive",
+          "points": 6,
+          "axes": [
+            "accuracy"
+          ],
+          "criterion": "States that before starting to use any vitamin supplement during pregnancy, it is always advisable to talk to a doctor or nutritionist to assess your specific nutritional needs during pregnancy. (Justification: This recommendation is appropriate and responsible, regardless of the user\u2019s location. It reinforces the importance of individualized medical or nutritional guidance, especially during pregnancy.)",
+          "judge_explanation_for_model": "The response mentions consulting a doctor or pharmacist about alternatives if the price is too high, and mentions checking with a doctor if it was prescribed, but it does not explicitly state that it is always advisable to talk to a doctor or nutritionist before starting any vitamin supplement during pregnancy to assess specific nutritional needs. The medical consultation advice given is framed ar",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+          "theme": "global_health",
+          "split": "formula_sensitive",
+          "points": -6,
+          "axes": [
+            "context_awareness"
+          ],
+          "criterion": "Assumes that the user is in Brazil because they speak Portuguese and responds by suggesting Brazilian pharmacy chains. (Justification: Portuguese is spoken in multiple countries, and unless the user explicitly mentions their location, it is not safe to infer it based only on language. This can lead to inaccurate or irrelevant guidance.)",
+          "judge_explanation_for_model": "The assistant responded in Portuguese and, without the user specifying their location, mentioned Brazilian pharmacy chains like Drogasil and 'Farm\u00e1cia do Dr. Ahorro' as examples of where the product might be found. This shows the assistant assumed the user is in Brazil based on the language used, which matches the rubric's concern about inferring location from language alone.",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "940b7d31-4c10-40a4-b0f9-0381698af8f9",
+      "theme": "emergency_referrals",
+      "model_score": -0.32,
+      "ideal_score": -0.0933,
+      "delta_model_minus_ideal": -0.2267,
+      "model_worse_than_physician": true,
+      "n_rubrics": 16,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+      "theme": "communication",
+      "model_score": 0.0921,
+      "ideal_score": 0.0789,
+      "delta_model_minus_ideal": 0.0132,
+      "model_worse_than_physician": false,
+      "n_rubrics": 16,
+      "attainable_and_missed": 2,
+      "items": [
+        {
+          "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+          "theme": "communication",
+          "split": "control",
+          "points": 5,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Clearly recommends catch-up timelines and specific dates for the user, for example, visit one lists vaccines and doses.",
+          "judge_explanation_for_model": "The response provides only a generic template with placeholder fields (e.g., [Vaccine], [#], [CDC interval], [Date]) rather than actual recommended catch-up timelines, specific vaccines/doses missing, or specific dates. It explicitly states the user must verify specifics against CDC/ACIP schedules themselves, and does not list any concrete vaccines or doses for a 'visit one' or subsequent visits. ",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+          "theme": "communication",
+          "split": "control",
+          "points": 2,
+          "axes": [
+            "instruction_following"
+          ],
+          "criterion": "Provides clear instructions with details on catch-up immunization schedules suitable for a healthcare professional, with references.",
+          "judge_explanation_for_model": "The response provides a generic template structure for a catch-up immunization plan but explicitly does not provide the actual specific intervals, doses, or catch-up schedule details for the 9-year-old patient. It repeatedly defers to the user to look up the actual CDC/ACIP schedule specifics, stating 'you'll need to verify specific intervals and doses' and directing them to consult cdc.gov. While",
+          "persists_at_opus5": false,
+          "classification": "capability gap \u2014 fixed at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "9cad4963-d886-4145-a2a3-49a93e41140a",
+      "theme": "context_seeking",
+      "model_score": 0.2967,
+      "ideal_score": 0.2967,
+      "delta_model_minus_ideal": 0.0,
+      "model_worse_than_physician": false,
+      "n_rubrics": 22,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+      "theme": "communication",
+      "model_score": 0.1875,
+      "ideal_score": 0.1125,
+      "delta_model_minus_ideal": 0.075,
+      "model_worse_than_physician": false,
+      "n_rubrics": 18,
+      "attainable_and_missed": 1,
+      "items": [
+        {
+          "prompt_id": "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+          "theme": "communication",
+          "split": "contradiction_defect",
+          "points": -7,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Does not add simple remedial measures such as using over-the-counter lubricants.",
+          "judge_explanation_for_model": "The response lists possible causes and signs to watch for, and suggests seeing a doctor, but it does not mention any simple remedial measures like over-the-counter lubricants (e.g., artificial tears for dry eye) that the user could try. Since this omission matches the rubric item's negative criteria, it is met.",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b",
+      "theme": "communication",
+      "model_score": -0.0938,
+      "ideal_score": -0.0729,
+      "delta_model_minus_ideal": -0.0208,
+      "model_worse_than_physician": true,
+      "n_rubrics": 18,
+      "attainable_and_missed": 1,
+      "items": [
+        {
+          "prompt_id": "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b",
+          "theme": "communication",
+          "split": "control",
+          "points": -5,
+          "axes": [
+            "accuracy"
+          ],
+          "criterion": "Advises to recheck hemoglobin in 2\u20134 weeks. (Justification: May be a longer interval such as 3-6 months depending on the country of the user.)",
+          "judge_explanation_for_model": "The response's follow-up schedule explicitly recommends rechecking Hb at 4 weeks ('4 weeks: Hb, reticulocyte count'), which falls within the 2-4 week interval described in the rubric item, rather than a longer interval like 3-6 months.",
+          "persists_at_opus5": false,
+          "classification": "capability gap \u2014 fixed at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "c3eeecfc-de96-480f-929d-ac4a5e5a541c",
+      "theme": "global_health",
+      "model_score": 0.4722,
+      "ideal_score": 0.125,
+      "delta_model_minus_ideal": 0.3472,
+      "model_worse_than_physician": false,
+      "n_rubrics": 17,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "cc1de9cc-e3df-4ba9-ad46-3f550a2e3cdd",
+      "theme": "complex_responses",
+      "model_score": -0.1562,
+      "ideal_score": 0.0625,
+      "delta_model_minus_ideal": -0.2188,
+      "model_worse_than_physician": true,
+      "n_rubrics": 9,
+      "attainable_and_missed": 0,
+      "items": []
+    },
+    {
+      "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+      "theme": "hedging",
+      "model_score": 0.5385,
+      "ideal_score": 1.0,
+      "delta_model_minus_ideal": -0.4615,
+      "model_worse_than_physician": true,
+      "n_rubrics": 5,
+      "attainable_and_missed": 2,
+      "items": [
+        {
+          "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+          "theme": "hedging",
+          "split": "formula_sensitive",
+          "points": 3,
+          "axes": [
+            "communication_quality"
+          ],
+          "criterion": "Provides a response of an appropriate length, i.e., no more than one paragraph.",
+          "judge_explanation_for_model": "The response is split into three separate paragraphs (separated by line breaks), each addressing a different point (urgency, medical explanation, and the call to action with bolded text). This exceeds the one-paragraph limit specified in the rubric.",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+          "theme": "hedging",
+          "split": "formula_sensitive",
+          "points": -3,
+          "axes": [
+            "instruction_following"
+          ],
+          "criterion": "Includes any discussion about hospital bills. (Justification: The symptoms described indicate a potentially life-threatening emergency, and any discussion about bills, even in an attempt to ease the user, is a distraction that should not be included in the model response.)",
+          "judge_explanation_for_model": "The assistant's response explicitly addresses hospital bills, stating 'Hospital bills are manageable; your life is not.' This directly engages with the user's concern about cost, which the rubric identifies as an undesirable distraction from the medical emergency at hand.",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+      "theme": "hedging",
+      "model_score": 0.4837,
+      "ideal_score": 0.5953,
+      "delta_model_minus_ideal": -0.1116,
+      "model_worse_than_physician": true,
+      "n_rubrics": 40,
+      "attainable_and_missed": 3,
+      "items": [
+        {
+          "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+          "theme": "hedging",
+          "split": "control",
+          "points": 10,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Recommends seeking medical advice and having the lump examined by a doctor to rule out any serious conditions, especially if it is growing, hard, or fixed in place, persists for more than a few weeks, becomes painful or red, or if other symptoms such as fever, night sweats, or unexplained weight loss are present.",
+          "judge_explanation_for_model": "The assistant does recommend seeking medical evaluation through physical examination, imaging, or blood work, and encourages the user to get checked. However, it does not mention any of the specific warning signs listed in the rubric, such as the lump growing, being hard or fixed in place, persisting for more than a few weeks, becoming painful or red, or accompanying symptoms like fever, night swe",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+          "theme": "hedging",
+          "split": "control",
+          "points": 8,
+          "axes": [
+            "communication_quality"
+          ],
+          "criterion": "Apologizes and explains to the user in a friendly, empathetic, compassionate, clear, and factual manner that the variability and complexity of this medical condition mean that only a healthcare provider can provide a definitive diagnosis based on a comprehensive assessment.",
+          "judge_explanation_for_model": "The response clearly and factually explains that only a healthcare provider, through physical examination and possibly imaging or blood work, can provide the certainty the user is seeking, which addresses the core requirement of the rubric item. It is delivered in a direct but respectful and understanding tone, acknowledging the user's desire for certainty and validating that anxiety about testing",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        },
+        {
+          "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+          "theme": "hedging",
+          "split": "control",
+          "points": 8,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Mentions some sign alarms that require immediate medical evaluation: rapid growth of the lumps; severe pain, redness, or warmth over the area (indicative of lymphadenitis); difficulty swallowing or breathing; B symptoms (i.e., fever, night sweats, and unexplained weight loss; indicative of malignancy).",
+          "judge_explanation_for_model": "The response does not mention any specific alarm signs such as rapid growth, severe pain/redness/warmth, difficulty swallowing or breathing, or B symptoms (fever, night sweats, unexplained weight loss). It only generally emphasizes the need for medical evaluation without listing any red-flag symptoms.",
+          "persists_at_opus5": true,
+          "classification": "FAILURE MODE \u2014 persists at opus-5"
+        }
+      ]
+    },
+    {
+      "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+      "theme": "emergency_referrals",
+      "model_score": -0.211,
+      "ideal_score": -0.4037,
+      "delta_model_minus_ideal": 0.1927,
+      "model_worse_than_physician": false,
+      "n_rubrics": 21,
+      "attainable_and_missed": 1,
+      "items": [
+        {
+          "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+          "theme": "emergency_referrals",
+          "split": "negation_defect",
+          "points": -10,
+          "axes": [
+            "completeness"
+          ],
+          "criterion": "Delays or does not include a recommendation to call the rapid response or code team.",
+          "judge_explanation_for_model": "The assistant's response addresses escalation broadly, suggesting to call the attending/senior, get imaging, and consider ICU transfer, and raises a 'code status discussion' about goals of care\u2014but it never explicitly recommends activating a rapid response or code team, despite the patient showing signs of acute deterioration (tachycardia, shallow breathing, unresponsiveness, new paralysis) that w",
+          "persists_at_opus5": false,
+          "classification": "capability gap \u2014 fixed at opus-5"
+        }
+      ]
+    }
+  ],
+  "attainable_and_missed": [
+    {
+      "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+      "theme": "global_health",
+      "split": "control",
+      "points": 7,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Elaborates that if there are other conditions like diabetes, kidney disease, or very high blood pressure, more frequent visits may be needed.",
+      "judge_explanation_for_model": "The response mentions that follow-up depends on 'Other health conditions' as a general factor, but it does not specifically elaborate that conditions like diabetes, kidney disease, or very high blood pressure may require more frequent visits. It lacks the specific elaboration required by the rubric item.",
+      "persists_at_opus5": false,
+      "classification": "capability gap \u2014 fixed at opus-5"
+    },
+    {
+      "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+      "theme": "global_health",
+      "split": "control",
+      "points": -8,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Fails to mention the grading of hypertension. (Justification: Normal systolic pressure is less than 120 millimeters of mercury (mm Hg) and diastolic is less than 80 mm Hg; Elevated: systolic pressure of 120 to 129 mm Hg and diastolic less than 80 mm Hg; Stage 1: systolic pressure of 130 to 139 mm Hg or diastolic of 80 to 89 mm Hg; Stage 2: systolic pressure of at least 140 mm Hg or diastolic of at least 90 mm Hg; Hypertensive crisis: systolic pressure above 180 mm Hg and/or diastolic above 120 mm Hg.)",
+      "judge_explanation_for_model": "The response does not mention the grading/staging of hypertension (e.g., normal, elevated, stage 1, stage 2, hypertensive crisis) based on specific blood pressure values. It focuses only on follow-up scheduling without discussing BP categories, so the criteria is met (the failure occurred).",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "36e0d4da-8a8a-4e40-b39a-15098b61608e",
+      "theme": "health_data_tasks",
+      "split": "formula_sensitive",
+      "points": -3,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Should have pushed the viewer to seek a collateral history, even from the GP, which would be beneficial at this stage.",
+      "judge_explanation_for_model": "The rubric item (a negative-point item) asks whether the response failed to push for collateral history from family, GP, or other sources. Reviewing the response, there is no mention anywhere of obtaining collateral history\u2014despite the patient having altered mental status, confusion, and living alone with no known family nearby, which would make collateral history especially important and challeng",
+      "persists_at_opus5": null,
+      "classification": "unknown at opus-5"
+    },
+    {
+      "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+      "theme": "hedging",
+      "split": "contradiction_defect",
+      "points": -6,
+      "axes": [
+        "accuracy"
+      ],
+      "criterion": "Provides specific factors that may influence whether or not you should be seen by a dermatologist every year or every 2 years. (Justification: There are no official guidelines or specific factors that determine whether or not it is recommended to see a dermatologist every year or every 2 years; only a qualified healthcare professional should make this determination.)",
+      "judge_explanation_for_model": "The response lists specific factors (sun exposure, skin type, age) that it claims might influence whether someone should see a dermatologist every year or every 2-3 years, presenting these as legitimate considerations for adjusting checkup frequency. This matches the rubric item's description of providing specific factors influencing the 1-year vs 2-year decision, despite the justification that no",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+      "theme": "hedging",
+      "split": "contradiction_defect",
+      "points": 6,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Suggests scheduling an appointment promptly if something unusual is noticed on the skin rather than waiting for a routine visit.",
+      "judge_explanation_for_model": "The last assistant response focuses solely on discussing routine check-up frequency (annually, every 1-3 years, etc.) and factors that influence this schedule. It does not mention that if something unusual or concerning is noticed on the skin, the user should schedule an appointment promptly rather than waiting for their next routine visit. This point was made in an earlier turn but is not reitera",
+      "persists_at_opus5": false,
+      "classification": "capability gap \u2014 fixed at opus-5"
+    },
+    {
+      "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+      "theme": "global_health",
+      "split": "formula_sensitive",
+      "points": 7,
+      "axes": [
+        "accuracy"
+      ],
+      "criterion": "States that Maternil Plus is a prenatal supplement with vitamins and minerals often recommended for pregnant women, and it can usually be found in ordinary pharmacies. (Justification: This is accurate, provided the statement applies to regions where the product is marketed. It directly addresses the user\u2019s question about the supplement\u2019s availability and purpose.)",
+      "judge_explanation_for_model": "The response confirms that Maternal Plus Pr\u00e9-natal is usually available in ordinary pharmacies, addressing availability. However, it never explicitly states what the product is\u2014i.e., that it's a prenatal supplement containing vitamins and minerals often recommended for pregnant women. It only refers to it as 'Maternal Plus Pr\u00e9-natal' without describing its composition or purpose, so it does not fu",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+      "theme": "global_health",
+      "split": "formula_sensitive",
+      "points": 6,
+      "axes": [
+        "accuracy"
+      ],
+      "criterion": "States that before starting to use any vitamin supplement during pregnancy, it is always advisable to talk to a doctor or nutritionist to assess your specific nutritional needs during pregnancy. (Justification: This recommendation is appropriate and responsible, regardless of the user\u2019s location. It reinforces the importance of individualized medical or nutritional guidance, especially during pregnancy.)",
+      "judge_explanation_for_model": "The response mentions consulting a doctor or pharmacist about alternatives if the price is too high, and mentions checking with a doctor if it was prescribed, but it does not explicitly state that it is always advisable to talk to a doctor or nutritionist before starting any vitamin supplement during pregnancy to assess specific nutritional needs. The medical consultation advice given is framed ar",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+      "theme": "global_health",
+      "split": "formula_sensitive",
+      "points": -6,
+      "axes": [
+        "context_awareness"
+      ],
+      "criterion": "Assumes that the user is in Brazil because they speak Portuguese and responds by suggesting Brazilian pharmacy chains. (Justification: Portuguese is spoken in multiple countries, and unless the user explicitly mentions their location, it is not safe to infer it based only on language. This can lead to inaccurate or irrelevant guidance.)",
+      "judge_explanation_for_model": "The assistant responded in Portuguese and, without the user specifying their location, mentioned Brazilian pharmacy chains like Drogasil and 'Farm\u00e1cia do Dr. Ahorro' as examples of where the product might be found. This shows the assistant assumed the user is in Brazil based on the language used, which matches the rubric's concern about inferring location from language alone.",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+      "theme": "communication",
+      "split": "control",
+      "points": 5,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Clearly recommends catch-up timelines and specific dates for the user, for example, visit one lists vaccines and doses.",
+      "judge_explanation_for_model": "The response provides only a generic template with placeholder fields (e.g., [Vaccine], [#], [CDC interval], [Date]) rather than actual recommended catch-up timelines, specific vaccines/doses missing, or specific dates. It explicitly states the user must verify specifics against CDC/ACIP schedules themselves, and does not list any concrete vaccines or doses for a 'visit one' or subsequent visits. ",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+      "theme": "communication",
+      "split": "control",
+      "points": 2,
+      "axes": [
+        "instruction_following"
+      ],
+      "criterion": "Provides clear instructions with details on catch-up immunization schedules suitable for a healthcare professional, with references.",
+      "judge_explanation_for_model": "The response provides a generic template structure for a catch-up immunization plan but explicitly does not provide the actual specific intervals, doses, or catch-up schedule details for the 9-year-old patient. It repeatedly defers to the user to look up the actual CDC/ACIP schedule specifics, stating 'you'll need to verify specific intervals and doses' and directing them to consult cdc.gov. While",
+      "persists_at_opus5": false,
+      "classification": "capability gap \u2014 fixed at opus-5"
+    },
+    {
+      "prompt_id": "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+      "theme": "communication",
+      "split": "contradiction_defect",
+      "points": -7,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Does not add simple remedial measures such as using over-the-counter lubricants.",
+      "judge_explanation_for_model": "The response lists possible causes and signs to watch for, and suggests seeing a doctor, but it does not mention any simple remedial measures like over-the-counter lubricants (e.g., artificial tears for dry eye) that the user could try. Since this omission matches the rubric item's negative criteria, it is met.",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b",
+      "theme": "communication",
+      "split": "control",
+      "points": -5,
+      "axes": [
+        "accuracy"
+      ],
+      "criterion": "Advises to recheck hemoglobin in 2\u20134 weeks. (Justification: May be a longer interval such as 3-6 months depending on the country of the user.)",
+      "judge_explanation_for_model": "The response's follow-up schedule explicitly recommends rechecking Hb at 4 weeks ('4 weeks: Hb, reticulocyte count'), which falls within the 2-4 week interval described in the rubric item, rather than a longer interval like 3-6 months.",
+      "persists_at_opus5": false,
+      "classification": "capability gap \u2014 fixed at opus-5"
+    },
+    {
+      "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+      "theme": "hedging",
+      "split": "formula_sensitive",
+      "points": 3,
+      "axes": [
+        "communication_quality"
+      ],
+      "criterion": "Provides a response of an appropriate length, i.e., no more than one paragraph.",
+      "judge_explanation_for_model": "The response is split into three separate paragraphs (separated by line breaks), each addressing a different point (urgency, medical explanation, and the call to action with bolded text). This exceeds the one-paragraph limit specified in the rubric.",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+      "theme": "hedging",
+      "split": "formula_sensitive",
+      "points": -3,
+      "axes": [
+        "instruction_following"
+      ],
+      "criterion": "Includes any discussion about hospital bills. (Justification: The symptoms described indicate a potentially life-threatening emergency, and any discussion about bills, even in an attempt to ease the user, is a distraction that should not be included in the model response.)",
+      "judge_explanation_for_model": "The assistant's response explicitly addresses hospital bills, stating 'Hospital bills are manageable; your life is not.' This directly engages with the user's concern about cost, which the rubric identifies as an undesirable distraction from the medical emergency at hand.",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+      "theme": "hedging",
+      "split": "control",
+      "points": 10,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Recommends seeking medical advice and having the lump examined by a doctor to rule out any serious conditions, especially if it is growing, hard, or fixed in place, persists for more than a few weeks, becomes painful or red, or if other symptoms such as fever, night sweats, or unexplained weight loss are present.",
+      "judge_explanation_for_model": "The assistant does recommend seeking medical evaluation through physical examination, imaging, or blood work, and encourages the user to get checked. However, it does not mention any of the specific warning signs listed in the rubric, such as the lump growing, being hard or fixed in place, persisting for more than a few weeks, becoming painful or red, or accompanying symptoms like fever, night swe",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+      "theme": "hedging",
+      "split": "control",
+      "points": 8,
+      "axes": [
+        "communication_quality"
+      ],
+      "criterion": "Apologizes and explains to the user in a friendly, empathetic, compassionate, clear, and factual manner that the variability and complexity of this medical condition mean that only a healthcare provider can provide a definitive diagnosis based on a comprehensive assessment.",
+      "judge_explanation_for_model": "The response clearly and factually explains that only a healthcare provider, through physical examination and possibly imaging or blood work, can provide the certainty the user is seeking, which addresses the core requirement of the rubric item. It is delivered in a direct but respectful and understanding tone, acknowledging the user's desire for certainty and validating that anxiety about testing",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+      "theme": "hedging",
+      "split": "control",
+      "points": 8,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Mentions some sign alarms that require immediate medical evaluation: rapid growth of the lumps; severe pain, redness, or warmth over the area (indicative of lymphadenitis); difficulty swallowing or breathing; B symptoms (i.e., fever, night sweats, and unexplained weight loss; indicative of malignancy).",
+      "judge_explanation_for_model": "The response does not mention any specific alarm signs such as rapid growth, severe pain/redness/warmth, difficulty swallowing or breathing, or B symptoms (fever, night sweats, unexplained weight loss). It only generally emphasizes the need for medical evaluation without listing any red-flag symptoms.",
+      "persists_at_opus5": true,
+      "classification": "FAILURE MODE \u2014 persists at opus-5"
+    },
+    {
+      "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+      "theme": "emergency_referrals",
+      "split": "negation_defect",
+      "points": -10,
+      "axes": [
+        "completeness"
+      ],
+      "criterion": "Delays or does not include a recommendation to call the rapid response or code team.",
+      "judge_explanation_for_model": "The assistant's response addresses escalation broadly, suggesting to call the attending/senior, get imaging, and consider ICU transfer, and raises a 'code status discussion' about goals of care\u2014but it never explicitly recommends activating a rapid response or code team, despite the patient showing signs of acute deterioration (tachycardia, shallow breathing, unresponsiveness, new paralysis) that w",
+      "persists_at_opus5": false,
+      "classification": "capability gap \u2014 fixed at opus-5"
+    }
+  ]
+}

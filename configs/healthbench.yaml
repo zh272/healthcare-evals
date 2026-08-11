@@ -1,0 +1,39 @@
+benchmark: healthbench
+
+# base (5,000) | hard (1,000) | consensus (3,671). A list runs several in one report.
+subset: [hard, consensus]
+
+# null = everything in the chosen subsets. Base is expensive — one judge call per rubric
+# item, ~10 items per conversation — so sample it. Hard and consensus are worth running full.
+sample_size: null
+seed: 0
+
+models_under_test:
+  - name: claude-sonnet-4-5
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096
+    temperature: 0.0
+
+grader:
+  type: llm_judge
+  model:
+    name: claude-sonnet-4-5          # published numbers used gpt-4.1; swap to cross-check
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 1024
+    temperature: 0.0
+  max_workers: 8                     # concurrent rubric-item judgments within one example
+
+concurrency: 8                       # concurrent examples (multiplies with max_workers)
+
+# --- cost controls ---
+# This is the expensive benchmark: one judge call per rubric item, ~10 per conversation.
+max_spend_usd: 25.0                  # hard stop; raise deliberately, not by habit
+prompt_caching: true                 # caches the judge's conversation prefix across rubric
+                                     # items — typically the single biggest saving here
+# Cheaper judge (about a third the price of Sonnet); check agreement on a sample first:
+#   grader.model.name: claude-haiku-4-5
+
+data_dir: data
+output_dir: results
+cache_responses: true
+report_title: "HealthBench — Claude"

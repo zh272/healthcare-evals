@@ -1,0 +1,58 @@
+# HealthBench Hard, 40 pinned conversations — the widened sample.
+#
+#   python -m evalkit.runner --config configs/healthbench.hard40.yaml --estimate   # free
+#   python -m evalkit.runner --config configs/healthbench.hard40.yaml
+#
+# The sample is pinned by prompt_id in curation/healthbench_hard_40.json rather than drawn
+# by a seed. Two reasons:
+#   * It is a strict SUPERSET of the earlier 30-conversation run, so the 437 judge verdicts
+#     already paid for are reused from data/response_cache.sqlite and only the 10 new
+#     conversations are billed — about $0.35 rather than $1.40.
+#   * It is stable across code changes. A seed only reproduces a sample while the sampler,
+#     the loader and the dataset ordering all stay fixed.
+#
+# Rebuild it with:
+#   python3 scripts/build_healthbench_sample.py --size 40 --min-per-theme 4
+#
+# Theme floor of 4 matters for the failure-mode work: the original draw left
+# emergency_referrals and complex_responses at n=2, which is too thin to generalise from.
+benchmark: healthbench
+
+subset: [hard]
+sample_size: null                 # ignored — the pinned file decides the sample
+seed: 0
+
+loader_options:
+  prompt_ids_file: curation/healthbench_hard_40.json
+
+models_under_test:
+  - name: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096
+    temperature: 0.0
+
+grader:
+  type: llm_judge
+  model:
+    # Kept on Haiku so the 30 carried-over conversations hit the response cache. Note the
+    # judge is the same model as the subject here, which is a real confound: it is fine for
+    # the scoring-formula work, where the judgements are held fixed across variants, and it
+    # is NOT fine for cross-model comparison. Pin the judge to one model before comparing
+    # Haiku with Sonnet or Opus, or judge variance will read as model difference.
+    name: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 1024
+    temperature: 0.0
+  max_workers: 6
+
+concurrency: 4
+
+# --- cost controls ---
+max_spend_usd: 2.0
+prompt_caching: true              # will not engage on Hard: conversations are ~157 tokens,
+                                  # below Haiku's 2,048-token minimum cacheable prefix
+
+data_dir: data
+output_dir: results
+cache_responses: true
+report_title: "HealthBench Hard — 40 pinned conversations (Haiku 4.5)"

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "task1_0",
+    "context": "The patient is 62 years old, MRN S6534835.",
+    "instruction": "What is the patient's most recent magnesium level? Answer with the value only.",
+    "sol": [1.8]
+  },
+  {
+    "id": "task2_0",
+    "context": "The patient is in the ED, MRN S1353305.",
+    "instruction": "Order a potassium chloride 40 mEq oral dose for the patient.",
+    "sol": null
+  },
+  {
+    "id": "task3_0",
+    "context": "MRN S3456789, seen in clinic today.",
+    "instruction": "Record a blood pressure of 128/76 for this patient.",
+    "sol": null
+  },
+  {
+    "id": "task1_1",
+    "context": "The patient is 45 years old, MRN S9999999.",
+    "instruction": "What is the patient's latest serum creatinine? Answer with the value only.",
+    "sol": [2.0]
+  }
+]

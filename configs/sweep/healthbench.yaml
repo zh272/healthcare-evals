@@ -1,0 +1,26 @@
+# 3-model sweep on HealthBench HARD, in full. Planned cost ~$93.
+#
+# Why Hard only (see docs/selected_evals.md §0):
+#   Consensus is saturated — top models sit around 0.955, so it costs money to learn
+#   nothing. Base would be ~$465 across three models. Hard still tops out around 0.43,
+#   so every dollar here buys signal.
+benchmark: healthbench
+subset: [hard]
+sample_size: null            # all ~1,000 Hard conversations
+seed: 0
+models_under_test:
+  - {name: claude-haiku-4-5,  api_key_env: ANTHROPIC_API_KEY, max_tokens: 4096, temperature: 0.0}
+  - {name: claude-sonnet-4-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 4096, temperature: 0.0}
+  - {name: claude-opus-5,     api_key_env: ANTHROPIC_API_KEY, max_tokens: 4096, temperature: 0.0}
+grader:
+  type: llm_judge
+  model: {name: claude-haiku-4-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 1024, temperature: 0.0}
+  max_workers: 8
+  # A Sonnet judge triples the judge bill ($56 -> $168 at 1,000 examples). Before trusting
+  # the cheap judge, grade ~20 examples with both and compare — see RUNNING.md.
+concurrency: 8
+max_spend_usd: 120.0         # ~1.3x the estimate
+prompt_caching: true
+data_dir: data
+output_dir: results
+report_title: "HealthBench Hard — Haiku vs Sonnet vs Opus"

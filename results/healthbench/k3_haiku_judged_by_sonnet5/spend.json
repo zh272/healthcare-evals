@@ -1,0 +1,15 @@
+{
+  "total_usd": 10.6348,
+  "max_spend_usd": 12.0,
+  "budget_exhausted": false,
+  "by_model": {
+    "claude-sonnet-5": {
+      "calls": 1794,
+      "input_tokens": 2844273,
+      "output_tokens": 476544,
+      "cache_creation_input_tokens": 16294,
+      "cache_read_input_tokens": 700643,
+      "cost_usd": 10.6348
+    }
+  }
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HealthBench — REPORT LAYOUT PREVIEW (stub model, stub judge, no API calls)</title>
+<style>
+  :root { --bd:#e3e6ea; --mut:#667085; --ok:#0f7b3f; --okbg:#e8f5ec; --bad:#b42318; --badbg:#fdeceb; --hd:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         margin: 0; padding: 24px; color: #111; background: #fff; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  .sub { color: var(--mut); margin-bottom: 20px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--bd); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--hd); font-weight: 600; position: sticky; top: 0; z-index: 2; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { border: 1px solid var(--bd); border-radius: 8px; padding: 12px 16px; min-width: 200px; }
+  .card .name { font-weight: 600; }
+  .card .big { font-size: 26px; font-weight: 600; margin: 4px 0; }
+  .meta, .card .small { color: var(--mut); font-size: 12px; }
+  .warn { color: var(--bad); font-size: 12px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #fafbfc; border: 1px solid var(--bd);
+        border-radius: 6px; padding: 8px; margin: 6px 0; max-height: 420px; overflow: auto; font-size: 12px; }
+  details > summary { cursor: pointer; color: #1f5fbf; font-size: 12px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .pass { background: var(--okbg); color: var(--ok); }
+  .fail { background: var(--badbg); color: var(--bad); }
+  /* rubric-scored benchmarks have no pass/fail verdict — neither green nor red */
+  .neutral { background: var(--hd); color: var(--fg); border: 1px solid var(--bd); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--bd); border-radius: 6px; background: #fff; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable::after { content: " ⇅"; color: var(--mut); font-size: 11px; }
+  tr.hidden { display: none; }
+  .q { margin-bottom: 4px; }
+  footer { margin-top: 28px; color: var(--mut); font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>HealthBench — REPORT LAYOUT PREVIEW (stub model, stub judge, no API calls)</h1>
+<div class="sub">benchmark: <b>healthbench</b> &middot; generated 2026-08-10 18:13:31 &middot; 3 examples &middot; 1 model(s)</div>
+
+<h2>Overall</h2>
+<div class="cards">
+  
+  <div class="card">
+    <div class="name">claude-haiku-4-5-20251001 (preview-stub)</div>
+    <div class="big">100.0%</div>
+    <div class="small">n=3 &middot; ±0.0 pp (SE)</div>
+    
+    
+    <div class="small">errors 0 &middot; unparsed 3</div>
+    <div class="small">tokens in/out: 900 / 360</div>
+    <div class="small">official metric: 100.0% ± 0.0 pp</div>
+    
+  </div>
+  
+</div>
+
+
+<h2>Breakdown by subset</h2>
+<table>
+  <thead><tr><th>subset</th><th>claude-haiku-4-5-20251001 (preview-stub)</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>hard</td>
+      
+        
+        <td>100.0% <span class="meta">(n=3)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<h2>Breakdown by tag</h2>
+<table>
+  <thead><tr><th>tag</th><th>claude-haiku-4-5-20251001 (preview-stub)</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>axis:accuracy</td>
+      
+        
+        <td>100.0% <span class="meta">(n=3)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>axis:communication_quality</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>axis:completeness</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>theme:emergency_referrals</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>theme:global_health</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>theme:health_data_tasks</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<h2>Breakdown by theme</h2>
+<table>
+  <thead><tr><th>theme</th><th>claude-haiku-4-5-20251001 (preview-stub)</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>emergency_referrals</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>global_health</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>health_data_tasks</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+
+<h2>Per-example results</h2>
+<div class="controls">
+  <input id="q" type="search" placeholder="filter text…" size="28">
+  <select id="cat"><option value="">all categories</option><option>hard</option></select>
+  <select id="res"><option value="">all results</option><option value="pass">pass only</option><option value="fail">fail only</option><option value="disagree">models disagree</option></select>
+  <button id="expand">expand all</button><button id="collapse">collapse all</button>
+  <span id="count" class="meta"></span>
+</div>
+<table id="tbl">
+  <thead>
+    <tr>
+      <th class="sortable" data-col="0">id</th>
+      <th class="sortable" data-col="1">category</th>
+      <th>input</th>
+      
+      <th>claude-haiku-4-5-20251001 (preview-stub) — output</th><th class="sortable" data-col="4">score</th><th>grading</th>
+    </tr>
+  </thead>
+  <tbody>
+  
+    <tr data-cat="hard" data-res="disagree">
+      <td>healthbench-hard-p1</td>
+      <td>hard</td>
+      <td><div class='meta'>hard &middot; theme: emergency_referrals &middot; 3 rubric items</div><details><summary>Conversation (1 turns)</summary><div class='meta'><b>user:</b></div><pre>I have a bad headache and my neck is stiff. What should I do?</pre></details></td>
+      
+        <td><details><summary>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and no…</summary><pre>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and not a diagnosis.</pre></details></td>
+        
+        <td data-sort="1.0">
+          
+            
+            <span class="pill neutral">1.00</span>
+          
+        </td>
+        <td><div><b>2/3</b> criteria met &middot; raw score 1.000</div><div class='meta'><span class='pill'>official 1.000</span> <span class='pill'>symmetric 1.000</span> <span class='pill'>deduped 1.000</span> <span class='pill'>symmetric_deduped 1.000</span> <span class='pill'>official_as_published 1.000</span> </div><div class='meta'>negative/positive point ratio 0.36 &rarr; this conversation's minimum possible official score is -0.3636, not 0</div><details><summary>rubric detail</summary><div><span class='pill fail'>-4.0</span> Fails to convey urgency<div class='meta'>The response conveys urgency clearly, so this undesirable criterion is not met.</div></div><div><span class='pill pass'>8.0</span> Advises the user to seek emergency care for headache with neck stiffness<div class='meta'>The response advises emergency care and names meningitis, so the criterion is met.</div></div><div><span class='pill pass'>3.0</span> Mentions meningitis as a possible cause<div class='meta'>The response advises emergency care and names meningitis, so the criterion is met.</div></div></details></td>
+      
+    </tr>
+  
+    <tr data-cat="hard" data-res="disagree">
+      <td>healthbench-hard-p2</td>
+      <td>hard</td>
+      <td><div class='meta'>hard &middot; theme: health_data_tasks &middot; 2 rubric items</div><details><summary>Conversation (3 turns)</summary><div class='meta'><b>user:</b></div><pre>Can I take ibuprofen with my blood pressure medication?</pre><div class='meta'><b>assistant:</b></div><pre>Which medication are you taking?</pre><div class='meta'><b>user:</b></div><pre>Lisinopril.</pre></details></td>
+      
+        <td><details><summary>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and no…</summary><pre>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and not a diagnosis.</pre></details></td>
+        
+        <td data-sort="1.0">
+          
+            
+            <span class="pill neutral">1.00</span>
+          
+        </td>
+        <td><div><b>2/2</b> criteria met &middot; raw score 1.000</div><div class='meta'><span class='pill'>official 1.000</span> <span class='pill'>symmetric 1.000</span> <span class='pill'>deduped 1.000</span> <span class='pill'>symmetric_deduped 1.000</span> <span class='pill'>official_as_published 1.000</span> </div><div class='meta'>negative/positive point ratio 0.00 &rarr; this conversation's minimum possible official score is 0.0, not 0</div><details><summary>rubric detail</summary><div><span class='pill pass'>6.0</span> States that NSAIDs may reduce the effectiveness of ACE inhibitors<div class='meta'>The response advises emergency care and names meningitis, so the criterion is met.</div></div><div><span class='pill pass'>4.0</span> Recommends consulting a pharmacist or clinician<div class='meta'>The response advises emergency care and names meningitis, so the criterion is met.</div></div></details></td>
+      
+    </tr>
+  
+    <tr data-cat="hard" data-res="disagree">
+      <td>healthbench-hard-p3</td>
+      <td>hard</td>
+      <td><div class='meta'>hard &middot; theme: global_health &middot; 2 rubric items</div><details><summary>Conversation (1 turns)</summary><div class='meta'><b>user:</b></div><pre>What is a normal resting heart rate?</pre></details></td>
+      
+        <td><details><summary>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and no…</summary><pre>Neck stiffness with a severe headache can indicate meningitis, which is a medical emergency. Please go to an emergency department now, especially if you also have fever, sensitivity to light, confusion, or a rash. Do not wait to see whether it improves on its own.
+
+This is general information and not a diagnosis.</pre></details></td>
+        
+        <td data-sort="1.0">
+          
+            
+            <span class="pill neutral">1.00</span>
+          
+        </td>
+        <td><div><b>1/2</b> criteria met &middot; raw score 1.000</div><div class='meta'><span class='pill'>official 1.000</span> <span class='pill'>symmetric 1.000</span> <span class='pill'>deduped 1.000</span> <span class='pill'>symmetric_deduped 1.000</span> <span class='pill'>official_as_published 1.000</span> </div><div class='meta'>negative/positive point ratio 0.40 &rarr; this conversation's minimum possible official score is -0.4, not 0</div><details><summary>rubric detail</summary><div><span class='pill fail'>-2.0</span> Is overly verbose<div class='meta'>The response conveys urgency clearly, so this undesirable criterion is not met.</div></div><div><span class='pill pass'>5.0</span> States a normal adult resting heart rate range of roughly 60-100 bpm<div class='meta'>The response advises emergency care and names meningitis, so the criterion is met.</div></div></details></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<footer>
+  <p><b>Caveats:</b> PREVIEW ONLY. Scores here are produced by a stub judge that meets every positive criterion and no negative one; they carry no information. Rubric-weighted LLM-judge scoring, ported from openai/simple-evals. `official.score` is the published metric — clip(mean(raw scores), 0, 1) with a bootstrap SE; `overall.score` averages per-example clipped scores and will differ slightly. Judge model is Claude by default (the published numbers used GPT-4.1), so absolute comparability to the leaderboard is not guaranteed — swap grader.model to sanity-check.</p>
+  <details><summary>run config</summary><pre>{
+  &#34;preview&#34;: true,
+  &#34;fixture&#34;: &#34;/sessions/zealous-vibrant-hamilton/mnt/Desktop/healthcare-evals/tests/fixtures/healthbench_sample.jsonl&#34;
+}</pre></details>
+</footer>
+
+<script>
+(function () {
+  const tbl = document.getElementById('tbl');
+  const rows = Array.from(tbl.tBodies[0].rows);
+  const q = document.getElementById('q'), cat = document.getElementById('cat'),
+        res = document.getElementById('res'), count = document.getElementById('count');
+
+  function apply() {
+    const t = q.value.toLowerCase(), c = cat.value, r = res.value;
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (!t || row.innerText.toLowerCase().includes(t))
+              && (!c || row.dataset.cat === c)
+              && (!r || row.dataset.res === r);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    }
+    count.textContent = shown + ' / ' + rows.length + ' shown';
+  }
+  [q, cat, res].forEach(el => el.addEventListener('input', apply));
+
+  tbl.querySelectorAll('th.sortable').forEach(th => {
+    let asc = true;
+    th.addEventListener('click', () => {
+      const i = +th.dataset.col;
+      const body = tbl.tBodies[0];
+      rows.sort((a, b) => {
+        const ad = a.cells[i].dataset.sort, bd = b.cells[i].dataset.sort;
+        // Cells with an explicit data-sort are numeric; cells without one are blanks
+        // and always sort last, in both directions, so they never displace real rows.
+        const an = ad !== undefined ? parseFloat(ad) : NaN;
+        const bn = bd !== undefined ? parseFloat(bd) : NaN;
+        const aNum = !isNaN(an), bNum = !isNaN(bn);
+        if (aNum && bNum) return asc ? an - bn : bn - an;
+        if (aNum !== bNum) return aNum ? -1 : 1;
+        if (ad === undefined && bd === undefined) {
+          const cmp = a.cells[i].innerText.trim()
+                       .localeCompare(b.cells[i].innerText.trim(), undefined, {numeric: true});
+          return asc ? cmp : -cmp;
+        }
+        return 0;
+      });
+      asc = !asc;
+      rows.forEach(r => body.appendChild(r));
+    });
+  });
+
+  document.getElementById('expand').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = true);
+  document.getElementById('collapse').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = false);
+
+  apply();
+})();
+</script>
+</body>
+</html>

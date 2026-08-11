@@ -1,0 +1,19 @@
+# 3-model sweep, full split. Planned cost ~$31 (scripts/plan_budget.py).
+benchmark: medcalcbench
+loader_options: {source: verified}
+subset: null
+sample_size: null            # all 1,100
+seed: 0
+prompt_style: json_cot
+models_under_test:
+  - {name: claude-haiku-4-5,  api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+  - {name: claude-sonnet-4-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+  - {name: claude-opus-5,     api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+grader: {type: deterministic}
+concurrency: 8
+max_spend_usd: 45.0          # ~1.5x the estimate, so a bad assumption can't drain the budget
+prompt_caching: true
+data_dir: data
+output_dir: results
+cache_responses: true
+report_title: "MedCalc-Bench — Haiku vs Sonnet vs Opus"

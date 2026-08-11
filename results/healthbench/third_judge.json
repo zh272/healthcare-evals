@@ -1,0 +1,21 @@
+{
+  "contested_third_disagrees": 43,
+  "contested_third_agrees": 49,
+  "agreed_third_disagrees": 28,
+  "agreed_third_agrees": 459,
+  "n_contested": 92,
+  "n_agreed": 487,
+  "rate_contested": 0.4674,
+  "rate_agreed": 0.0575,
+  "binomial_p_vs_coin_flip": 0.6024,
+  "third_judge_concurs_on_agreed_half": 0.9425,
+  "naive_enrichment_WITHDRAWN": 8.13,
+  "judges": {
+    "sonnet-5 (reference)": "curated_sonnet_judge",
+    "haiku-4-5 (judge 2)": "curated",
+    "sonnet-4-5 (judge 3)": "curated_sonnet45_judge"
+  },
+  "refutes": "H3: one judge is simply weaker and usually wrong",
+  "does_not_separate": "H1 criterion ambiguity vs H2 random judge error (both predict a coin flip); see k3_acceptance.py",
+  "conclusion": "third judge is at chance on contested items"
+}

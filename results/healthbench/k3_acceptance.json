@@ -1,0 +1,53 @@
+{
+  "n_items": 266,
+  "arms": {
+    "published (k=1, T=0)": {
+      "mean_D": 0.0865,
+      "se": 0.0313
+    },
+    "control   (k=1, T=1)": {
+      "mean_D": 0.109,
+      "se": 0.0301
+    },
+    "vote      (k=3, T=1)": {
+      "mean_D": 0.1053,
+      "se": 0.0299
+    }
+  },
+  "paired": {
+    "temperature only": {
+      "delta": 0.0226,
+      "se": 0.0192,
+      "t": 1.18,
+      "items_changed": 23,
+      "significant": false
+    },
+    "THE VOTE ITSELF": {
+      "delta": -0.0038,
+      "se": 0.0113,
+      "t": -0.33,
+      "items_changed": 9,
+      "significant": false
+    },
+    "both together": {
+      "delta": 0.0188,
+      "se": 0.018,
+      "t": 1.04,
+      "items_changed": 23,
+      "significant": false
+    }
+  },
+  "p5": {
+    "disagree_split": 25,
+    "disagree_unanimous": 67,
+    "agree_split": 27,
+    "agree_unanimous": 460,
+    "n_disagreements": 92,
+    "n_agreements": 487,
+    "split_rate_when_judges_disagree": 0.2717,
+    "split_rate_when_judges_agree": 0.0554,
+    "enrichment": 4.9,
+    "systematic_share": 0.7283
+  },
+  "verdict": "null"
+}

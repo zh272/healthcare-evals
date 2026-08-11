@@ -1,0 +1,9 @@
+Row Number,Calculator ID,Calculator Name,Category,Note ID,Note Type,Patient Note,Question,Ground Truth Explanation,Ground Truth Answer,Lower Limit,Upper Limit,Relevant Entities
+1,2,Creatinine Clearance (Cockcroft-Gault),lab test,n1,Discharge,"A 66-year-old man, 70 kg, serum creatinine 1.2 mg/dL.",What is the patient's creatinine clearance in mL/min?,CrCl = (140-66)*70/(72*1.2) = 59.95,59.95,56.95,62.95,"{'age': 66}"
+2,4,Glasgow Coma Scale,severity,n2,Progress,"Eyes open to voice, confused speech, localizes pain.",What is the patient's GCS?,E3 V4 M5 = 12,12,12,12,"{'eye': 3}"
+3,13,Estimated Due Date,date,n3,Prenatal,"LMP was 01/01/2024, cycle 28 days.",What is the estimated due date?,LMP + 280 days,10/07/2024,,,"{'lmp': '01/01/2024'}"
+4,69,Gestational Age,date,n4,Prenatal,"LMP 01/01/2024; today 03/15/2024.",What is the gestational age?,74 days = 10 weeks 4 days,"('10 weeks', '4 days')",,,"{'lmp': '01/01/2024'}"
+5,26,Body Mass Index (BMI),physical,n5,Clinic,"Height 180 cm, weight 82 kg.",What is the patient's BMI in kg/m^2?,82/1.8^2 = 25.31,25.31,24.04,26.58,"{'weight': 82}"
+6,45,CHA2DS2-VASc Score,risk,n6,Cardiology,"75-year-old woman with hypertension and diabetes.",What is the CHA2DS2-VASc score?,Age>=75 (2) + HTN (1) + DM (1) + female (1) = 5,5,5,5,"{'age': 75}"
+7,58,Sodium Correction for Hyperglycemia,lab test,n7,ICU,"Sodium 128 mEq/L, glucose 400 mg/dL.",What is the patient's corrected sodium in mEq/L?,128 + 0.024*(400-100) = 135.2,135.2,128.44,141.96,"{'sodium': 128}"
+8,71,Wells' Criteria for PE Risk,risk,n8,ED,"Clinical signs of DVT, HR 110, no prior PE.",What is the patient's Wells' risk category?,Score 4.5 -> moderate risk,Moderate,,,"{'hr': 110}"

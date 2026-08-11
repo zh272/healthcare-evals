@@ -1,0 +1,30 @@
+{
+  "code=MG": {
+    "resourceType": "Bundle",
+    "total": 1,
+    "entry": [
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "code": {"text": "Magnesium"},
+          "effectiveDateTime": "2023-11-13T10:15:00+00:00",
+          "valueQuantity": {"value": 1.8, "unit": "mg/dL"}
+        }
+      }
+    ]
+  },
+  "code=CREAT": {
+    "resourceType": "Bundle",
+    "total": 1,
+    "entry": [
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "code": {"text": "Creatinine, Ser"},
+          "effectiveDateTime": "2023-11-13T09:00:00+00:00",
+          "valueQuantity": {"value": 2.0, "unit": "mg/dL"}
+        }
+      }
+    ]
+  }
+}

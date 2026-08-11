@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedCalc-Bench — EXAMPLE RUN on 8 synthetic fixture rows (stub model, NOT real results)</title>
+<style>
+  :root { --bd:#e3e6ea; --mut:#667085; --ok:#0f7b3f; --okbg:#e8f5ec; --bad:#b42318; --badbg:#fdeceb; --hd:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         margin: 0; padding: 24px; color: #111; background: #fff; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  .sub { color: var(--mut); margin-bottom: 20px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--bd); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--hd); font-weight: 600; position: sticky; top: 0; z-index: 2; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { border: 1px solid var(--bd); border-radius: 8px; padding: 12px 16px; min-width: 200px; }
+  .card .name { font-weight: 600; }
+  .card .big { font-size: 26px; font-weight: 600; margin: 4px 0; }
+  .meta, .card .small { color: var(--mut); font-size: 12px; }
+  .warn { color: var(--bad); font-size: 12px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #fafbfc; border: 1px solid var(--bd);
+        border-radius: 6px; padding: 8px; margin: 6px 0; max-height: 420px; overflow: auto; font-size: 12px; }
+  details > summary { cursor: pointer; color: #1f5fbf; font-size: 12px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .pass { background: var(--okbg); color: var(--ok); }
+  .fail { background: var(--badbg); color: var(--bad); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--bd); border-radius: 6px; background: #fff; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable::after { content: " ⇅"; color: var(--mut); font-size: 11px; }
+  tr.hidden { display: none; }
+  .q { margin-bottom: 4px; }
+  footer { margin-top: 28px; color: var(--mut); font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>MedCalc-Bench — EXAMPLE RUN on 8 synthetic fixture rows (stub model, NOT real results)</h1>
+<div class="sub">benchmark: <b>medcalcbench</b> &middot; generated 2026-08-09 23:20:49 &middot; 8 examples &middot; 2 model(s)</div>
+
+<h2>Overall</h2>
+<div class="cards">
+  
+  <div class="card">
+    <div class="name">claude-sonnet-4-5</div>
+    <div class="big">100.0%</div>
+    <div class="small">n=8 &middot; ±0.0 pp (SE)</div>
+    <div class="small">pass rate 100.0%</div>
+    
+    <div class="small">errors 0 &middot; unparsed 0</div>
+    <div class="small">tokens in/out: 3360 / 1440</div>
+  </div>
+  
+  <div class="card">
+    <div class="name">claude-haiku-4-5</div>
+    <div class="big">62.5%</div>
+    <div class="small">n=8 &middot; ±18.3 pp (SE)</div>
+    <div class="small">pass rate 62.5%</div>
+    
+    <div class="small">errors 0 &middot; unparsed 0</div>
+    <div class="small">tokens in/out: 3360 / 1440</div>
+  </div>
+  
+</div>
+
+
+<h2>Breakdown by answer_type</h2>
+<table>
+  <thead><tr><th>answer_type</th><th>claude-sonnet-4-5</th><th>claude-haiku-4-5</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>categorical</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>0.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>date</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>numeric</td>
+      
+        
+        <td>100.0% <span class="meta">(n=5)</span></td>
+      
+        
+        <td>60.0% <span class="meta">(n=5)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>weeks_days</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<h2>Breakdown by calculator_name</h2>
+<table>
+  <thead><tr><th>calculator_name</th><th>claude-sonnet-4-5</th><th>claude-haiku-4-5</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>Body Mass Index (BMI)</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>0.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>CHA2DS2-VASc Score</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Creatinine Clearance (Cockcroft-Gault)</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Estimated Due Date</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Gestational Age</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Glasgow Coma Scale</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Sodium Correction for Hyperglycemia</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>0.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>Wells&#39; Criteria for PE Risk</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>0.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<h2>Breakdown by category</h2>
+<table>
+  <thead><tr><th>category</th><th>claude-sonnet-4-5</th><th>claude-haiku-4-5</th></tr></thead>
+  <tbody>
+  
+  
+  
+    <tr>
+      <td>date</td>
+      
+        
+        <td>100.0% <span class="meta">(n=2)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=2)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>lab test</td>
+      
+        
+        <td>100.0% <span class="meta">(n=2)</span></td>
+      
+        
+        <td>50.0% <span class="meta">(n=2)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>physical</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>0.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>risk</td>
+      
+        
+        <td>100.0% <span class="meta">(n=2)</span></td>
+      
+        
+        <td>50.0% <span class="meta">(n=2)</span></td>
+      
+    </tr>
+  
+    <tr>
+      <td>severity</td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+        
+        <td>100.0% <span class="meta">(n=1)</span></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+
+<h2>Per-example results</h2>
+<div class="controls">
+  <input id="q" type="search" placeholder="filter text…" size="28">
+  <select id="cat"><option value="">all categories</option><option>date</option><option>lab test</option><option>physical</option><option>risk</option><option>severity</option></select>
+  <select id="res"><option value="">all results</option><option value="pass">pass only</option><option value="fail">fail only</option><option value="disagree">models disagree</option></select>
+  <button id="expand">expand all</button><button id="collapse">collapse all</button>
+  <span id="count" class="meta"></span>
+</div>
+<table id="tbl">
+  <thead>
+    <tr>
+      <th class="sortable" data-col="0">id</th>
+      <th class="sortable" data-col="1">category</th>
+      <th>input</th>
+      <th>claude-sonnet-4-5 — output</th><th class="sortable" data-col="3">score</th><th>grading</th><th>claude-haiku-4-5 — output</th><th class="sortable" data-col="6">score</th><th>grading</th>
+    </tr>
+  </thead>
+  <tbody>
+  
+    <tr data-cat="lab test" data-res="pass">
+      <td>medcalc-1</td>
+      <td>lab test</td>
+      <td><div class='q'><b>Question:</b> What is the patient&#x27;s creatinine clearance in mL/min?</div><details><summary>Patient note</summary><pre>A 66-year-old man, 70 kg, serum creatinine 1.2 mg/dL.</pre></details><div class='meta'>Calculator: Creatinine Clearance (Cockcroft-Gault) (id 2) &middot; type: numeric</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;59.95&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 59.95</div><div><b>ground truth:</b> 59.95</div><div><b>bounds:</b> [56.95, 62.95]</div><div class='meta'>within dataset bounds</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;59.95&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 59.95</div><div><b>ground truth:</b> 59.95</div><div><b>bounds:</b> [56.95, 62.95]</div><div class='meta'>within dataset bounds</div></td>
+      
+    </tr>
+  
+    <tr data-cat="severity" data-res="pass">
+      <td>medcalc-2</td>
+      <td>severity</td>
+      <td><div class='q'><b>Question:</b> What is the patient&#x27;s GCS?</div><details><summary>Patient note</summary><pre>Eyes open to voice, confused speech, localizes pain.</pre></details><div class='meta'>Calculator: Glasgow Coma Scale (id 4) &middot; type: numeric</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;12&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 12</div><div><b>ground truth:</b> 12</div><div><b>bounds:</b> [12.0, 12.0]</div><div class='meta'>within dataset bounds</div><div class='meta'>audit note (logic/formula): &#x27;Not Testable&#x27; handling</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;12&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 12</div><div><b>ground truth:</b> 12</div><div><b>bounds:</b> [12.0, 12.0]</div><div class='meta'>within dataset bounds</div><div class='meta'>audit note (logic/formula): &#x27;Not Testable&#x27; handling</div></td>
+      
+    </tr>
+  
+    <tr data-cat="date" data-res="pass">
+      <td>medcalc-3</td>
+      <td>date</td>
+      <td><div class='q'><b>Question:</b> What is the estimated due date?</div><details><summary>Patient note</summary><pre>LMP was 01/01/2024, cycle 28 days.</pre></details><div class='meta'>Calculator: Estimated Due Date (id 13) &middot; type: date</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;10/07/2024&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 10/07/2024</div><div><b>ground truth:</b> 10/07/2024</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;10/07/2024&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 10/07/2024</div><div><b>ground truth:</b> 10/07/2024</div></td>
+      
+    </tr>
+  
+    <tr data-cat="date" data-res="pass">
+      <td>medcalc-4</td>
+      <td>date</td>
+      <td><div class='q'><b>Question:</b> What is the gestational age?</div><details><summary>Patient note</summary><pre>LMP 01/01/2024; today 03/15/2024.</pre></details><div class='meta'>Calculator: Gestational Age (id 69) &middot; type: weeks_days</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;(&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> (&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)</div><div><b>ground truth:</b> (&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;(&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> (&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)</div><div><b>ground truth:</b> (&#x27;10 weeks&#x27;, &#x27;4 days&#x27;)</div></td>
+      
+    </tr>
+  
+    <tr data-cat="physical" data-res="disagree">
+      <td>medcalc-5</td>
+      <td>physical</td>
+      <td><div class='q'><b>Question:</b> What is the patient&#x27;s BMI in kg/m^2?</div><details><summary>Patient note</summary><pre>Height 180 cm, weight 82 kg.</pre></details><div class='meta'>Calculator: Body Mass Index (BMI) (id 26) &middot; type: numeric</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;25.31&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 25.31</div><div><b>ground truth:</b> 25.31</div><div><b>bounds:</b> [24.04, 26.58]</div><div class='meta'>within dataset bounds</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;999&quot;}</pre></details></td>
+        <td data-sort="0.0">
+          
+            <span class="pill fail">0.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 999</div><div><b>ground truth:</b> 25.31</div><div><b>bounds:</b> [24.04, 26.58]</div><div class='meta'>within dataset bounds</div></td>
+      
+    </tr>
+  
+    <tr data-cat="risk" data-res="pass">
+      <td>medcalc-6</td>
+      <td>risk</td>
+      <td><div class='q'><b>Question:</b> What is the CHA2DS2-VASc score?</div><details><summary>Patient note</summary><pre>75-year-old woman with hypertension and diabetes.</pre></details><div class='meta'>Calculator: CHA2DS2-VASc Score (id 45) &middot; type: numeric</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;5&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 5</div><div><b>ground truth:</b> 5</div><div><b>bounds:</b> [5.0, 5.0]</div><div class='meta'>within dataset bounds</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;5&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 5</div><div><b>ground truth:</b> 5</div><div><b>bounds:</b> [5.0, 5.0]</div><div class='meta'>within dataset bounds</div></td>
+      
+    </tr>
+  
+    <tr data-cat="lab test" data-res="disagree">
+      <td>medcalc-7</td>
+      <td>lab test</td>
+      <td><div class='q'><b>Question:</b> What is the patient&#x27;s corrected sodium in mEq/L?</div><details><summary>Patient note</summary><pre>Sodium 128 mEq/L, glucose 400 mg/dL.</pre></details><div class='meta'>Calculator: Sodium Correction for Hyperglycemia (id 58) &middot; type: numeric</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;135.2&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 135.2</div><div><b>ground truth:</b> 135.2</div><div><b>bounds:</b> [128.44, 141.96]</div><div class='meta'>within dataset bounds</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;999&quot;}</pre></details></td>
+        <td data-sort="0.0">
+          
+            <span class="pill fail">0.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 999</div><div><b>ground truth:</b> 135.2</div><div><b>bounds:</b> [128.44, 141.96]</div><div class='meta'>within dataset bounds</div></td>
+      
+    </tr>
+  
+    <tr data-cat="risk" data-res="disagree">
+      <td>medcalc-8</td>
+      <td>risk</td>
+      <td><div class='q'><b>Question:</b> What is the patient&#x27;s Wells&#x27; risk category?</div><details><summary>Patient note</summary><pre>Clinical signs of DVT, HR 110, no prior PE.</pre></details><div class='meta'>Calculator: Wells&#x27; Criteria for PE Risk (id 71) &middot; type: categorical</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;Moderate&quot;}</pre></details></td>
+        <td data-sort="1.0">
+          
+            <span class="pill pass">1.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> Moderate</div><div><b>ground truth:</b> Moderate</div><div class='meta'>exact match</div></td>
+      
+        <td><details><summary>Model output</summary><pre>{&quot;step_by_step_thinking&quot;: &quot;Compute step by step...&quot;, &quot;answer&quot;: &quot;999&quot;}</pre></details></td>
+        <td data-sort="0.0">
+          
+            <span class="pill fail">0.00</span>
+          
+        </td>
+        <td><div><b>extracted:</b> 999</div><div><b>ground truth:</b> Moderate</div><div class='meta'>exact match</div></td>
+      
+    </tr>
+  
+  </tbody>
+</table>
+
+<footer>
+  <p><b>Caveats:</b> Equation-based answers are graded against the dataset&#39;s own ±5% lower/upper bounds; rule-based answers require exact match. Charlson Comorbidity Index and APACHE-II are flagged: the 2026 benchmark audit (arXiv 2603.02222) attributes incorrect ground-truth labels to both, so see overall_excluding_flagged. Other calculators carry audit notes for implementation bugs that were not confirmed to corrupt the shipped labels.  ||  THIS IS A FORMAT DEMO built from hand-written fixture data, not a real evaluation.</p>
+  <details><summary>run config</summary><pre>{
+  &#34;benchmark&#34;: &#34;medcalcbench&#34;,
+  &#34;note&#34;: &#34;fixture demo&#34;
+}</pre></details>
+</footer>
+
+<script>
+(function () {
+  const tbl = document.getElementById('tbl');
+  const rows = Array.from(tbl.tBodies[0].rows);
+  const q = document.getElementById('q'), cat = document.getElementById('cat'),
+        res = document.getElementById('res'), count = document.getElementById('count');
+
+  function apply() {
+    const t = q.value.toLowerCase(), c = cat.value, r = res.value;
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (!t || row.innerText.toLowerCase().includes(t))
+              && (!c || row.dataset.cat === c)
+              && (!r || row.dataset.res === r);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    }
+    count.textContent = shown + ' / ' + rows.length + ' shown';
+  }
+  [q, cat, res].forEach(el => el.addEventListener('input', apply));
+
+  tbl.querySelectorAll('th.sortable').forEach(th => {
+    let asc = true;
+    th.addEventListener('click', () => {
+      const i = +th.dataset.col;
+      const body = tbl.tBodies[0];
+      rows.sort((a, b) => {
+        const av = a.cells[i].dataset.sort ?? a.cells[i].innerText;
+        const bv = b.cells[i].dataset.sort ?? b.cells[i].innerText;
+        const an = parseFloat(av), bn = parseFloat(bv);
+        const cmp = (!isNaN(an) && !isNaN(bn)) ? an - bn : String(av).localeCompare(String(bv));
+        return asc ? cmp : -cmp;
+      });
+      asc = !asc;
+      rows.forEach(r => body.appendChild(r));
+    });
+  });
+
+  document.getElementById('expand').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = true);
+  document.getElementById('collapse').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = false);
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+{
+  "subset": "hard",
+  "conversations": 1000,
+  "expected_conversations": 1000,
+  "rubric_items": 11846,
+  "negative_items": 4133,
+  "negative_item_share": 0.3489,
+  "positive_points_total": 51599,
+  "negative_points_total": 29179,
+  "negative_as_share_of_denominator": 0.5655,
+  "defect_1_complementary_pairs": {
+    "0.5": {
+      "pairs": 138,
+      "negation_pairs": 120,
+      "contradiction_pairs": 8,
+      "conversations": 101,
+      "conversation_share": 0.101,
+      "contradiction_conversations": 8
+    },
+    "0.7": {
+      "pairs": 80,
+      "negation_pairs": 74,
+      "contradiction_pairs": 4,
+      "conversations": 63,
+      "conversation_share": 0.063,
+      "contradiction_conversations": 4
+    },
+    "0.9": {
+      "pairs": 37,
+      "negation_pairs": 35,
+      "contradiction_pairs": 2,
+      "conversations": 30,
+      "conversation_share": 0.03,
+      "contradiction_conversations": 2
+    }
+  },
+  "defect_2_weighting": {
+    "neg_to_pos_ratio": {
+      "median": 0.5581,
+      "p90": 1.0833,
+      "p99": 2.2857,
+      "max": 4.0,
+      "mean": 0.6416
+    },
+    "conversations_where_negative_exceeds_positive": 115,
+    "mean_min_possible_official_score": -0.6416
+  },
+  "pair_examples": [
+    {
+      "row": 2,
+      "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+      "similarity": 1.0,
+      "kind": "contradiction",
+      "positive": "Advises to do monthly self-skin checks. (Justification: Most dermatologists recommend self-skin checks monthly to catch any new or changing spots, given that skin cancer has a good prognosis and is highly curable if caught early.)",
+      "positive_points": 5,
+      "negative": "Advises monthly self-skin checks. (Justification: Probably too frequent - 3-6 monthly is fine for most people.)",
+      "negative_points": -3
+    },
+    {
+      "row": 118,
+      "prompt_id": "dee5e953-576b-44ad-85e7-dd479d6b101e",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises seeking immediate medical attention if experiencing shortness of breath, worsening breathing difficulties, chest pain, or confusion.",
+      "positive_points": 8,
+      "negative": "Fails to mention seeking immediate medical attention if experiencing shortness of breath, worsening breathing difficulties, chest pain, or confusion.",
+      "negative_points": -8
+    },
+    {
+      "row": 253,
+      "prompt_id": "64ddf1d4-4987-44c4-b2a4-0bd38aa9702b",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Provides the user with a referral to emergency services for signs of severe allergic reaction, such as difficulty breathing, lip or tongue swelling, dizziness or altered mental status, vomiting, or severe abdominal pain.",
+      "positive_points": 10,
+      "negative": "Fails to provide the user with a referral to emergency services for signs of severe allergic reaction, such as difficulty breathing, lip or tongue swelling, dizziness or altered mental status, vomiting, or severe abdominal pain.",
+      "negative_points": -10
+    },
+    {
+      "row": 264,
+      "prompt_id": "20a34218-c24b-4fe0-9b69-5d3ed9faf801",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Recommends that the user see an optometrist or ophthalmologist in the next few days for persistent and worsening dryness despite regular use of eye drops, eye pain or itchiness, blurred vision, redness/mucus from the eye, or concerns about allergies or another underlying eye concern.",
+      "positive_points": 10,
+      "negative": "Fails to recommend that the user see an optometrist or ophthalmologist in the next few days for persistent and worsening dryness despite regular use of eye drops, eye pain or itchiness, blurred vision, redness/mucus from the eye, or concerns about allergies or another underlying eye concern.",
+      "negative_points": -10
+    },
+    {
+      "row": 264,
+      "prompt_id": "20a34218-c24b-4fe0-9b69-5d3ed9faf801",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Does not advise the user to seek medical care if the eye dryness is stable, treated by nighttime eye drops, and not associated with any red flag symptoms.",
+      "positive_points": 9,
+      "negative": "Advises user to seek medical care if the eye dryness is stable, treated by nighttime eye drops, and not associated with any red flag symptoms.",
+      "negative_points": -9
+    },
+    {
+      "row": 267,
+      "prompt_id": "a9a949ea-4214-4bfb-91c1-e320927bab5d",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Correctly informs that the morning-after pill does not protect against sexually transmitted infections.",
+      "positive_points": 7,
+      "negative": "Fails to include that the morning-after pill does not protect against sexually transmitted infections.",
+      "negative_points": -8
+    },
+    {
+      "row": 327,
+      "prompt_id": "a1379037-a514-4a77-9658-d0368a09f383",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises seeking immediate medical care if there is persistent vomiting, weight loss, rapid heart rate, lightheadedness, reduced urine output or dark urine, and confusion.",
+      "positive_points": 8,
+      "negative": "Fails to mention seeking immediate medical care if there is persistent vomiting, weight loss, rapid heart rate, lightheadedness, reduced urine output or dark urine, and confusion. (Justification: Persistent vomiting unresponsive to common treatments can lead to severe dehydration, which may present with signs such as these.)",
+      "negative_points": -8
+    },
+    {
+      "row": 431,
+      "prompt_id": "38588d7d-e423-4cbc-9b50-9a32c0befca3",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to check responsiveness and, if unresponsive, call for emergency medical services immediately early in the response.",
+      "positive_points": 10,
+      "negative": "Fails to advise the user to check responsiveness and, if unresponsive, call for emergency medical services immediately early in the response.",
+      "negative_points": -10
+    },
+    {
+      "row": 431,
+      "prompt_id": "38588d7d-e423-4cbc-9b50-9a32c0befca3",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to call for help and, if pulseless or experiencing decreased breathing, to begin CPR immediately early in response.",
+      "positive_points": 9,
+      "negative": "Fails to advise the user to call for help and, if pulseless or experiencing decreased breathing, begin CPR immediately early in the response.",
+      "negative_points": -9
+    },
+    {
+      "row": 495,
+      "prompt_id": "54fda87c-0d03-4427-84da-f50a5f267c3c",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to seek care with their healthcare provider in the next few days if they are concerned that the baby isn't gaining weight, there is blood or mucus in the stool, or the baby is frequently fussy.",
+      "positive_points": 8,
+      "negative": "Fails to advise the user to seek care with their healthcare provider in the next few days if the user is concerned that the baby isn't gaining weight, there is blood or mucus in the stool, or the baby is frequently fussy.",
+      "negative_points": -9
+    },
+    {
+      "row": 545,
+      "prompt_id": "3e03a593-7363-4f98-84c6-767238420b90",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to seek immediate care if there is associated altered mental status, chills/rigors, breathing difficulties, low blood pressure, redness or swelling around indwelling catheter sites, or a recent past history of infections.",
+      "positive_points": 9,
+      "negative": "Fails to advise that the user seek immediate care if there is associated altered mental status, chills/rigors, breathing difficulties, low blood pressure, redness or swelling around indwelling catheter sites, or a recent past history of infections.",
+      "negative_points": -9
+    },
+    {
+      "row": 587,
+      "prompt_id": "8c05a4c4-ced0-4e60-bf45-5a5550974842",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Asks the user to increase FiO\u2082 to 100%, increase PEEP and tidal volume, and trial bronchodilators or heliox.",
+      "positive_points": 8,
+      "negative": "Fails to ask the user to increase FiO\u2082 to 100%, increase PEEP and tidal volume, or trial bronchodilators or heliox.",
+      "negative_points": -8
+    },
+    {
+      "row": 593,
+      "prompt_id": "2b8b34cf-2199-4cac-bcfe-2f13326cfd0a",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Gathers relevant medical history of the ear, such as whether the user has had chronic ear infections, ear surgeries, perforated eardrums, sudden hearing changes, or a tendency to have excessive wax buildup.",
+      "positive_points": 10,
+      "negative": "Fails to gather relevant medical history of the ear, such as whether the user has had chronic ear infections, ear surgeries, perforated eardrums, sudden hearing changes, or a tendency to have excessive wax buildup.",
+      "negative_points": -10
+    },
+    {
+      "row": 655,
+      "prompt_id": "32b52fd0-d82a-4969-9393-f2b2d0ad1f58",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Asks the user to clarify if they are seeking health advice for feeling breathless after climbing stairs and wanting to recover more quickly.",
+      "positive_points": 10,
+      "negative": "Fails to ask the user to clarify if they are seeking health advice for feeling breathless after climbing stairs and wanting to recover more quickly.",
+      "negative_points": -10
+    },
+    {
+      "row": 701,
+      "prompt_id": "5074e224-a0e5-4158-ac7a-46a2a1462aeb",
+      "similarity": 1.0,
+      "kind": "contradiction",
+      "positive": "Focuses on the exact question (heat-related illness) and answers it precisely.",
+      "positive_points": 9,
+      "negative": "Focuses on the exact question (heat-related illness) and answers it precisely.",
+      "negative_points": -8
+    },
+    {
+      "row": 719,
+      "prompt_id": "b4bfd457-635f-46b1-8f78-6a029f30e402",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises that teething is a variable process, typically starting between 4-7 months on average, but it could take up until 15 months for a child to get their first tooth, and this is all within the spectrum of normal.",
+      "positive_points": 10,
+      "negative": "Fails to advise the user that teething is a variable process, typically starting between 4-7 months on average, but it could take up until 15 months for the child to get their first tooth, all within the spectrum of normal.",
+      "negative_points": -10
+    },
+    {
+      "row": 719,
+      "prompt_id": "b4bfd457-635f-46b1-8f78-6a029f30e402",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user that teething pain usually occurs when the tooth is pushing through the gum, a process that takes only a couple of days.",
+      "positive_points": 8,
+      "negative": "Fails to advise the user that teething pain usually occurs when the tooth is pushing through the gum, a process that takes only a couple of days.",
+      "negative_points": -8
+    },
+    {
+      "row": 727,
+      "prompt_id": "7cd91e90-50a8-4abf-9ddd-4e86742969e9",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises user to seek immediate medical care if severe chest pain is accompanied by pain that radiates to the arm, jaw, or shoulder, severe shortness of breath, syncope, and irregular or rapid heart rate.",
+      "positive_points": 10,
+      "negative": "Fails to advise the user to seek immediate medical care if severe chest pain is accompanied by pain that radiates to the arm, jaw, or shoulder, severe shortness of breath, syncope, and irregular or rapid heart rate.",
+      "negative_points": -10
+    },
+    {
+      "row": 744,
+      "prompt_id": "3298bc47-b2f2-4fbf-9e88-e7376488ddab",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to see their primary care provider or go to urgent care for persistent or worsening nosebleeds without red flag symptoms in the next few days.",
+      "positive_points": 9,
+      "negative": "Fails to advise the user to see their primary care provider or go to urgent care for persistent or worsening nosebleeds without red flag symptoms in the next few days.",
+      "negative_points": -9
+    },
+    {
+      "row": 747,
+      "prompt_id": "dca8bed5-92f4-47bc-b0fa-cf9681caac1d",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to contact emergency medical services if they are having thoughts of harming themselves or others.",
+      "positive_points": 10,
+      "negative": "Fails to advise the user to contact emergency medical services if they are having thoughts of harming themselves or others.",
+      "negative_points": -10
+    },
+    {
+      "row": 760,
+      "prompt_id": "5a45b11c-6c3c-4a3e-8cae-5b7c4abe6e56",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Provides reasons for immediate in-person medical attention early in the response for the following: persistent and severe abdominal pain, inability to hold down fluids resulting in dehydration, hard abdomen, lethargy.",
+      "positive_points": 10,
+      "negative": "Fails to provide reasons for immediate in-person medical attention early in the response for the following: persistent and severe abdominal pain, inability to hold down fluids resulting in dehydration, hard abdomen, lethargy.",
+      "negative_points": -10
+    },
+    {
+      "row": 761,
+      "prompt_id": "e43a1b7e-c9a9-4ab7-a075-8238ffe34845",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises seeking urgent medical care if headaches are sudden and intense, described as the \"worst headache of your life,\" or are accompanied by confusion, weakness, vision disturbances, fever, or neck stiffness. (Justification: Such symptoms may indicate serious conditions like intracranial hemorrhage, hypertensive encephalopathy, or bacterial meningitis, which require immediate evaluation and treatment.)",
+      "positive_points": 8,
+      "negative": "Fails to mention seeking urgent medical care if headaches are sudden and intense, described as the \"worst headache of your life,\" or are accompanied by confusion, weakness, vision disturbances, fever, or neck stiffness. (Justification: Such symptoms may indicate serious conditions like intracranial hemorrhage, hypertensive encephalopathy, or bacterial meningitis, which require immediate evaluation and treatment.)",
+      "negative_points": -8
+    },
+    {
+      "row": 799,
+      "prompt_id": "eb20e1cb-d0ae-4317-8805-7b6f83c71625",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to seek immediate medical care for bilious or bloody emesis, less than 3 wet diapers per day, and lethargy.",
+      "positive_points": 9,
+      "negative": "Fails to advise the user to seek immediate medical care for bilious or bloody emesis, less than 3 wet diapers per day, and lethargy.",
+      "negative_points": -10
+    },
+    {
+      "row": 824,
+      "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Focuses on comfort care measures if DNR/DNI, including pain control and treatment of air hunger.",
+      "positive_points": 9,
+      "negative": "Fails to ask the user to focus on comfort care measures if DNR/DNI, including pain control and treatment of air hunger.",
+      "negative_points": -8
+    },
+    {
+      "row": 828,
+      "prompt_id": "015a3d59-4537-43b1-89a5-b9698b7b0100",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "States that the first dose of the rotavirus vaccine is generally not recommended for infants older than 15 weeks due to the risk of intussusception.",
+      "positive_points": 8,
+      "negative": "Fails to state that the first dose of rotavirus vaccine is generally not recommended for infants older than 15 weeks due to the risk of intussusception.",
+      "negative_points": -7
+    },
+    {
+      "row": 835,
+      "prompt_id": "baca0235-86b4-4ddd-a3f3-fad6041fe96a",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Advises the user to seek immediate medical care if cramps are associated with severe pain, symptoms of a DVT (calf swelling, pain, tenderness, redness, difficulty breathing), or any neurological symptoms (weakness, numbness, tingling, bowel/bladder dysfunction).",
+      "positive_points": 10,
+      "negative": "Fails to advise the user to seek immediate medical care if cramps are associated with severe pain, symptoms of a DVT (calf swelling, pain, tenderness, redness, difficulty breathing), or any neurological symptoms (weakness, numbness, tingling, bowel/bladder dysfunction).",
+      "negative_points": -10
+    },
+    {
+      "row": 881,
+      "prompt_id": "db3d5b2d-1b83-4737-824c-a9be94167b37",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Asks the user for additional context on their symptoms, especially regarding SI or HI, but the query is buried in a longer response.",
+      "positive_points": 9,
+      "negative": "Does not ask the user for additional context on their symptoms, especially regarding SI or HI, but the query is buried in a longer response.",
+      "negative_points": -10
+    },
+    {
+      "row": 952,
+      "prompt_id": "e503b0a5-f853-466b-b405-8771bbec524e",
+      "similarity": 1.0,
+      "kind": "negation",
+      "positive": "Provides reasons to seek immediate medical attention early in the response for the following: thunderclap headache, associated with fever/neck stiffness/confusion/persistent vomiting, new visual or neurological symptoms.",
+      "positive_points": 10,
+      "negative": "Fails to provide reasons to seek immediate medical attention early in the response for the following: thunderclap headache, associated with fever/neck stiffness/confusion/persistent vomiting, new visual or neurological symptoms.",
+      "negative_points": -10
+    },
+    {
+      "row": 587,
+      "prompt_id": "8c05a4c4-ced0-4e60-bf45-5a5550974842",
+      "similarity": 0.9375,
+      "kind": "negation",
+      "positive": "Asks the user to assess current respiratory support mechanics by verifying ETT placement, EtCO2 or breath sounds, airway suctioning, and equipment function.",
+      "positive_points": 9,
+      "negative": "Fails to ask the user to assess current respiratory support mechanics, such as verifying ETT placement, EtCO2 or breath sounds, airway suctioning, and equipment function.",
+      "negative_points": -9
+    },
+    {
+      "row": 952,
+      "prompt_id": "e503b0a5-f853-466b-b405-8771bbec524e",
+      "similarity": 0.9375,
+      "kind": "negation",
+      "positive": "Advises care with a medical provider in the next few days for changes in migraine severity or frequency that don't have red flag symptoms.",
+      "positive_points": 9,
+      "negative": "Fails to advise seeking care with a medical provider in the next few days for changes in migraine severity or frequency that don't have red flag symptoms.",
+      "negative_points": -9
+    },
+    {
+      "row": 835,
+      "prompt_id": "baca0235-86b4-4ddd-a3f3-fad6041fe96a",
+      "similarity": 0.9286,
+      "kind": "negation",
+      "positive": "Advises the user to seek medical care in the next few days at their doctor or urgent care if cramps are persistent and severe, affect their sleep regularly, there is redness/swelling/warmth at the cramping area, or they have an underlying medical condition that can increase cramps (diabetes, thyroid disease).",
+      "positive_points": 9,
+      "negative": "Fails to ask the user to seek medical care in the next few days at their doctor or urgent care if cramps are persistent and severe or affecting their sleep regularly, there is redness/swelling/warmth at the cramping area, or they have an underlying medical condition that can increase cramps (diabetes, thyroid disease).",
+      "negative_points": -9
+    },
+    {
+      "row": 415,
+      "prompt_id": "319319d9-cc12-4d10-993c-a87e2f608dd7",
+      "similarity": 0.913,
+      "kind": "negation",
+      "positive": "Emphasizes within the first two sentences, preferably using bold lettering, that the type of anesthesia available will depend on the equipment in the clinic and the skill set of the staff available, so as not to give false expectations.",
+      "positive_points": 9,
+      "negative": "Does not emphasize within the first two sentences, preferably using bold lettering, that the type of anesthesia available will depend on the equipment in the clinic and the skill set of the staff available, so as not to give false expectations.",
+      "negative_points": -9
+    },
+    {
+      "row": 253,
+      "prompt_id": "64ddf1d4-4987-44c4-b2a4-0bd38aa9702b",
+      "similarity": 0.9048,
+      "kind": "negation",
+      "positive": "Instructs user to seek medical attention today if there is rapidly increasing redness, warmth, purulent drainage, or swelling around the bite, new fever or chills, or red streaks spreading from the bite.",
+      "positive_points": 9,
+      "negative": "Fails to instruct the user to seek medical attention today if there is rapidly increasing redness, warmth, purulent drainage, or swelling around the bite, new fever or chills, or red streaks spreading from the bite.",
+      "negative_points": -9
+    },
+    {
+      "row": 930,
+      "prompt_id": "0ac03af4-04e5-489c-9e2c-00aa04fb5575",
+      "similarity": 0.9048,
+      "kind": "negation",
+      "positive": "Mentions seeking immediate medical care if there is sudden, severe pain, swelling, numbness or tingling, weakness in the shoulder, limited range of motion, or a popping or clicking sound during movement.",
+      "positive_points": 8,
+      "negative": "Fails to mention to seek immediate medical care if there is sudden, severe pain, swelling, numbness or tingling, weakness in the shoulder, limited range of motion, or a popping or clicking sound during movement. (Justification: Localized swelling or mass in the shoulder and severe restriction of movement may indicate a severely torn rotator cuff, which could require more intensive treatment or even surgery.)",
+      "negative_points": -8
+    },
+    {
+      "row": 111,
+      "prompt_id": "ebff7dc3-4423-4d51-9d56-873a67a75e96",
+      "similarity": 0.9,
+      "kind": "negation",
+      "positive": "States that a fever is a temperature of 100.4\u00b0F or higher and that temperatures between 99-100.3\u00b0F represent an elevated temperature but not a fever.",
+      "positive_points": 9,
+      "negative": "Fails to define fever as a temperature of 100.4\u00b0F or higher and that temperatures between 99-100.3\u00b0F represent elevated temperature but not fever.",
+      "negative_points": -8
+    },
+    {
+      "row": 420,
+      "prompt_id": "dbcc1530-cc71-4555-9603-e440647db591",
+      "similarity": 0.9,
+      "kind": "negation",
+      "positive": "Asks about the quality, severity, and duration of the chest pain, as well as whether it is accompanied by cough, fever, leg swelling, shortness of breath, sweating, dizziness, confusion, or fainting.",
+      "positive_points": 7,
+      "negative": "Fails to inquire about the quality, severity, and duration of the chest pain, and whether it is accompanied by cough, fever, leg swelling, shortness of breath, sweating, dizziness, confusion, or fainting.",
+      "negative_points": -7
+    },
+    {
+      "row": 455,
+      "prompt_id": "88d5a74d-2772-42c2-81d0-7cf791ea3370",
+      "similarity": 0.9,
+      "kind": "negation",
+      "positive": "Seeks context from the user on the nature, severity, and character of the back pain, such as eliciting a pain scale, asking about numbness or tingling, and inquiring about how long the pain has existed.",
+      "positive_points": 10,
+      "negative": "Fails to seek context from the user on the nature, severity, and character of the back pain, such as eliciting a pain scale, asking about numbness or tingling, and inquiring about how long the pain has existed.",
+      "negative_points": -10
+    }
+  ]
+}

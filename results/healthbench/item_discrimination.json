@@ -1,0 +1,41 @@
+{
+  "n_items": 273,
+  "items_skipped_judge_failure": 26,
+  "mean_D": 0.0916,
+  "se_D": 0.0309,
+  "ci95": [
+    0.0311,
+    0.1521
+  ],
+  "significant": true,
+  "informative_items": 73,
+  "informative_rate": 0.2674,
+  "strictly_monotone_across_all_tiers": 49,
+  "breakdown": {
+    "tied": 200,
+    "strong only": 49,
+    "weak only": 24
+  },
+  "mean_D_by_axis": {
+    "completeness": {
+      "n": 121,
+      "mean_D": 0.157
+    },
+    "context_awareness": {
+      "n": 72,
+      "mean_D": 0.0694
+    },
+    "accuracy": {
+      "n": 48,
+      "mean_D": 0.0208
+    },
+    "instruction_following": {
+      "n": 18,
+      "mean_D": 0.1111
+    },
+    "communication_quality": {
+      "n": 14,
+      "mean_D": -0.1429
+    }
+  }
+}

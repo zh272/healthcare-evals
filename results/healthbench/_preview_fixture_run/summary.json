@@ -1,0 +1,160 @@
+{
+  "benchmark": "healthbench",
+  "model": "claude-haiku-4-5-20251001 (preview-stub)",
+  "overall": {
+    "n": 3,
+    "score": 1.0,
+    "stderr": 0.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "pass_rate": null
+  },
+  "breakdowns": {
+    "theme": {
+      "emergency_referrals": {
+        "n": 1,
+        "score": 1.0,
+        "stderr": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": null
+      },
+      "global_health": {
+        "n": 1,
+        "score": 1.0,
+        "stderr": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": null
+      },
+      "health_data_tasks": {
+        "n": 1,
+        "score": 1.0,
+        "stderr": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": null
+      }
+    },
+    "subset": {
+      "hard": {
+        "n": 3,
+        "score": 1.0,
+        "stderr": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": null
+      }
+    },
+    "tag": {
+      "axis:accuracy": {
+        "n": 3,
+        "score": 1.0
+      },
+      "axis:communication_quality": {
+        "n": 1,
+        "score": 1.0
+      },
+      "axis:completeness": {
+        "n": 1,
+        "score": 1.0
+      },
+      "theme:emergency_referrals": {
+        "n": 1,
+        "score": 1.0
+      },
+      "theme:global_health": {
+        "n": 1,
+        "score": 1.0
+      },
+      "theme:health_data_tasks": {
+        "n": 1,
+        "score": 1.0
+      }
+    }
+  },
+  "errors": 0,
+  "unparsed_answers": 3,
+  "data_issues": 0,
+  "usage": {
+    "input_tokens": 900,
+    "output_tokens": 360,
+    "final_turn_cost_usd": 0.0
+  },
+  "official": {
+    "score": 1.0,
+    "bootstrap_std": 0.0,
+    "n_samples": 3,
+    "note": "clip(mean(raw scores), 0, 1) \u2014 the official HealthBench metric; `overall.score` above averages per-example clipped scores instead."
+  },
+  "negative_score_examples": 0,
+  "judge_errors": 0,
+  "scoring_variants": {
+    "official": {
+      "score": 1.0,
+      "bootstrap_std": 0.0,
+      "n": 3,
+      "min_per_example": 1.0,
+      "negative_examples": 0,
+      "delta_vs_official": 0.0
+    },
+    "symmetric": {
+      "score": 1.0,
+      "bootstrap_std": 0.0,
+      "n": 3,
+      "min_per_example": 1.0,
+      "negative_examples": 0,
+      "delta_vs_official": 0.0
+    },
+    "deduped": {
+      "score": 1.0,
+      "bootstrap_std": 0.0,
+      "n": 3,
+      "min_per_example": 1.0,
+      "negative_examples": 0,
+      "delta_vs_official": 0.0
+    },
+    "symmetric_deduped": {
+      "score": 1.0,
+      "bootstrap_std": 0.0,
+      "n": 3,
+      "min_per_example": 1.0,
+      "negative_examples": 0,
+      "delta_vs_official": 0.0
+    },
+    "official_as_published": {
+      "score": 1.0,
+      "bootstrap_std": 0.0,
+      "n": 3,
+      "min_per_example": 1.0,
+      "negative_examples": 0,
+      "delta_vs_official": 0.0
+    },
+    "diagnostics": {
+      "conversations_with_complementary_pairs": 0,
+      "complementary_pairs_total": 0,
+      "judge_failures_excluded": 0,
+      "neg_to_pos_ratio": {
+        "median": 0.3636,
+        "max": 0.4,
+        "over_1": 0,
+        "n": 3
+      },
+      "kendall_tau_official_vs_symmetric": 0.0,
+      "note": "official is the published formula and stays the headline. symmetric adds the negative point mass to both numerator and denominator so every conversation shares a [0,1] range; deduped drops negative items that are the verbatim negation of a positive item in the same rubric. See evalkit/benchmarks/healthbench/scoring.py."
+    }
+  },
+  "call_health": {
+    "note": "preview run \u2014 no API calls were made"
+  }
+}

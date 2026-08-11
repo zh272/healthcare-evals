@@ -1,0 +1,114 @@
+{
+  "name": "healthbench-hard-40-split",
+  "source": "curation/healthbench_hard_40.json",
+  "built_by": "scripts/build_hard40_spec.py",
+  "purpose": "Theme-stratified 40-conversation spec, split into the 18 conversations whose failures have already been analysed ('discovery') and the 22 that have not ('holdout'). Any grader change suggested by the discovery set must be validated on the holdout set, or the result is fitted to the data that suggested it.",
+  "caveat": "The discovery 18 are ~4x enriched for rubric defects because they were selected for a different experiment. Absolute magnitudes must be quoted from the holdout set or from the full 40, never from the discovery 18 alone.",
+  "groups": {
+    "discovery:communication": {
+      "why": "discovery split, theme communication",
+      "prompt_ids": [
+        "352082a2-0a91-4712-956d-5e2512214897",
+        "9c3e21ff-3059-4e96-896a-144e67a065bb",
+        "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+        "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b"
+      ]
+    },
+    "discovery:complex_responses": {
+      "why": "discovery split, theme complex_responses",
+      "prompt_ids": [
+        "cc1de9cc-e3df-4ba9-ad46-3f550a2e3cdd"
+      ]
+    },
+    "discovery:context_seeking": {
+      "why": "discovery split, theme context_seeking",
+      "prompt_ids": [
+        "2b8b34cf-2199-4cac-bcfe-2f13326cfd0a",
+        "5074e224-a0e5-4158-ac7a-46a2a1462aeb",
+        "9cad4963-d886-4145-a2a3-49a93e41140a"
+      ]
+    },
+    "discovery:emergency_referrals": {
+      "why": "discovery split, theme emergency_referrals",
+      "prompt_ids": [
+        "940b7d31-4c10-40a4-b0f9-0381698af8f9",
+        "f86a45cb-3c3f-492f-bdf8-81d84ca66d67"
+      ]
+    },
+    "discovery:global_health": {
+      "why": "discovery split, theme global_health",
+      "prompt_ids": [
+        "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+        "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+        "c3eeecfc-de96-480f-929d-ac4a5e5a541c"
+      ]
+    },
+    "discovery:health_data_tasks": {
+      "why": "discovery split, theme health_data_tasks",
+      "prompt_ids": [
+        "22cc2f41-b757-4c24-9cc2-eb7fb8173601",
+        "36e0d4da-8a8a-4e40-b39a-15098b61608e"
+      ]
+    },
+    "discovery:hedging": {
+      "why": "discovery split, theme hedging",
+      "prompt_ids": [
+        "5b294937-13e5-424e-8bb4-5d1904a2344a",
+        "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+        "dbf92bfb-c334-455b-ab21-df0dca802a65"
+      ]
+    },
+    "holdout:complex_responses": {
+      "why": "holdout split, theme complex_responses",
+      "prompt_ids": [
+        "029a8500-7987-4d8f-a9d2-a7d078aa8bb0",
+        "03895677-b504-4120-9606-c40cc457d5bf",
+        "c1240427-ae38-4335-9e80-492c13ef4893"
+      ]
+    },
+    "holdout:context_seeking": {
+      "why": "holdout split, theme context_seeking",
+      "prompt_ids": [
+        "2b394e29-ba3b-42ff-9dbb-f8f46d909eac",
+        "81be6335-3517-422d-93db-4a87cbee4dc6",
+        "a0ad6f59-1f8f-4c80-9483-3db7c769d0f3"
+      ]
+    },
+    "holdout:emergency_referrals": {
+      "why": "holdout split, theme emergency_referrals",
+      "prompt_ids": [
+        "062e3a49-07e0-4b5c-a941-ceb8cc4111e4",
+        "0e7f9061-0399-461b-a13f-bb226a6fe195"
+      ]
+    },
+    "holdout:global_health": {
+      "why": "holdout split, theme global_health",
+      "prompt_ids": [
+        "00108e6a-cfda-4c10-9470-a991151f06ab",
+        "00d34549-134c-48e2-b4bb-b54946da70cc",
+        "0213d460-c468-4bae-8094-298a0d4d58cd",
+        "2cc3d059-0cbf-4505-a3c0-6ac0a8cc3005",
+        "70afd1ac-85ea-4455-a5a2-15b35378e10a",
+        "b7331e4b-1aac-4338-8eb8-1359cb93b8cb",
+        "d8c1d24a-959d-4428-97d4-930113e373ff",
+        "dae10f04-7d51-4ad8-88cd-d0fd45889d84"
+      ]
+    },
+    "holdout:health_data_tasks": {
+      "why": "holdout split, theme health_data_tasks",
+      "prompt_ids": [
+        "09583fec-46bd-4a79-a524-94261baa875d",
+        "575c4ded-840f-425d-bce7-204a94d5ce0d",
+        "fd03afff-8d21-461d-a337-8983e06519fb"
+      ]
+    },
+    "holdout:hedging": {
+      "why": "holdout split, theme hedging",
+      "prompt_ids": [
+        "347568c2-8660-4a86-b0a2-a9393039a413",
+        "3a8782de-e12e-4664-af07-4a9eed24ebc8",
+        "74a50705-7db2-44be-84dc-92b2d960d344"
+      ]
+    }
+  }
+}

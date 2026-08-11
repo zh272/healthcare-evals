@@ -1,0 +1,54 @@
+[
+  {
+    "tier": "haiku-4-5",
+    "items": 299,
+    "items_without_vote_data": 0,
+    "split_items": 25,
+    "split_rate_pct": 8.4,
+    "unanimous_items": 274,
+    "verdict_changed_vs_published": 23,
+    "\u2026of which the samples were split (vote's doing)": 13,
+    "\u2026of which unanimous (temperature's doing)": 10,
+    "vote_differs_from_sample0": 11,
+    "missing_published_k1": 7,
+    "missing_k3": 10,
+    "\u2026of which 3-way ties": 2,
+    "missing_delta": 3,
+    "vote_pattern_distribution": {
+      "False/False/False": 168,
+      "True/True/True": 102,
+      "False/True/True": 7,
+      "None/True/True": 6,
+      "None/None/None": 4,
+      "False/False/None": 3,
+      "False/False/True": 3,
+      "None/None/True": 2
+    }
+  },
+  {
+    "tier": "opus-5",
+    "items": 299,
+    "items_without_vote_data": 0,
+    "split_items": 34,
+    "split_rate_pct": 11.4,
+    "unanimous_items": 265,
+    "verdict_changed_vs_published": 24,
+    "\u2026of which the samples were split (vote's doing)": 11,
+    "\u2026of which unanimous (temperature's doing)": 13,
+    "vote_differs_from_sample0": 13,
+    "missing_published_k1": 19,
+    "missing_k3": 18,
+    "\u2026of which 3-way ties": 2,
+    "missing_delta": -1,
+    "vote_pattern_distribution": {
+      "False/False/False": 137,
+      "True/True/True": 118,
+      "False/True/True": 11,
+      "None/None/None": 10,
+      "False/False/True": 8,
+      "False/False/None": 5,
+      "False/None/None": 5,
+      "None/True/True": 2
+    }
+  }
+]

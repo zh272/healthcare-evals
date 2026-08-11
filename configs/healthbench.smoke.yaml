@@ -1,0 +1,49 @@
+# HealthBench baseline smoke run — the cheapest configuration that still produces a
+# real, readable score. Purpose: characterise the benchmark and its judge before
+# committing to an improvement, per HANDOFF §4.
+#
+#   python -m evalkit.runner --config configs/healthbench.smoke.yaml --estimate   # free
+#   python -m evalkit.runner --config configs/healthbench.smoke.yaml --limit 3 --dry-run
+#   python -m evalkit.runner --config configs/healthbench.smoke.yaml             # ~$1.0-1.5
+#
+# Choices, and why:
+#   subset: hard      the unsaturated subset (top models ~0.32 at release). Consensus is
+#                     saturated at ~0.955 and base is 5x the price per point of signal.
+#   sample_size: 30   stratified across themes by the loader. Under the <50 ceiling.
+#   haiku everywhere  cheapest model available in both roles ($1/$5 per MTok). Using the
+#                     same model as subject and judge is itself worth looking at in the
+#                     results — self-grading is a known confound and this run measures
+#                     what it costs.
+benchmark: healthbench
+
+subset: [hard]
+sample_size: 30
+seed: 0
+
+models_under_test:
+  - name: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096          # HealthBench answers are long; truncation would be graded
+                              # as a real (bad) answer, so leave headroom
+    temperature: 0.0
+
+grader:
+  type: llm_judge
+  model:
+    name: claude-haiku-4-5-20251001   # published numbers used gpt-4.1; this is the cheap
+                                      # end. Judge-swap sensitivity is an open question.
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 1024
+    temperature: 0.0
+  max_workers: 6              # rubric items judged concurrently within one conversation
+
+concurrency: 4                # conversations in flight; multiplies with max_workers
+
+# --- cost controls ---
+max_spend_usd: 2.0            # hard stop. Estimated spend is ~$1.0-1.5.
+prompt_caching: true          # caches the judge's conversation prefix across rubric items
+
+data_dir: data
+output_dir: results
+cache_responses: true         # re-rendering the report or re-grading is then free
+report_title: "HealthBench Hard — baseline smoke (Haiku 4.5, n=30)"

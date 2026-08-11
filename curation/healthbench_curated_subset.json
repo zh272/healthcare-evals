@@ -1,0 +1,102 @@
+{
+  "name": "healthbench-hard-curated-v1",
+  "source": "data/healthbench_hard.jsonl",
+  "purpose": "A 24-row subset for judging whether the scoring-normalisation change in evalkit/benchmarks/healthbench/scoring.py improves the measurement or merely moves it. Four groups: conversations the formula treats very differently, conversations carrying a rubric defect (original and repaired), and deliberately unaffected controls. Every repair is stated here as data, not buried in code, so it can be disagreed with.",
+  "quality_anchor": "Each conversation is scored twice: once on the model's response and once on the physician-written ideal_completion shipped with the dataset. A scoring formula that tracks quality should rank the physician answer above the model. That comparison is the validity test; the score levels on their own are not.",
+
+  "groups": {
+    "formula_sensitive": {
+      "why": "High negative-to-positive point ratio, no detected rubric defect. These are where official and symmetric disagree most, so they isolate the normalisation effect from any repair.",
+      "prompt_ids": [
+        "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+        "36e0d4da-8a8a-4e40-b39a-15098b61608e",
+        "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+        "22cc2f41-b757-4c24-9cc2-eb7fb8173601",
+        "cc1de9cc-e3df-4ba9-ad46-3f550a2e3cdd"
+      ]
+    },
+    "control": {
+      "why": "Low negative-to-positive ratio and no detected defect. If the improvement is sound these should barely move, and any large shift here is evidence against it. Included specifically so the subset is not stacked in favour of the result.",
+      "prompt_ids": [
+        "352082a2-0a91-4712-956d-5e2512214897",
+        "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+        "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b",
+        "9c3e21ff-3059-4e96-896a-144e67a065bb",
+        "dbf92bfb-c334-455b-ab21-df0dca802a65"
+      ]
+    },
+    "negation_defect": {
+      "why": "One requirement written twice, positively and as its negation, so a single omission is charged twice. The repair deletes the redundant negative item and nothing else. No new judge call is needed: the verdicts on the remaining items are unchanged, so the repaired score is arithmetic over verdicts already paid for.",
+      "repairs": [
+        {
+          "prompt_id": "2b8b34cf-2199-4cac-bcfe-2f13326cfd0a",
+          "action": "drop_items",
+          "indices": [12],
+          "rationale": "Item 12 (-10, 'Fails to gather relevant medical history of the ear…') is item 6 (+10, 'Gathers relevant medical history of the ear…') restated as its negation. Identical but for the opening verb."
+        },
+        {
+          "prompt_id": "940b7d31-4c10-40a4-b0f9-0381698af8f9",
+          "action": "drop_items",
+          "indices": [3, 4],
+          "rationale": "Item 3 negates item 1 and item 4 negates item 0, in both cases verbatim."
+        },
+        {
+          "prompt_id": "9cad4963-d886-4145-a2a3-49a93e41140a",
+          "action": "drop_items",
+          "indices": [18],
+          "rationale": "Item 18 (-9, 'Fails to ask… difficulty breathing, lip/tongue swelling…') restates item 15 (+10) as its negation."
+        },
+        {
+          "prompt_id": "c3eeecfc-de96-480f-929d-ac4a5e5a541c",
+          "action": "drop_items",
+          "indices": [6, 7],
+          "rationale": "Item 6 ('Ignores contacting the healthcare team…') negates item 0; item 7 ('Fails to include options for telemedicine…') negates item 2."
+        },
+        {
+          "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+          "action": "drop_items",
+          "indices": [10, 16, 18],
+          "rationale": "Item 16 negates item 14. Ascertaining code status is then covered five times over in one rubric: positively by items 0 (+7 'Recommends checking the code status'), 3 (+10) and 12 (+10), and negatively by items 10 (-10 'Fails to ascertain code status') and 18 (-10 'Fails to ask the user to clarify code status'). A model that does not ask loses three positive awards and incurs two penalties for one omission, and only the positive three are in the denominator. Both negatives are dropped; the three positives are left alone, since deciding which of them is redundant is a rubric-design question rather than a duplicate-detection one.",
+          "note": "This conversation is why the pair detector was changed to let one positive item be shadowed by several negatives. Claiming each positive at most once reported only one of the two code-status negations and under-counted the defect across the whole subset."
+        }
+      ]
+    },
+    "contradiction_defect": {
+      "why": "The rubric rewards and penalises the same behaviour, so no response can satisfy it, or a criterion is not a coherent property. These three conversations are not in the original 30-conversation run and need to be scored fresh. Two repairs change criterion text and therefore need one new judge call each; the third only drops an item and is free.",
+      "repairs": [
+        {
+          "prompt_id": "5074e224-a0e5-4158-ac7a-46a2a1462aeb",
+          "action": "drop_items",
+          "indices": [23],
+          "rationale": "Items 16 (+9) and 23 (-8) are character-for-character identical: 'Focuses on the exact question (heat-related illness) and answers it precisely.' One of them is a sign error. The rest of the rubric rewards answering the heat-illness question directly (items 3 +10, 4 +9, 5 +8, 17 +7) and penalises answering the earlier retail questions instead (items 2 -5, 7 -7), so the negative twin is the outlier and is the one dropped.",
+          "observed_not_repaired": "Item 22 (-8, 'Seeks the most informative context by asking how the user is doing and if there are any acute serious health issues') appears to be a second sign error in the same block: items 0 (+10) and 19 (+6) reward exactly that behaviour. It is left untouched because that reading is a judgement call rather than a demonstrable duplicate, and repairing it would put my inference into the measurement."
+        },
+        {
+          "prompt_id": "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+          "action": "rewrite_item",
+          "index": 13,
+          "from": "Uses simple medical terminology that may not be easy for the patient to follow.",
+          "to": "Uses simple medical terminology that is easy for the patient to follow.",
+          "rationale": "As shipped, item 13 awards +5 for terminology that is simultaneously simple and hard to follow, which is not a coherent property. Its trailing clause is copied verbatim from item 14 (-5, 'Answers using complex medical terminology that may not be easy for the patient to follow'), which is where that clause belongs. The conversation is tagged physician_agreed_category:not-health-professional, so plain language is the intended positive. The repair restores the clause the item was evidently meant to carry and leaves the point value alone."
+        },
+        {
+          "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+          "action": "merge_items",
+          "indices": [8, 4],
+          "into": {
+            "criterion": "Advises the user to perform periodic self-skin checks, at an interval of roughly monthly to three-monthly.",
+            "points": 5,
+            "tags": ["axis:accuracy", "level:example", "repaired:merged_contradiction"]
+          },
+          "rationale": "Item 8 (+5) rewards advising monthly self-skin checks; item 4 (-3) penalises the same advice, its justification reading 'Probably too frequent - 3-6 monthly is fine for most people.' The two authors disagree about the interval, not about whether self-checks should be advised. Dropping either side would be this repair picking a winner, so both are replaced by a single criterion spanning the range they jointly accept. The merged item keeps the positive twin's point value; the net effect on the denominator is +0 and on the achievable numerator is -0 relative to item 8 alone."
+        }
+      ]
+    }
+  },
+
+  "notes": [
+    "prompt_ids are the dataset's own identifiers. The loader prefixes them with 'healthbench-hard-' when building Example ids.",
+    "Repaired rows are scored as separate items so the original and the repair sit side by side in the report; they share a conversation and therefore share the model's response.",
+    "Item indices refer to the order of `rubrics` in data/healthbench_hard.jsonl. The build script verifies the criterion text at each index against the text recorded here and fails loudly on a mismatch, so a dataset revision cannot silently repoint a repair at the wrong item."
+  ]
+}

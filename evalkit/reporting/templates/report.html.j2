@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  :root { --bd:#e3e6ea; --mut:#667085; --ok:#0f7b3f; --okbg:#e8f5ec; --bad:#b42318; --badbg:#fdeceb; --hd:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         margin: 0; padding: 24px; color: #111; background: #fff; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  .sub { color: var(--mut); margin-bottom: 20px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--bd); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--hd); font-weight: 600; position: sticky; top: 0; z-index: 2; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { border: 1px solid var(--bd); border-radius: 8px; padding: 12px 16px; min-width: 200px; }
+  .card .name { font-weight: 600; }
+  .card .big { font-size: 26px; font-weight: 600; margin: 4px 0; }
+  .meta, .card .small { color: var(--mut); font-size: 12px; }
+  .warn { color: var(--bad); font-size: 12px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #fafbfc; border: 1px solid var(--bd);
+        border-radius: 6px; padding: 8px; margin: 6px 0; max-height: 420px; overflow: auto; font-size: 12px; }
+  details > summary { cursor: pointer; color: #1f5fbf; font-size: 12px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .pass { background: var(--okbg); color: var(--ok); }
+  .fail { background: var(--badbg); color: var(--bad); }
+  /* rubric-scored benchmarks have no pass/fail verdict — neither green nor red */
+  .neutral { background: var(--hd); color: var(--fg); border: 1px solid var(--bd); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--bd); border-radius: 6px; background: #fff; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable::after { content: " ⇅"; color: var(--mut); font-size: 11px; }
+  tr.hidden { display: none; }
+  .q { margin-bottom: 4px; }
+  footer { margin-top: 28px; color: var(--mut); font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>{{ title }}</h1>
+<div class="sub">benchmark: <b>{{ benchmark }}</b> &middot; generated {{ generated_at }} &middot; {{ rows|length }} examples &middot; {{ models|length }} model(s)</div>
+
+<h2>Overall</h2>
+<div class="cards">
+  {% for s in summaries %}
+  <div class="card">
+    <div class="name">{{ s.model }}</div>
+    <div class="big">{{ '%.1f'|format(s.overall.score * 100) }}%</div>
+    <div class="small">n={{ s.overall.n }} &middot; ±{{ '%.1f'|format(s.overall.stderr * 100) }} pp (SE)</div>
+    {% if s.overall.pass_rate is not none %}<div class="small">pass rate {{ '%.1f'|format(s.overall.pass_rate * 100) }}%</div>{% endif %}
+    {% if s.overall_excluding_flagged %}
+      <div class="small">excl. flagged: {{ '%.1f'|format(s.overall_excluding_flagged.score * 100) }}% (n={{ s.overall_excluding_flagged.n }})</div>
+    {% endif %}
+    <div class="small">errors {{ s.errors }} &middot; unparsed {{ s.unparsed_answers }}</div>
+    {% if s.usage %}<div class="small">tokens in/out: {{ s.usage.get('input_tokens', 0) }} / {{ s.usage.get('output_tokens', 0) }}
+      {%- if s.usage.get('cache_read_input_tokens') %} &middot; {{ s.usage.get('cache_read_input_tokens') }} cached{% endif %}</div>{% endif %}
+    {% if s.official %}<div class="small">official metric: {{ '%.1f'|format(s.official.score * 100) }}% ± {{ '%.1f'|format(s.official.bootstrap_std * 100) }} pp</div>{% endif %}
+    {% if s.spend %}<div class="small">run spend: ${{ '%.4f'|format(s.spend.total_usd) }}{% if s.spend.budget_exhausted %} <span class="warn">(budget cap hit — partial run)</span>{% endif %}</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+{% for key in strata_keys %}
+<h2>Breakdown by {{ key }}</h2>
+<table>
+  <thead><tr><th>{{ key }}</th>{% for m in models %}<th>{{ m }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% set buckets = [] %}
+  {% for s in summaries %}{% for b in s.breakdowns.get(key, {}).keys() %}{% if b not in buckets %}{% set _ = buckets.append(b) %}{% endif %}{% endfor %}{% endfor %}
+  {% for b in buckets|sort %}
+    <tr>
+      <td>{{ b }}</td>
+      {% for m in models %}
+        {% set st = summaries_by_model[m].breakdowns.get(key, {}).get(b) %}
+        <td>{% if st %}{{ '%.1f'|format(st.score * 100) }}% <span class="meta">(n={{ st.n }})</span>{% else %}&mdash;{% endif %}</td>
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+
+<h2>Per-example results</h2>
+<div class="controls">
+  <input id="q" type="search" placeholder="filter text…" size="28">
+  <select id="cat"><option value="">all categories</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+  <select id="res"><option value="">all results</option><option value="pass">pass only</option><option value="fail">fail only</option><option value="disagree">models disagree</option></select>
+  <button id="expand">expand all</button><button id="collapse">collapse all</button>
+  <span id="count" class="meta"></span>
+</div>
+<table id="tbl">
+  <thead>
+    <tr>
+      <th class="sortable" data-col="0">id</th>
+      <th class="sortable" data-col="1">category</th>
+      <th>input</th>
+      {# columns: 0 id, 1 category, 2 input, then per model: output, score, grading.
+         The score column is therefore 4 + 3*i, not 3 + 3*i — with the old offset,
+         clicking "score" sorted by the output text and looked random. #}
+      {% for m in models %}<th>{{ m }} — output</th><th class="sortable" data-col="{{ 4 + loop.index0 * 3 }}">score</th><th>grading</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr data-cat="{{ r.category }}" data-res="{% set ps = r.cells | map(attribute='passed') | list %}{% if ps|select('equalto', true)|list|length == ps|length %}pass{% elif ps|select('equalto', false)|list|length == ps|length %}fail{% else %}disagree{% endif %}">
+      <td>{{ r.id }}</td>
+      <td>{{ r.category }}</td>
+      <td>{{ r.input_html|safe }}</td>
+      {% for c in r.cells %}
+        <td>{{ c.output_html|safe }}</td>
+        {# A missing score must not sort as -1: HealthBench per-example scores are
+           legitimately negative (down to -4), so -1 would bury real rows under blanks.
+           Blanks carry no data-sort and are pushed to the end by the comparator. #}
+        <td {% if c.score is not none %}data-sort="{{ c.score }}"{% endif %}>
+          {% if c.score is not none %}
+            {# passed is None for rubric-scored benchmarks like HealthBench; colouring
+               those red implied every conversation failed. Neutral pill instead. #}
+            <span class="pill {% if c.passed is none %}neutral{% elif c.passed %}pass{% else %}fail{% endif %}">{{ '%.2f'|format(c.score) }}</span>
+          {% else %}&mdash;{% endif %}
+        </td>
+        <td>{{ c.grade_html|safe }}</td>
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<footer>
+  {% if notes %}<p><b>Caveats:</b> {{ notes }}</p>{% endif %}
+  <details><summary>run config</summary><pre>{{ config_snapshot }}</pre></details>
+</footer>
+
+<script>
+(function () {
+  const tbl = document.getElementById('tbl');
+  const rows = Array.from(tbl.tBodies[0].rows);
+  const q = document.getElementById('q'), cat = document.getElementById('cat'),
+        res = document.getElementById('res'), count = document.getElementById('count');
+
+  function apply() {
+    const t = q.value.toLowerCase(), c = cat.value, r = res.value;
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (!t || row.innerText.toLowerCase().includes(t))
+              && (!c || row.dataset.cat === c)
+              && (!r || row.dataset.res === r);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    }
+    count.textContent = shown + ' / ' + rows.length + ' shown';
+  }
+  [q, cat, res].forEach(el => el.addEventListener('input', apply));
+
+  tbl.querySelectorAll('th.sortable').forEach(th => {
+    let asc = true;
+    th.addEventListener('click', () => {
+      const i = +th.dataset.col;
+      const body = tbl.tBodies[0];
+      rows.sort((a, b) => {
+        const ad = a.cells[i].dataset.sort, bd = b.cells[i].dataset.sort;
+        // Cells with an explicit data-sort are numeric; cells without one are blanks
+        // and always sort last, in both directions, so they never displace real rows.
+        const an = ad !== undefined ? parseFloat(ad) : NaN;
+        const bn = bd !== undefined ? parseFloat(bd) : NaN;
+        const aNum = !isNaN(an), bNum = !isNaN(bn);
+        if (aNum && bNum) return asc ? an - bn : bn - an;
+        if (aNum !== bNum) return aNum ? -1 : 1;
+        if (ad === undefined && bd === undefined) {
+          const cmp = a.cells[i].innerText.trim()
+                       .localeCompare(b.cells[i].innerText.trim(), undefined, {numeric: true});
+          return asc ? cmp : -cmp;
+        }
+        return 0;
+      });
+      asc = !asc;
+      rows.forEach(r => body.appendChild(r));
+    });
+  });
+
+  document.getElementById('expand').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = true);
+  document.getElementById('collapse').onclick = () =>
+    tbl.querySelectorAll('details').forEach(d => d.open = false);
+
+  apply();
+})();
+</script>
+</body>
+</html>

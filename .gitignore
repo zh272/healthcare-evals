@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.sqlite
+
+# Benchmark source data is NOT checked in — it is redistributable only from its own
+# source, and every script that needs it prints the download command. Fetch with:
+#   python3 scripts/download_healthbench.py --subset hard
+data/
+
+# Everything under results/ IS checked in, deliberately. It is 27 MB with no single file
+# over 5 MB, and it is what makes `python3 scripts/verify_claims.py` and the free
+# reproduction commands in claude_run_eval_improvement.md §3.2–3.3 work on a fresh clone
+# with no API key. The judge verdicts in each run's raw_results.jsonl are the evidence
+# behind every number in the deliverables; without them a reader has to pay $16 to check
+# a single claim.

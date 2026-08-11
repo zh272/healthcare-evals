@@ -1,0 +1,31 @@
+{
+  "original rubrics": {
+    "n_paired": 36,
+    "by_responder": {
+      "model": {
+        "n": 18,
+        "mean_abs_delta": 0.1561,
+        "median_abs_delta": 0.1366,
+        "max_abs_delta": 0.32,
+        "score_level": 0.1825,
+        "swing_as_pct_of_level": 85.5
+      },
+      "ideal": {
+        "n": 18,
+        "mean_abs_delta": 0.1093,
+        "median_abs_delta": 0.1164,
+        "max_abs_delta": 0.3429,
+        "score_level": 0.203,
+        "swing_as_pct_of_level": 53.9
+      },
+      "all": {
+        "n": 36,
+        "mean_abs_delta": 0.1327,
+        "median_abs_delta": 0.1261,
+        "max_abs_delta": 0.3429,
+        "score_level": 0.1928,
+        "swing_as_pct_of_level": 68.9
+      }
+    }
+  }
+}

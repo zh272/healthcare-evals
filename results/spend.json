@@ -1,0 +1,54 @@
+{
+  "runs": [
+    {
+      "run": "ablation/convention",
+      "usd": 0.3492,
+      "calls": 0,
+      "models": "claude-haiku-4-5-20251001",
+      "capped_at": null,
+      "budget_exhausted": false
+    },
+    {
+      "run": "ablation/noteblind",
+      "usd": 0.1536,
+      "calls": 0,
+      "models": "claude-haiku-4-5-20251001",
+      "capped_at": null,
+      "budget_exhausted": false
+    },
+    {
+      "run": "healthbench/2026-08-10T14-43-38",
+      "usd": 1.0125,
+      "calls": 466,
+      "models": "claude-haiku-4-5-20251001",
+      "capped_at": 2.0,
+      "budget_exhausted": false
+    },
+    {
+      "run": "healthbench/2026-08-10T16-25-51",
+      "usd": 0.3894,
+      "calls": 159,
+      "models": "claude-haiku-4-5-20251001",
+      "capped_at": 2.0,
+      "budget_exhausted": false
+    },
+    {
+      "run": "healthbench/curated",
+      "usd": null,
+      "calls": 0,
+      "models": "-",
+      "capped_at": null,
+      "budget_exhausted": false
+    },
+    {
+      "run": "healthbench/curated_sonnet_judge",
+      "usd": null,
+      "calls": 0,
+      "models": "-",
+      "capped_at": null,
+      "budget_exhausted": false
+    }
+  ],
+  "total_usd": 1.9047,
+  "total_calls": 625
+}

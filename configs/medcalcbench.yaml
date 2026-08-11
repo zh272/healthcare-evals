@@ -1,0 +1,44 @@
+benchmark: medcalcbench
+
+loader_options:
+  # verified = MedCalc-Bench Verified, 1,100-row test split, corrected labels (recommended).
+  # v1.2 = 1,100 rows, reproducibility only. v1.0 = original 1,047 rows, GATED on HuggingFace.
+  source: verified
+  # data_file: /path/to/test_data.csv   # bypass the download entirely
+  strict_row_count: false               # true = hard-fail if the release row count changed
+
+# subset: filter by MedCalc-Bench category (e.g. [lab test, risk, severity, physical,
+# diagnosis, date, dosage conversion]). Omit / null = all categories.
+subset: null
+
+# null = full test split (~1,047). An int takes a stratified sample across calculators.
+sample_size: null
+seed: 0
+
+models_under_test:
+  - name: claude-sonnet-4-5
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 2048
+    temperature: 0.0
+  # - name: claude-haiku-4-5-20251001
+  #   api_key_env: ANTHROPIC_API_KEY
+  #   max_tokens: 2048
+  #   temperature: 0.0
+
+grader:
+  type: deterministic          # MedCalc-Bench needs no judge model
+
+prompt_style: json_cot         # json_cot (matches the original repo) | tagged
+
+concurrency: 8
+
+# --- cost controls ---
+max_spend_usd: null      # e.g. 5.0 -> hard stop at $5; partial results are still written
+prompt_caching: true     # no effect here (MedCalc prompts share no large prefix), harmless
+# pricing:               # override $/MTok if the published rates move
+#   claude-sonnet-4-5: {input: 3.0, cache_write: 3.75, cache_read: 0.30, output: 15.0}
+
+data_dir: data
+output_dir: results
+cache_responses: true
+report_title: "MedCalc-Bench — Claude"

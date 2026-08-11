@@ -1,0 +1,43 @@
+benchmark: medagentbench
+
+loader_options:
+  version: v2                # v2 = test_data_v2.json (the 300-task set); v1 is the earlier, smaller file
+  # data_file: /path/to/test_data_v2.json
+  # funcs_file: /path/to/funcs_v1.json
+
+subset: null                 # e.g. [task1, task4] to run specific categories
+sample_size: null
+seed: 0
+
+interaction_mode: text       # text = official GET/POST/FINISH protocol. tools = Claude tool-use (NOT official).
+max_agent_steps: 8           # upstream default is 5 rounds; raise carefully, it changes scores
+
+env_options:
+  api_base: http://localhost:8080/fhir/
+  execute_posts: false       # false = official behaviour (POSTs are recorded, not sent)
+  # offline: true            # replay canned responses instead of a live server (smoke tests)
+
+grader:
+  type: deterministic
+
+grader_options:
+  backend: refsol            # refsol = official. builtin = unofficial fallback, smoke tests only.
+  refsol_path: data/MedAgentBench/src/server/tasks/medagentbench/refsol.py
+
+models_under_test:
+  - name: claude-sonnet-4-5
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 2048
+    temperature: 0.0
+
+concurrency: 1               # forced to 1 anyway: the environment is stateful
+
+# --- cost controls ---
+max_spend_usd: 15.0
+prompt_caching: true         # caches the ~12 KB FHIR function list, which is otherwise
+                             # resent on every step of all 300 tasks
+
+data_dir: data
+output_dir: results
+cache_responses: true
+report_title: "MedAgentBench — Claude"

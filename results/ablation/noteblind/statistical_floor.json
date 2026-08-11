@@ -1,0 +1,335 @@
+{
+  "n": 1100,
+  "floor": 0.13,
+  "by_output_type": {
+    "date": {
+      "n": 60,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "decimal": {
+      "n": 640,
+      "correct": 74,
+      "rate": 0.115625
+    },
+    "integer": {
+      "n": 400,
+      "correct": 69,
+      "rate": 0.1725
+    }
+  },
+  "by_category": {
+    "date": {
+      "n": 60,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "diagnosis": {
+      "n": 60,
+      "correct": 15,
+      "rate": 0.25
+    },
+    "dosage": {
+      "n": 40,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "lab test": {
+      "n": 380,
+      "correct": 23,
+      "rate": 0.060526315789473685
+    },
+    "physical": {
+      "n": 240,
+      "correct": 37,
+      "rate": 0.15416666666666667
+    },
+    "risk": {
+      "n": 240,
+      "correct": 63,
+      "rate": 0.2625
+    },
+    "severity": {
+      "n": 80,
+      "correct": 5,
+      "rate": 0.0625
+    }
+  },
+  "by_calculator": {
+    "APACHE II Score": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Adjusted Body Weight": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "Albumin Corrected Anion Gap": {
+      "n": 20,
+      "correct": 1,
+      "rate": 0.05
+    },
+    "Albumin Corrected Delta Gap": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Albumin Corrected Delta Ratio": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Anion Gap": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "Body Mass Index (BMI)": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "Body Surface Area Calculator": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "CKD-EPI Equations for Glomerular Filtration Rate": {
+      "n": 20,
+      "correct": 1,
+      "rate": 0.05
+    },
+    "CURB-65 Score for Pneumonia Severity": {
+      "n": 20,
+      "correct": 8,
+      "rate": 0.4
+    },
+    "Calcium Correction for Hypoalbuminemia": {
+      "n": 20,
+      "correct": 3,
+      "rate": 0.15
+    },
+    "Caprini Score for Venous Thromboembolism (2005)": {
+      "n": 20,
+      "correct": 6,
+      "rate": 0.3
+    },
+    "Centor Score (Modified/McIsaac) for Strep Pharyngitis": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Charlson Comorbidity Index (CCI)": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Child-Pugh Score for Cirrhosis Mortality": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Creatinine Clearance (Cockcroft-Gault Equation)": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Delta Gap": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "Delta Ratio": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "Estimated Date of Conception": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Estimated Due Date": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Estimated Gestational Age": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "FeverPAIN Score for Strep Pharyngitis": {
+      "n": 20,
+      "correct": 7,
+      "rate": 0.35
+    },
+    "Fibrosis-4 (FIB-4) Index for Liver Fibrosis": {
+      "n": 20,
+      "correct": 3,
+      "rate": 0.15
+    },
+    "Fractional Excretion of Sodium (FENa)": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Framingham Risk Score for Hard Coronary Heart Disease": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Free Water Deficit": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Glasgow Coma Score (GCS)": {
+      "n": 20,
+      "correct": 5,
+      "rate": 0.25
+    },
+    "Glasgow-Blatchford Bleeding Score (GBS)": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "HAS-BLED Score for Major Bleeding Risk": {
+      "n": 20,
+      "correct": 7,
+      "rate": 0.35
+    },
+    "HEART Score for Major Cardiac Events": {
+      "n": 20,
+      "correct": 6,
+      "rate": 0.3
+    },
+    "HOMA-IR (Homeostatic Model Assessment for Insulin Resistance)": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Ideal Body Weight": {
+      "n": 20,
+      "correct": 10,
+      "rate": 0.5
+    },
+    "LDL Calculated": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "MDRD GFR Equation": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "MELD Na (UNOS/OPTN)": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "Maintenance Fluids Calculations": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "Mean Arterial Pressure (MAP)": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "Morphine Milligram Equivalents (MME) Calculator": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "PERC Rule for Pulmonary Embolism": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "PSI Score: Pneumonia Severity Index for CAP": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "QTc Bazett Calculator": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "QTc Framingham Calculator": {
+      "n": 20,
+      "correct": 2,
+      "rate": 0.1
+    },
+    "QTc Fridericia Calculator": {
+      "n": 20,
+      "correct": 1,
+      "rate": 0.05
+    },
+    "QTc Hodges Calculator": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "QTc Rautaharju Calculator": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Revised Cardiac Risk Index for Pre-Operative Risk": {
+      "n": 20,
+      "correct": 10,
+      "rate": 0.5
+    },
+    "SIRS Criteria": {
+      "n": 20,
+      "correct": 8,
+      "rate": 0.4
+    },
+    "Sequential Organ Failure Assessment (SOFA) Score": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Serum Osmolality": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Sodium Correction for Hyperglycemia": {
+      "n": 20,
+      "correct": 1,
+      "rate": 0.05
+    },
+    "Steroid Conversion Calculator": {
+      "n": 20,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Target weight": {
+      "n": 20,
+      "correct": 4,
+      "rate": 0.2
+    },
+    "Wells' Criteria for DVT": {
+      "n": 20,
+      "correct": 14,
+      "rate": 0.7
+    },
+    "Wells' Criteria for Pulmonary Embolism": {
+      "n": 20,
+      "correct": 8,
+      "rate": 0.4
+    }
+  }
+}

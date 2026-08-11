@@ -1,0 +1,23 @@
+# 3-model sweep, all 300 tasks. Planned cost ~$24.
+benchmark: medagentbench
+loader_options: {version: v2}
+subset: null
+sample_size: null
+seed: 0
+interaction_mode: text       # official protocol
+max_agent_steps: 8
+env_options: {api_base: "http://localhost:8080/fhir/", execute_posts: false}
+grader: {type: deterministic}
+grader_options:
+  backend: refsol            # switch to builtin if refsol.py isn't downloaded yet
+  refsol_path: data/MedAgentBench/src/server/tasks/medagentbench/refsol.py
+models_under_test:
+  - {name: claude-haiku-4-5,  api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+  - {name: claude-sonnet-4-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+  - {name: claude-opus-5,     api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048, temperature: 0.0}
+concurrency: 1
+max_spend_usd: 35.0
+prompt_caching: true
+data_dir: data
+output_dir: results
+report_title: "MedAgentBench — Haiku vs Sonnet vs Opus"

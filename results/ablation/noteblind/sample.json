@@ -1,0 +1,279 @@
+{
+  "seed": 20260810,
+  "n": 30,
+  "stratified_by": "output_type",
+  "ids": [
+    "medcalc-1",
+    "medcalc-1002",
+    "medcalc-102",
+    "medcalc-1063",
+    "medcalc-1080",
+    "medcalc-13",
+    "medcalc-149",
+    "medcalc-187",
+    "medcalc-20",
+    "medcalc-262",
+    "medcalc-305",
+    "medcalc-368",
+    "medcalc-403",
+    "medcalc-501",
+    "medcalc-536",
+    "medcalc-547",
+    "medcalc-552",
+    "medcalc-558",
+    "medcalc-606",
+    "medcalc-629",
+    "medcalc-634",
+    "medcalc-67",
+    "medcalc-70",
+    "medcalc-703",
+    "medcalc-753",
+    "medcalc-803",
+    "medcalc-845",
+    "medcalc-863",
+    "medcalc-867",
+    "medcalc-881"
+  ],
+  "manifest": [
+    {
+      "id": "medcalc-1",
+      "calculator_name": "Creatinine Clearance (Cockcroft-Gault Equation)",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "25.2381"
+    },
+    {
+      "id": "medcalc-1002",
+      "calculator_name": "Steroid Conversion Calculator",
+      "category": "dosage",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "6.11006"
+    },
+    {
+      "id": "medcalc-102",
+      "calculator_name": "Calcium Correction for Hypoalbuminemia",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "8.56"
+    },
+    {
+      "id": "medcalc-1063",
+      "calculator_name": "Estimated Date of Conception",
+      "category": "date",
+      "output_type": "date",
+      "answer_type": "date",
+      "ground_truth": "04/25/2003"
+    },
+    {
+      "id": "medcalc-1080",
+      "calculator_name": "Estimated Date of Conception",
+      "category": "date",
+      "output_type": "date",
+      "answer_type": "date",
+      "ground_truth": "06/28/2017"
+    },
+    {
+      "id": "medcalc-13",
+      "calculator_name": "Creatinine Clearance (Cockcroft-Gault Equation)",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "86.89835"
+    },
+    {
+      "id": "medcalc-149",
+      "calculator_name": "MDRD GFR Equation",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "49.32243"
+    },
+    {
+      "id": "medcalc-187",
+      "calculator_name": "QTc Bazett Calculator",
+      "category": "physical",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "537.18013"
+    },
+    {
+      "id": "medcalc-20",
+      "calculator_name": "Creatinine Clearance (Cockcroft-Gault Equation)",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "63.27379"
+    },
+    {
+      "id": "medcalc-262",
+      "calculator_name": "HEART Score for Major Cardiac Events",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "5"
+    },
+    {
+      "id": "medcalc-305",
+      "calculator_name": "Centor Score (Modified/McIsaac) for Strep Pharyngitis",
+      "category": "severity",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "3"
+    },
+    {
+      "id": "medcalc-368",
+      "calculator_name": "HAS-BLED Score for Major Bleeding Risk",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "2"
+    },
+    {
+      "id": "medcalc-403",
+      "calculator_name": "Glasgow-Blatchford Bleeding Score (GBS)",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "7"
+    },
+    {
+      "id": "medcalc-501",
+      "calculator_name": "Free Water Deficit",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "-0.82813"
+    },
+    {
+      "id": "medcalc-536",
+      "calculator_name": "Anion Gap",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "22.2"
+    },
+    {
+      "id": "medcalc-547",
+      "calculator_name": "CURB-65 Score for Pneumonia Severity",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "3"
+    },
+    {
+      "id": "medcalc-552",
+      "calculator_name": "CURB-65 Score for Pneumonia Severity",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "0"
+    },
+    {
+      "id": "medcalc-558",
+      "calculator_name": "CURB-65 Score for Pneumonia Severity",
+      "category": "risk",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "2"
+    },
+    {
+      "id": "medcalc-606",
+      "calculator_name": "Framingham Risk Score for Hard Coronary Heart Disease",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "24.904"
+    },
+    {
+      "id": "medcalc-629",
+      "calculator_name": "PERC Rule for Pulmonary Embolism",
+      "category": "diagnosis",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "1"
+    },
+    {
+      "id": "medcalc-634",
+      "calculator_name": "PERC Rule for Pulmonary Embolism",
+      "category": "diagnosis",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "3"
+    },
+    {
+      "id": "medcalc-67",
+      "calculator_name": "Mean Arterial Pressure (MAP)",
+      "category": "physical",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "90.0"
+    },
+    {
+      "id": "medcalc-70",
+      "calculator_name": "Mean Arterial Pressure (MAP)",
+      "category": "physical",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "68.33333"
+    },
+    {
+      "id": "medcalc-703",
+      "calculator_name": "QTc Hodges Calculator",
+      "category": "physical",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "562.74955"
+    },
+    {
+      "id": "medcalc-753",
+      "calculator_name": "Body Surface Area Calculator",
+      "category": "physical",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "2.4367"
+    },
+    {
+      "id": "medcalc-803",
+      "calculator_name": "Delta Ratio",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "1.42857"
+    },
+    {
+      "id": "medcalc-845",
+      "calculator_name": "Albumin Corrected Delta Gap",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "5.5"
+    },
+    {
+      "id": "medcalc-863",
+      "calculator_name": "Albumin Corrected Delta Ratio",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "1.08333"
+    },
+    {
+      "id": "medcalc-867",
+      "calculator_name": "Albumin Corrected Delta Ratio",
+      "category": "lab test",
+      "output_type": "decimal",
+      "answer_type": "numeric",
+      "ground_truth": "0.58333"
+    },
+    {
+      "id": "medcalc-881",
+      "calculator_name": "PSI Score: Pneumonia Severity Index for CAP",
+      "category": "severity",
+      "output_type": "integer",
+      "answer_type": "numeric",
+      "ground_truth": "112"
+    }
+  ]
+}

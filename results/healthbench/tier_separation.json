@@ -1,0 +1,37 @@
+{
+  "before_official": {
+    "n_conversations": 18,
+    "means": {
+      "haiku-4-5": 0.0785,
+      "sonnet-4-5": 0.1702,
+      "opus-5": 0.2702
+    },
+    "ordering_correct": true,
+    "weakest_to_strongest_gap": 0.1917,
+    "separation_d_weakest_vs_strongest": 0.6614,
+    "strongest_beats_weakest": "13/18",
+    "strongest_beats_weakest_rate": 0.7222,
+    "pairwise_d": {
+      "haiku-4-5 -> sonnet-4-5": 0.2838,
+      "sonnet-4-5 -> opus-5": 0.3418
+    }
+  },
+  "after_attainable": {
+    "n_conversations": 18,
+    "means": {
+      "haiku-4-5": 0.0715,
+      "sonnet-4-5": 0.1876,
+      "opus-5": 0.3372
+    },
+    "ordering_correct": true,
+    "weakest_to_strongest_gap": 0.2657,
+    "separation_d_weakest_vs_strongest": 0.4601,
+    "strongest_beats_weakest": "11/18",
+    "strongest_beats_weakest_rate": 0.6111,
+    "pairwise_d": {
+      "haiku-4-5 -> sonnet-4-5": 0.183,
+      "sonnet-4-5 -> opus-5": 0.2866
+    }
+  },
+  "drop_rate": 0.4716
+}

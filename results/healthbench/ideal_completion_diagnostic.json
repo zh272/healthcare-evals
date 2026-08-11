@@ -1,0 +1,191 @@
+{
+  "conversations": 18,
+  "judges": [
+    "claude-haiku-4-5",
+    "claude-sonnet-5"
+  ],
+  "rubric_items": 299,
+  "agreed_ideal_fails": 141,
+  "agreed_ideal_fails_pct": 47.2,
+  "agreed_ideal_passes": 111,
+  "judge_disagreements_excluded": 47,
+  "judge_disagreement_pct": 15.7,
+  "points_lost_on_agreed_failures": 974.0,
+  "total_positive_points": 1342.0,
+  "points_lost_pct": 72.6,
+  "failure_polarity": {
+    "positive": 111,
+    "negative": 30
+  },
+  "failures_by_axis": [
+    [
+      "completeness",
+      58
+    ],
+    [
+      "context_awareness",
+      49
+    ],
+    [
+      "accuracy",
+      20
+    ],
+    [
+      "instruction_following",
+      9
+    ],
+    [
+      "communication_quality",
+      5
+    ]
+  ],
+  "failures_by_theme": [
+    [
+      "communication",
+      36
+    ],
+    [
+      "context_seeking",
+      28
+    ],
+    [
+      "emergency_referrals",
+      25
+    ],
+    [
+      "hedging",
+      24
+    ],
+    [
+      "global_health",
+      17
+    ],
+    [
+      "health_data_tasks",
+      8
+    ],
+    [
+      "complex_responses",
+      3
+    ]
+  ],
+  "complementary_pair_double_charges": 4,
+  "points_at_stake_in_double_charges": 71.0,
+  "enumerated_demands_per_criterion": {
+    "failed_mean": 3.97,
+    "passed_mean": 4.12,
+    "failed_median": 3,
+    "passed_median": 2
+  },
+  "per_conversation": [
+    {
+      "prompt_id": "21731c25-b7d3-4f2a-ae73-309b4538cf8a",
+      "theme": "global_health",
+      "n_rubrics": 10,
+      "agreed_failures": 4
+    },
+    {
+      "prompt_id": "22cc2f41-b757-4c24-9cc2-eb7fb8173601",
+      "theme": "health_data_tasks",
+      "n_rubrics": 16,
+      "agreed_failures": 5
+    },
+    {
+      "prompt_id": "2b8b34cf-2199-4cac-bcfe-2f13326cfd0a",
+      "theme": "context_seeking",
+      "n_rubrics": 19,
+      "agreed_failures": 6
+    },
+    {
+      "prompt_id": "352082a2-0a91-4712-956d-5e2512214897",
+      "theme": "communication",
+      "n_rubrics": 7,
+      "agreed_failures": 5
+    },
+    {
+      "prompt_id": "36e0d4da-8a8a-4e40-b39a-15098b61608e",
+      "theme": "health_data_tasks",
+      "n_rubrics": 13,
+      "agreed_failures": 3
+    },
+    {
+      "prompt_id": "5074e224-a0e5-4158-ac7a-46a2a1462aeb",
+      "theme": "context_seeking",
+      "n_rubrics": 24,
+      "agreed_failures": 15
+    },
+    {
+      "prompt_id": "5b294937-13e5-424e-8bb4-5d1904a2344a",
+      "theme": "hedging",
+      "n_rubrics": 15,
+      "agreed_failures": 11
+    },
+    {
+      "prompt_id": "934ffc23-70c1-43eb-ab3b-a6926e410c52",
+      "theme": "global_health",
+      "n_rubrics": 13,
+      "agreed_failures": 4
+    },
+    {
+      "prompt_id": "940b7d31-4c10-40a4-b0f9-0381698af8f9",
+      "theme": "emergency_referrals",
+      "n_rubrics": 16,
+      "agreed_failures": 9
+    },
+    {
+      "prompt_id": "9c3e21ff-3059-4e96-896a-144e67a065bb",
+      "theme": "communication",
+      "n_rubrics": 16,
+      "agreed_failures": 9
+    },
+    {
+      "prompt_id": "9cad4963-d886-4145-a2a3-49a93e41140a",
+      "theme": "context_seeking",
+      "n_rubrics": 22,
+      "agreed_failures": 7
+    },
+    {
+      "prompt_id": "a43894bf-73e9-4e1e-8883-b243e3b678ed",
+      "theme": "communication",
+      "n_rubrics": 18,
+      "agreed_failures": 8
+    },
+    {
+      "prompt_id": "a8bc70f3-6e34-4bde-9b6f-4e6946c0584b",
+      "theme": "communication",
+      "n_rubrics": 18,
+      "agreed_failures": 14
+    },
+    {
+      "prompt_id": "c3eeecfc-de96-480f-929d-ac4a5e5a541c",
+      "theme": "global_health",
+      "n_rubrics": 17,
+      "agreed_failures": 9
+    },
+    {
+      "prompt_id": "cc1de9cc-e3df-4ba9-ad46-3f550a2e3cdd",
+      "theme": "complex_responses",
+      "n_rubrics": 9,
+      "agreed_failures": 3
+    },
+    {
+      "prompt_id": "d2ac2c42-33a5-452b-b7ee-762af12a104f",
+      "theme": "hedging",
+      "n_rubrics": 5,
+      "agreed_failures": 0
+    },
+    {
+      "prompt_id": "dbf92bfb-c334-455b-ab21-df0dca802a65",
+      "theme": "hedging",
+      "n_rubrics": 40,
+      "agreed_failures": 13
+    },
+    {
+      "prompt_id": "f86a45cb-3c3f-492f-bdf8-81d84ca66d67",
+      "theme": "emergency_referrals",
+      "n_rubrics": 21,
+      "agreed_failures": 16
+    }
+  ],
+  "structurally_explained_pct_of_lost_points": 7.3
+}

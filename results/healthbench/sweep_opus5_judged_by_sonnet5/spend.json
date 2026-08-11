@@ -1,0 +1,23 @@
+{
+  "total_usd": 2.8196,
+  "max_spend_usd": 5.0,
+  "budget_exhausted": false,
+  "by_model": {
+    "claude-opus-5": {
+      "calls": 18,
+      "input_tokens": 5644,
+      "output_tokens": 32476,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cost_usd": 0.8401
+    },
+    "claude-sonnet-5": {
+      "calls": 299,
+      "input_tokens": 447760,
+      "output_tokens": 99582,
+      "cache_creation_input_tokens": 16973,
+      "cache_read_input_tokens": 228700,
+      "cost_usd": 1.9795
+    }
+  }
+}

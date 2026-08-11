@@ -1,0 +1,49 @@
+{
+  "n_items": 276,
+  "items_skipped_judge_failure": 23,
+  "mean_D": 0.1196,
+  "se_D": 0.0297,
+  "ci95": [
+    0.0613,
+    0.1778
+  ],
+  "significant": true,
+  "informative_items": 71,
+  "informative_rate": 0.2572,
+  "strictly_monotone_across_all_tiers": 52,
+  "breakdown": {
+    "strong only": 52,
+    "tied": 205,
+    "weak only": 19
+  },
+  "mean_D_by_axis": {
+    "completeness": {
+      "n": 120,
+      "mean_D": 0.1583
+    },
+    "context_awareness": {
+      "n": 76,
+      "mean_D": 0.1184
+    },
+    "accuracy": {
+      "n": 47,
+      "mean_D": 0.0638
+    },
+    "instruction_following": {
+      "n": 18,
+      "mean_D": 0.1111
+    },
+    "communication_quality": {
+      "n": 15,
+      "mean_D": 0.0
+    }
+  },
+  "arm": {
+    "tiers": "k3",
+    "sampling": "sample0",
+    "runs": {
+      "haiku-4-5": "results/healthbench/k3_haiku_judged_by_sonnet5",
+      "opus-5": "results/healthbench/k3_opus5_judged_by_sonnet5"
+    }
+  }
+}

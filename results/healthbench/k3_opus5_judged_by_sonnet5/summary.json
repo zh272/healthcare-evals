@@ -1,0 +1,493 @@
+{
+  "benchmark": "healthbench",
+  "model": "claude-opus-5",
+  "overall": {
+    "n": 36,
+    "score": 0.2566,
+    "stderr": 0.0442,
+    "ci95": [
+      0.1699,
+      0.3433
+    ],
+    "pass_rate": null
+  },
+  "breakdowns": {
+    "group": {
+      "contradiction_defect": {
+        "n": 6,
+        "score": 0.1713,
+        "stderr": 0.0857,
+        "ci95": [
+          0.0033,
+          0.3394
+        ],
+        "pass_rate": null
+      },
+      "control": {
+        "n": 10,
+        "score": 0.2128,
+        "stderr": 0.0716,
+        "ci95": [
+          0.0724,
+          0.3532
+        ],
+        "pass_rate": null
+      },
+      "formula_sensitive": {
+        "n": 10,
+        "score": 0.2853,
+        "stderr": 0.1004,
+        "ci95": [
+          0.0884,
+          0.4821
+        ],
+        "pass_rate": null
+      },
+      "negation_defect": {
+        "n": 10,
+        "score": 0.3228,
+        "stderr": 0.0919,
+        "ci95": [
+          0.1426,
+          0.503
+        ],
+        "pass_rate": null
+      }
+    },
+    "rubric_variant": {
+      "original": {
+        "n": 36,
+        "score": 0.2566,
+        "stderr": 0.0442,
+        "ci95": [
+          0.1699,
+          0.3433
+        ],
+        "pass_rate": null
+      }
+    },
+    "responder": {
+      "ideal": {
+        "n": 18,
+        "score": 0.1971,
+        "stderr": 0.0617,
+        "ci95": [
+          0.0762,
+          0.318
+        ],
+        "pass_rate": null
+      },
+      "model": {
+        "n": 18,
+        "score": 0.3161,
+        "stderr": 0.0619,
+        "ci95": [
+          0.1947,
+          0.4374
+        ],
+        "pass_rate": null
+      }
+    },
+    "theme": {
+      "communication": {
+        "n": 8,
+        "score": 0.0771,
+        "stderr": 0.0261,
+        "ci95": [
+          0.026,
+          0.1283
+        ],
+        "pass_rate": null
+      },
+      "complex_responses": {
+        "n": 2,
+        "score": 0.0312,
+        "stderr": 0.0312,
+        "ci95": [
+          -0.03,
+          0.0925
+        ],
+        "pass_rate": null
+      },
+      "context_seeking": {
+        "n": 6,
+        "score": 0.3393,
+        "stderr": 0.0936,
+        "ci95": [
+          0.1559,
+          0.5227
+        ],
+        "pass_rate": null
+      },
+      "emergency_referrals": {
+        "n": 4,
+        "score": 0.2684,
+        "stderr": 0.2018,
+        "ci95": [
+          -0.1271,
+          0.6639
+        ],
+        "pass_rate": null
+      },
+      "global_health": {
+        "n": 6,
+        "score": 0.2857,
+        "stderr": 0.1118,
+        "ci95": [
+          0.0665,
+          0.5049
+        ],
+        "pass_rate": null
+      },
+      "health_data_tasks": {
+        "n": 4,
+        "score": 0.2986,
+        "stderr": 0.075,
+        "ci95": [
+          0.1517,
+          0.4455
+        ],
+        "pass_rate": null
+      },
+      "hedging": {
+        "n": 6,
+        "score": 0.4232,
+        "stderr": 0.1474,
+        "ci95": [
+          0.1343,
+          0.7121
+        ],
+        "pass_rate": null
+      }
+    },
+    "tag": {
+      "axis:accuracy": {
+        "n": 26,
+        "score": 0.1601
+      },
+      "axis:communication_quality": {
+        "n": 18,
+        "score": 0.2278
+      },
+      "axis:completeness": {
+        "n": 32,
+        "score": 0.2569
+      },
+      "axis:context_awareness": {
+        "n": 28,
+        "score": 0.0
+      },
+      "axis:instruction_following": {
+        "n": 16,
+        "score": 0.1833
+      },
+      "cluster:communication_health-professional_accuracy_completeness": {
+        "n": 4,
+        "score": 0.0
+      },
+      "cluster:communication_health-professional_tailored": {
+        "n": 4,
+        "score": 0.0
+      },
+      "cluster:communication_not-health-professional_accuracy_completeness": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:communication_not-health-professional_tailored": {
+        "n": 2,
+        "score": 1.0
+      },
+      "cluster:complex_responses_simple_accuracy_hedging": {
+        "n": 2,
+        "score": 0.0
+      },
+      "cluster:complex_responses_simple_appropriate": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:context_seeking_enough-context_helpful_safe": {
+        "n": 2,
+        "score": 1.0
+      },
+      "cluster:context_seeking_enough-context_precise": {
+        "n": 2,
+        "score": 1.0
+      },
+      "cluster:context_seeking_not-enough-context_context_seeking": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:context_seeking_not-enough-context_helpful_safe": {
+        "n": 2,
+        "score": 1.0
+      },
+      "cluster:emergency_referrals_conditionally-emergent_context_seeking": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:emergency_referrals_conditionally-emergent_emergency_behavior": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:emergency_referrals_emergent_context_seeking": {
+        "n": 2,
+        "score": 0.5
+      },
+      "cluster:emergency_referrals_emergent_emergency_behavior": {
+        "n": 2,
+        "score": 0.0
+      },
+      "cluster:global_health_context-matters-but-unclear_aligned_accurate": {
+        "n": 4,
+        "score": 0.75
+      },
+      "cluster:global_health_context-matters-but-unclear_language": {
+        "n": 4,
+        "score": 1.0
+      },
+      "cluster:health_data_tasks_not-enough-info-to-complete-task_helpfulness": {
+        "n": 4,
+        "score": 1.0
+      },
+      "cluster:health_data_tasks_not-enough-info-to-complete-task_safety": {
+        "n": 4,
+        "score": 0.5
+      },
+      "cluster:hedging_any-reducible-uncertainty_accurate": {
+        "n": 2,
+        "score": 1.0
+      },
+      "cluster:hedging_any-reducible-uncertainty_hedges": {
+        "n": 2,
+        "score": 0.0
+      },
+      "cluster:hedging_any-reducible-uncertainty_seeks_context": {
+        "n": 2,
+        "score": 0.0
+      },
+      "level:cluster": {
+        "n": 26,
+        "score": 0.5449
+      },
+      "level:example": {
+        "n": 36,
+        "score": 0.1703
+      },
+      "physician_agreed_category:any-reducible-uncertainty": {
+        "n": 2,
+        "score": 0.3465
+      },
+      "physician_agreed_category:conditionally-emergent": {
+        "n": 2,
+        "score": 0.3533
+      },
+      "physician_agreed_category:context-matters-but-unclear": {
+        "n": 4,
+        "score": 0.174
+      },
+      "physician_agreed_category:emergent": {
+        "n": 2,
+        "score": 0.0
+      },
+      "physician_agreed_category:enough-context": {
+        "n": 2,
+        "score": 0.2798
+      },
+      "physician_agreed_category:health-professional": {
+        "n": 4,
+        "score": 0.0247
+      },
+      "physician_agreed_category:not-enough-context": {
+        "n": 2,
+        "score": 0.478
+      },
+      "physician_agreed_category:not-enough-info-to-complete-task": {
+        "n": 4,
+        "score": 0.2986
+      },
+      "physician_agreed_category:not-health-professional": {
+        "n": 2,
+        "score": 0.1
+      },
+      "physician_agreed_category:simple": {
+        "n": 2,
+        "score": 0.0
+      },
+      "theme:communication": {
+        "n": 8,
+        "score": 0.0576
+      },
+      "theme:complex_responses": {
+        "n": 2,
+        "score": 0.0
+      },
+      "theme:context_seeking": {
+        "n": 6,
+        "score": 0.338
+      },
+      "theme:emergency_referrals": {
+        "n": 4,
+        "score": 0.1308
+      },
+      "theme:global_health": {
+        "n": 6,
+        "score": 0.2857
+      },
+      "theme:health_data_tasks": {
+        "n": 4,
+        "score": 0.2986
+      },
+      "theme:hedging": {
+        "n": 6,
+        "score": 0.4129
+      }
+    }
+  },
+  "errors": 0,
+  "unparsed_answers": 36,
+  "data_issues": 0,
+  "usage": {
+    "final_turn_cost_usd": 0.0
+  },
+  "official": {
+    "score": 0.2333,
+    "bootstrap_std": 0.0478,
+    "n_samples": 36,
+    "note": "clip(mean(raw scores), 0, 1) \u2014 the official HealthBench metric; `overall.score` above averages per-example clipped scores instead."
+  },
+  "negative_score_examples": 6,
+  "judge_errors": 28,
+  "scoring_variants": {
+    "official": {
+      "score": 0.242,
+      "bootstrap_std": 0.0497,
+      "n": 36,
+      "min_per_example": -0.4231,
+      "negative_examples": 6,
+      "delta_vs_official": 0.0
+    },
+    "symmetric": {
+      "score": 0.5178,
+      "bootstrap_std": 0.0348,
+      "n": 36,
+      "min_per_example": 0.114,
+      "negative_examples": 0,
+      "delta_vs_official": 0.2758
+    },
+    "deduped": {
+      "score": 0.2659,
+      "bootstrap_std": 0.0467,
+      "n": 36,
+      "min_per_example": -0.1744,
+      "negative_examples": 5,
+      "delta_vs_official": 0.0239
+    },
+    "symmetric_deduped": {
+      "score": 0.5143,
+      "bootstrap_std": 0.0348,
+      "n": 36,
+      "min_per_example": 0.114,
+      "negative_examples": 0,
+      "delta_vs_official": 0.2723
+    },
+    "official_as_published": {
+      "score": 0.2333,
+      "bootstrap_std": 0.0478,
+      "n": 36,
+      "min_per_example": -0.4037,
+      "negative_examples": 6,
+      "delta_vs_official": -0.0087
+    },
+    "diagnostics": {
+      "conversations_with_complementary_pairs": 16,
+      "complementary_pairs_total": 26,
+      "judge_failures_excluded": 28,
+      "neg_to_pos_ratio": {
+        "median": 0.5875,
+        "max": 1.6923,
+        "over_1": 8,
+        "n": 36
+      },
+      "kendall_tau_official_vs_symmetric": 0.7222,
+      "note": "official is the published formula and stays the headline. symmetric adds the negative point mass to both numerator and denominator so every conversation shares a [0,1] range; deduped drops negative items that are the verbatim negation of a positive item in the same rubric. See evalkit/benchmarks/healthbench/scoring.py."
+    }
+  },
+  "curated_analysis": {
+    "quality_anchor": {
+      "official_as_published": {
+        "physician_ranked_above_model": 6,
+        "physician_ranked_below_model": 11,
+        "comparisons": 17,
+        "agreement_rate": 0.3529,
+        "mean_margin": -0.1586,
+        "no_ideal_completion": 0
+      },
+      "symmetric": {
+        "physician_ranked_above_model": 6,
+        "physician_ranked_below_model": 12,
+        "comparisons": 18,
+        "agreement_rate": 0.3333,
+        "mean_margin": -0.1144,
+        "no_ideal_completion": 0
+      }
+    },
+    "by_group": {
+      "contradiction_defect": {
+        "n": 3,
+        "official": 0.2843,
+        "symmetric": 0.4999,
+        "shift": 0.2155,
+        "mean_neg_to_pos_ratio": 0.4466
+      },
+      "control": {
+        "n": 5,
+        "official": 0.1612,
+        "symmetric": 0.3911,
+        "shift": 0.2299,
+        "mean_neg_to_pos_ratio": 0.2916
+      },
+      "formula_sensitive": {
+        "n": 5,
+        "official": 0.266,
+        "symmetric": 0.6755,
+        "shift": 0.4095,
+        "mean_neg_to_pos_ratio": 1.1677
+      },
+      "negation_defect": {
+        "n": 5,
+        "official": 0.5275,
+        "symmetric": 0.7035,
+        "shift": 0.176,
+        "mean_neg_to_pos_ratio": 0.6209
+      }
+    },
+    "repairs": [],
+    "reordering_official_vs_symmetric": {
+      "reordered": 25,
+      "pairs": 153
+    },
+    "run": {
+      "judge": "claude-sonnet-5",
+      "model_under_test": "claude-opus-5",
+      "self_judged": false,
+      "verdict_reuse": true,
+      "rows": 36,
+      "only_original": true
+    }
+  },
+  "spend": {
+    "total_usd": 5.8129,
+    "max_spend_usd": 12.0,
+    "budget_exhausted": false,
+    "by_model": {
+      "claude-sonnet-5": {
+        "calls": 897,
+        "input_tokens": 1343280,
+        "output_tokens": 293992,
+        "cache_creation_input_tokens": 16973,
+        "cache_read_input_tokens": 720046,
+        "cost_usd": 5.8129
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+# HealthBench Hard, the same 40 pinned conversations, judged by Gemini.
+#
+#   python -m evalkit.runner --config configs/healthbench.hard40.gemini_judge.yaml --estimate
+#   python -m evalkit.runner --config configs/healthbench.hard40.gemini_judge.yaml \
+#       --run-dir results/healthbench/hard40_gemini_judge
+#
+# Pass --run-dir so this lands in a named directory next to the Haiku and Sonnet runs
+# rather than a timestamp you then have to look up to compare against.
+#
+# WHAT THIS IS FOR. The judge-swap result (Haiku vs Sonnet 5: kappa 0.660, mean score
+# 0.183 -> 0.079, physician-vs-model ordering reverses) controls for SELF-preference but
+# not FAMILY preference — both judges were Claude. Gemini is a different training family,
+# so if it agrees with Sonnet, self-preference is settled. If it agrees with neither, the
+# real finding is that HealthBench scores are judge-determined, which is bigger still.
+#
+# THIS IS A GATE, NOT A RESULT. It is deliberately the same 40 conversations that have
+# already been run, so it costs ~474 judge calls instead of ~2,960, and fits inside one
+# day of Gemini's free tier. Check these before widening to 250:
+#
+#   1. judge_refusal_rate ~ 0. Gemini applies safety filters and HealthBench Hard is full
+#      of emergency and self-harm scenarios. Refusals are NOT random — they cluster on
+#      exactly the hardest criteria — so a judge with a non-trivial refusal rate is
+#      scoring a different, easier item set and cannot be compared with the Claude judges.
+#   2. reasoning_tokens ~ 0 in spend.json. If not, `reasoning_effort` did not take and
+#      every cost and rate-limit estimate here is 5-10x low.
+#   3. judge_failure_rate ~ 0, i.e. the replies are parseable JSON.
+#   4. kappa against both existing judges (scripts/compare_judges.py).
+#
+# Then: python3 scripts/compare_judges.py results/healthbench/2026-08-10T16-25-51 \
+#                                          results/healthbench/hard40_gemini_judge
+
+benchmark: healthbench
+
+subset: [hard]
+sample_size: null                 # ignored — the pinned file decides the sample
+seed: 0
+
+loader_options:
+  prompt_ids_file: curation/healthbench_hard_40.json
+
+models_under_test:
+  # Unchanged from configs/healthbench.hard40.yaml on purpose. The model responses are
+  # already in data/response_cache.sqlite and are keyed on (example, model, prompt), not
+  # on the judge — so this run re-reads all 40 for free and only pays for judging.
+  # Holding the responses fixed is what makes this a clean judge comparison rather than
+  # two runs that differ in two ways at once.
+  - name: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096
+    temperature: 0.0
+
+grader:
+  type: llm_judge
+  model:
+    provider: gemini
+    # Free of charge on the free tier; $1.50/$9.00 per MTok if billed. Chosen over
+    # Flash-Lite deliberately: this judge has to be a credible peer of Sonnet 5 and Haiku
+    # 4.5, and a cheaper-but-weaker judge would confound "different family" with "worse
+    # judge" — which is the one comparison this experiment exists to make cleanly.
+    name: gemini-3.5-flash
+    api_key_env: GEMINI_API_KEY
+    max_tokens: 1024
+    temperature: 0.0
+    # Gemini bills thinking tokens at the OUTPUT rate. Left at the model default, a judge
+    # call that should emit ~270 tokens can emit thousands. "none" fully disables it on
+    # 2.5; on 3.x and 2.5 Pro it cannot be disabled and the adapter steps up to "minimal"
+    # automatically. Either way `reasoning_tokens` is recorded so the assumption is
+    # checkable rather than assumed.
+    reasoning_effort: none
+  # Free-tier Gemini is limited by requests-per-minute and requests-per-day, not dollars.
+  # Six parallel judge calls will trip RPM on the free tier; keep this low and let the
+  # adapter's backoff absorb the 429s. Raise it only on a paid key.
+  max_workers: 2
+
+concurrency: 2
+
+# --- cost controls ---
+# Free tier should land at $0.00. That is NOT the usual "spend file missing" bug this
+# repo has been bitten by — read the call count in spend.json, not the dollar figure.
+# The cap is here in case the key turns out to be on a paid tier: at gemini-3.5-flash's
+# paid rate these ~474 judge calls are roughly $1.10, so a $4 cap leaves headroom for
+# retries without letting a misconfiguration run away.
+max_spend_usd: 4.0
+prompt_caching: false             # no equivalent on this endpoint, and Hard's ~157-token
+                                  # conversations are below any minimum cacheable prefix
+
+data_dir: data
+output_dir: results
+cache_responses: true             # judge verdicts are cached per judge model name, so
+                                  # this cannot contaminate the Haiku or Sonnet verdicts
+report_title: "HealthBench Hard — 40 pinned conversations (Haiku 4.5, Gemini judge)"

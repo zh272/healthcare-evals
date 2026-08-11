@@ -1,0 +1,161 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "n_items": 30,
+  "headline": {
+    "acc_full": 0.6666666666666666,
+    "acc_full_ci95": [
+      0.48779725813830266,
+      0.807697044731538
+    ],
+    "acc_blind_empirical_floor": 0.2,
+    "acc_blind_ci95": [
+      0.09504978102401235,
+      0.37306047381027446
+    ],
+    "statistical_floor_full_split": 0.13,
+    "note_informativeness": 0.5833333333333333,
+    "raw_score_attributable_to_floor": 0.30000000000000004
+  },
+  "mcnemar": {
+    "contingency": {
+      "both_correct": 3,
+      "full_only": 17,
+      "blind_only": 3,
+      "neither": 7
+    },
+    "n_discordant": 20,
+    "p_value": 0.0025768280029296875
+  },
+  "by_output_type": {
+    "date": {
+      "n": 2,
+      "acc_full": 1.0,
+      "acc_blind": 0.0,
+      "note_informativeness": 1.0
+    },
+    "decimal": {
+      "n": 17,
+      "acc_full": 0.7647058823529411,
+      "acc_blind": 0.11764705882352941,
+      "note_informativeness": 0.7333333333333333
+    },
+    "integer": {
+      "n": 11,
+      "acc_full": 0.45454545454545453,
+      "acc_blind": 0.36363636363636365,
+      "note_informativeness": 0.14285714285714282
+    }
+  },
+  "by_category": {
+    "date": {
+      "n": 2,
+      "acc_full": 1.0,
+      "acc_blind": 0.0,
+      "note_informativeness": 1.0
+    },
+    "diagnosis": {
+      "n": 2,
+      "acc_full": 0.0,
+      "acc_blind": 0.5,
+      "note_informativeness": -1.0
+    },
+    "dosage": {
+      "n": 1,
+      "acc_full": 0.0,
+      "acc_blind": 0.0,
+      "note_informativeness": 0.0
+    },
+    "lab test": {
+      "n": 12,
+      "acc_full": 0.75,
+      "acc_blind": 0.08333333333333333,
+      "note_informativeness": 0.7272727272727273
+    },
+    "physical": {
+      "n": 5,
+      "acc_full": 0.8,
+      "acc_blind": 0.2,
+      "note_informativeness": 0.7500000000000001
+    },
+    "risk": {
+      "n": 6,
+      "acc_full": 0.5,
+      "acc_blind": 0.5,
+      "note_informativeness": 0.0
+    },
+    "severity": {
+      "n": 2,
+      "acc_full": 1.0,
+      "acc_blind": 0.0,
+      "note_informativeness": 1.0
+    }
+  },
+  "statistical_floor": {
+    "n": 1100,
+    "overall": 0.13,
+    "by_output_type": {
+      "date": {
+        "n": 60,
+        "correct": 0,
+        "rate": 0.0
+      },
+      "decimal": {
+        "n": 640,
+        "correct": 74,
+        "rate": 0.115625
+      },
+      "integer": {
+        "n": 400,
+        "correct": 69,
+        "rate": 0.1725
+      }
+    },
+    "by_category": {
+      "date": {
+        "n": 60,
+        "correct": 0,
+        "rate": 0.0
+      },
+      "diagnosis": {
+        "n": 60,
+        "correct": 15,
+        "rate": 0.25
+      },
+      "dosage": {
+        "n": 40,
+        "correct": 0,
+        "rate": 0.0
+      },
+      "lab test": {
+        "n": 380,
+        "correct": 23,
+        "rate": 0.060526315789473685
+      },
+      "physical": {
+        "n": 240,
+        "correct": 37,
+        "rate": 0.15416666666666667
+      },
+      "risk": {
+        "n": 240,
+        "correct": 63,
+        "rate": 0.2625
+      },
+      "severity": {
+        "n": 80,
+        "correct": 5,
+        "rate": 0.0625
+      }
+    }
+  },
+  "spend": {
+    "model": "claude-haiku-4-5-20251001",
+    "tokens": {
+      "input_tokens": 29897,
+      "output_tokens": 24737
+    },
+    "usd": 0.1536
+  },
+  "generated_at": "2026-08-10T19:24:18.212709+00:00",
+  "runtime_seconds": 32.6
+}

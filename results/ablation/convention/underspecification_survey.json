@@ -1,0 +1,38 @@
+{
+  "n_total": 1100,
+  "n_affected": 242,
+  "share_affected": 0.22,
+  "assumptions_per_affected_row": {
+    "mean": 5.487603305785124,
+    "max": 30
+  },
+  "by_output_type": {
+    "integer": 237,
+    "decimal": 5
+  },
+  "by_category": {
+    "risk": 138,
+    "severity": 50,
+    "diagnosis": 49,
+    "lab test": 5
+  },
+  "by_calculator": {
+    "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk": 20,
+    "Glasgow-Blatchford Bleeding Score (GBS)": 20,
+    "Charlson Comorbidity Index (CCI)": 20,
+    "PERC Rule for Pulmonary Embolism": 20,
+    "Glasgow Coma Score (GCS)": 20,
+    "Caprini Score for Venous Thromboembolism (2005)": 20,
+    "Revised Cardiac Risk Index for Pre-Operative Risk": 19,
+    "Wells' Criteria for Pulmonary Embolism": 17,
+    "SIRS Criteria": 17,
+    "PSI Score: Pneumonia Severity Index for CAP": 16,
+    "Centor Score (Modified/McIsaac) for Strep Pharyngitis": 14,
+    "FeverPAIN Score for Strep Pharyngitis": 12,
+    "Sequential Organ Failure Assessment (SOFA) Score": 12,
+    "CURB-65 Score for Pneumonia Severity": 7,
+    "MELD Na (UNOS/OPTN)": 5,
+    "HAS-BLED Score for Major Bleeding Risk": 2,
+    "HEART Score for Major Cardiac Events": 1
+  }
+}

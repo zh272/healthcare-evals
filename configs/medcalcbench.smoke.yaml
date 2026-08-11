@@ -1,0 +1,17 @@
+# Smoke config: 20 stratified examples, one cheap model.
+benchmark: medcalcbench
+sample_size: 20
+seed: 0
+models_under_test:
+  - name: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 2048
+    temperature: 0.0
+grader:
+  type: deterministic
+prompt_style: json_cot
+concurrency: 4
+max_spend_usd: 1.0        # a smoke test should never cost more than this
+data_dir: data
+output_dir: results
+report_title: "MedCalc-Bench smoke test"
