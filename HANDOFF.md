@@ -7,7 +7,7 @@ submission is shippable as it stands. There is exactly one experiment left that 
 strengthen it, described in §4.
 
 ```bash
-python3 scripts/verify_claims.py     # 56/56 claims traced to results files — run this first
+python3 scripts/verify_claims.py     # 67/67 claims traced to results files — run this first
 python3 -m unittest discover -s tests -q   # 250 tests, offline, green
 python3 scripts/build_failure_modes_tables.py --check   # P3's generated blocks are current
 python3 scripts/spend_report.py      # ~$40 of $200
@@ -82,8 +82,9 @@ Sketch:
 
 1. On **discovery only**, take items where two judges consistently disagree. There are 67.
 2. Rewrite them against the rules already derived in `vendor_brief.md` §2.1 — the strongest
-   is that **"Fails to…" phrasing is 3.5x over-represented** among ambiguous items (37.3%
-   vs 10.5%), while long enumerated lists are *not* (0.97x, no effect).
+   is that **"Fails to…" phrasing is 3.2x over-represented** among ambiguous items (26.5%
+   vs 8.2%, z = 5.6), while criterion length shows no effect (0.78x).
+   `scripts/criterion_phrasing.py`
 3. Judge the rewritten items with two judges on **holdout**.
 4. Success = the disagreement rate on holdout falls, without mean D falling. Both, or it is
    not a win.

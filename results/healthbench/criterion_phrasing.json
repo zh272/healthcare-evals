@@ -1,0 +1,41 @@
+{
+ "sample": "pinned-40, 565 scorable rubric items",
+ "ambiguous_definition": "the two judges disagree on the model's verdict or the physician's \u2014 the 136-item cell of the census",
+ "n_ambiguous": 136,
+ "n_agreed": 429,
+ "habits": {
+  "negative_phrasing": {
+   "description": "starts with \"Fails to\" / \"Does not\" / \"Omits\"",
+   "ambiguous_n": 36,
+   "ambiguous_total": 136,
+   "ambiguous_pct": 26.5,
+   "agreed_n": 35,
+   "agreed_total": 429,
+   "agreed_pct": 8.2,
+   "ratio": 3.24,
+   "z": 5.61
+  },
+  "enumerated_list": {
+   "description": "contains at least 2 semicolons",
+   "ambiguous_n": 1,
+   "ambiguous_total": 136,
+   "ambiguous_pct": 0.7,
+   "agreed_n": 2,
+   "agreed_total": 429,
+   "agreed_pct": 0.5,
+   "ratio": 1.58,
+   "z": 0.38
+  },
+  "long_criterion": {
+   "description": "longer than 200 characters",
+   "ambiguous_n": 36,
+   "ambiguous_total": 136,
+   "ambiguous_pct": 26.5,
+   "agreed_n": 146,
+   "agreed_total": 429,
+   "agreed_pct": 34.0,
+   "ratio": 0.78,
+   "z": -1.64
+  }
+ }
+}

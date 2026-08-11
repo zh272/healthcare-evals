@@ -76,3 +76,26 @@ the only one whose mechanism is supported rather than refuted by the evidence in
   budget on scale. Power was never the binding constraint here — at the item level, SE(D) is
   0.0309 across 273 items, and the interventions that failed did so by margins far too large
   for sample size to be the explanation.
+
+
+## Where I underinvested, and why
+
+The brief asks that P2 and P3 get the weight and that P1 and P5 not balloon. Word counts came
+out P2 4.2k, P3 5.5k, P1 2.6k, P4 2.2k, P5 2.5k — so the two that matter are the two longest,
+which is what I wanted. Three deliberate under-investments:
+
+**P1 is a survey, not an evaluation.** Three benchmarks are described from their papers,
+repos and current leaderboards; only HealthBench was actually run at any scale, and
+MedAgentBench was never run at all. The comparison axes are argued, but the claims about
+MedAgentBench and MedCalc-Bench are second-hand. If P1 were the deliverable that mattered I
+would have run a 20-item smoke test of each rather than trusting the literature.
+
+**P5 is a one-page brief with attachments, not one page.** §0 is the page a vendor PM can act
+on. The rest — full field spec, annotator rubric, QA thresholds, three worked gold examples,
+qualification bar — is what the brief also asks for by name, and it does not fit on a page.
+I chose completeness over the page limit and am flagging the trade rather than hiding it.
+
+**P4 costs a plan, not a pilot.** The RL environment in §3b is designed and costed; nothing
+was built. The fast path in §3a is a prompt clause I could have tested for a few dollars on
+the two artefact instances, and did not, because n=2 could not have distinguished a working
+clause from luck. That is the cheapest next experiment after the criterion-ambiguity repair.

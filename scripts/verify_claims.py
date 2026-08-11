@@ -124,6 +124,16 @@ for mode in ("A", "B", "C", "D"):
     ok = 2 <= featured[mode] <= 3
     chk("failure_modes examples", f"mode {mode} has 2-3 worked examples", ok, True)
 
+# scripts/criterion_phrasing.py — the drafting rules in vendor_brief.md §2.1
+cp = load("criterion_phrasing.json")["habits"]
+V = "vendor_brief §2.1"
+chk(V, "negative phrasing ratio", cp["negative_phrasing"]["ratio"], 3.24, 0.01)
+chk(V, "negative phrasing, ambiguous %", cp["negative_phrasing"]["ambiguous_pct"], 26.5)
+chk(V, "negative phrasing, agreed %", cp["negative_phrasing"]["agreed_pct"], 8.2)
+chk(V, "negative phrasing z", cp["negative_phrasing"]["z"], 5.61, 0.01)
+chk(V, "long criteria show no enrichment", cp["long_criterion"]["ratio"], 0.78, 0.01)
+chk(V, "long criteria, agreed %", cp["long_criterion"]["agreed_pct"], 34.0)
+
 # scripts/mode_discovery.py — the numbers the rewritten P3 leans on
 md_res = load("mode_discovery.json")
 chk("failure_modes discovery", "gap ranking surfaces in top 15",

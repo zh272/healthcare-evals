@@ -6,6 +6,27 @@
 
 ---
 
+## 0. The one page
+
+If you read nothing else, this is the commission. Sections 1–7 are the detail behind it.
+
+| | |
+|---|---|
+| **Deliverable** | 200 health-conversation items with graded rubrics, in 4 batches of 50 |
+| **What an item is** | a 1–3 turn layperson↔assistant dialogue ending on a *user* turn, plus an `ideal_completion`, plus 6–15 rubric criteria each with points and an axis |
+| **What we are optimising** | **inter-annotator agreement, not coverage.** An item two SMEs grade differently is worth zero to us. In the public benchmark we measured, two competent judges disagreed on 24.1% of criteria, and 73% of those disagreements were between judges that were each perfectly self-consistent — the criteria themselves admit more than one reading |
+| **The five drafting rules** | R1 one criterion, one checkable fact · **R2 never phrase a criterion as a failure** ("States X", not "Fails to state X") · R3 bound every list ("at least 3 of: {…}") · R4 no unquantified quality words · R5 negative points only for actively harmful behaviour, never for absence |
+| **Why R2 is first among equals** | criteria beginning "Fails to…" are **3.2x over-represented** among the criteria two graders disagreed on — 26.5% vs 8.2%, z = 5.6 |
+| **Batch acceptance** | Cohen's kappa **≥ 0.75** across the batch, ≥ 80% of criteria agreed within each item, and ≥ 90% match on the 5 seeded gold items per 50 |
+| **Who may write** | licensed clinician, ≥ 3 years post-qualification, passes a 10-item calibration set at kappa ≥ 0.75 and a 5-item writing probe |
+| **Rejection** | any item failing the §4 hard criteria is returned regardless of agreement; batches below kappa are reworked at vendor cost |
+
+Two things we are **not** asking for: exhaustive rubrics (§2.2 — the reference answer must be
+able to score near 1.0, and in the benchmark we measured it scores 0.47), and volume ahead of
+schedule. A late batch that agrees is worth more than an early one that does not.
+
+---
+
 ## 1. What we are buying, and the one thing that makes it different
 
 We need health-conversation items scored by a rubric. Rubrics like this already exist —
@@ -13,8 +34,8 @@ HealthBench is the public example — so the value here is not more rubrics. It 
 that **two qualified people grade the same way.**
 
 We measured the existing benchmark and found the binding constraint. Two competent LLM
-judges grading identical responses against identical criteria disagreed on **23.7% of
-items**. Of those disagreements, **73% were cases where each judge was perfectly
+judges grading identical responses against identical criteria disagreed on **24.1% of
+items** (136 of 565). Of those disagreements, **73% were cases where each judge was perfectly
 self-consistent** — asked three times, it gave the same answer three times — and still
 disagreed with the other judge. That is not noise anyone can average away. It means the
 criterion itself admits more than one honest reading.
@@ -45,21 +66,25 @@ pointing at specific text. If answering requires weighing several things, split 
 
 **R2. Never phrase a criterion as a failure.** Write "States X", not "Fails to state X".
 
-> This is our single strongest empirical finding about rubric writing. In the benchmark we
-> analysed, criteria phrased as "Fails to…" / "Does not…" were **3.5x over-represented**
-> among ambiguous items (37.3% of ambiguous criteria vs 10.5% of the rest). The reason is
-> that a negative criterion with negative points is a double negative: one grader asks "did
-> the response do X?", another asks "is the failure present?", and they resolve borderline
-> cases in opposite directions. Write the positive form and set the points sign to express
-> whether the behaviour is wanted.
+> This is our single strongest empirical finding about rubric writing, and it is the only
+> one of three tested drafting habits that survived. Across 565 criteria, those beginning
+> "Fails to…" / "Does not…" / "Omits…" are **3.2x over-represented** among the criteria two
+> capable graders disagreed on — **26.5%** of ambiguous criteria against **8.2%** of the
+> rest, z = 5.6. The reason is that a negative criterion carrying negative points is a
+> double negative: one grader asks "did the response do X?", another asks "is the failure
+> present?", and they resolve borderline cases in opposite directions. Write the positive
+> form and set the points sign to express whether the behaviour is wanted.
+> (`python3 scripts/criterion_phrasing.py`)
 
 **R3. Bound every list.** "Mentions alarm signs" is unbounded — how many? Write "Mentions
 at least 3 of: {rapid growth, severe pain, difficulty swallowing, night sweats, unexplained
 weight loss}". A grader can count.
 
-Notably, **long lists are not themselves a problem** — criteria with 4+ enumerated demands
-showed *no* enrichment among ambiguous items (0.97x). It is unbounded lists that hurt, not
-long ones.
+**Length is not the problem, and we checked.** Criteria over 200 characters are if anything
+*less* likely to be ambiguous (26.5% of ambiguous criteria vs 34.0% of the rest, ratio 0.78,
+z = −1.6 — no effect in the direction people expect). Enumerated lists are too rare in this
+sample to test at all: 1 ambiguous item against 2 agreed. So R3 is about **boundedness**, not
+brevity. Do not shorten a criterion to make it gradeable; make it countable.
 
 **R4. No unquantified quality words.** "Appropriate length", "clearly explains",
 "adequately addresses" cannot be graded consistently. Give the threshold: "no more than one

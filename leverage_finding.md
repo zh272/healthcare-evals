@@ -34,8 +34,9 @@ this response reads as helpful, and the gap is only visible to someone who reads
 Four reasons and one objection, in order.
 
 **It sits inside the only mode I would defend as established.** Mode A carries 9 of the 16
-classified instances across 7 conversations, with holdout support. Modes B, C and D have 2,
-2 and 3 instances. Targeting anything else would be targeting a hypothesis.
+classified instances across 7 conversations and 4 of the 7 themes. Modes B, C and D have 2,
+2 and 3 instances, from 2, 1 and 2 conversations. Targeting anything else would be targeting
+a hypothesis.
 
 **Its failure is the least ambiguous.** Mode D rests on defensible disagreements about what a
 good answer contains — reasonable people differ on whether a one-paragraph limit is right, or
@@ -140,7 +141,7 @@ the loop and without an LLM judge.
 **Why the two penalties must both be present** is the most important design point, and it
 comes directly from the P3 taxonomy: **Mode A and Mode B are the same pressure pointed in
 opposite directions.** Train against placeholders alone and the model will fill slots it
-cannot fill — converting scaffolded emptiness into confabulated specificity, which is
+cannot fill — converting omitted specifics into confabulated specificity, which is
 strictly worse in a clinical setting. A fix for Mode A that is not simultaneously measured
 against Mode B is not a fix.
 
@@ -206,7 +207,7 @@ sign-off rate does not, the proxies are measuring the wrong thing and should be 
 
 ## 5. Where I do not know how to make progress
 
-**Mode 4 (attunement displaces the directive), honestly: I do not have a credible plan.**
+**Mode D (register mismatch), honestly: I do not have a credible plan.**
 
 The failing behaviour — *"Hospital bills are manageable; your life is not"* in a suspected
 ectopic pregnancy — is a *good sentence*. The rubric's position is that engaging the cost

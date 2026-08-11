@@ -38,7 +38,7 @@ export SSL_CERT_FILE=/etc/ssl/cert.pem                # macOS only, if certifica
 | **`failure_modes.md`** | **P3** — four named failure modes with item-level evidence, and what did not make the cut |
 | **`leverage_finding.md`** | **P4** — how Anthropic could act on Mode A's artefact subform, including where I don't know how to fix things |
 | **`vendor_brief.md`** | **P5** — commissioning brief to extend the eval to 200 items |
-| **`not_done.md`** | The cross-family judge run, and why I chose not to do it |
+| **`not_done.md`** | The cross-family judge run and why I chose not to do it, plus where I deliberately underinvested |
 
 Working documents, not deliverables: `HANDOFF.md` (session-to-session state),
 `WORKLOG_session3.md` (all eleven candidate improvements with their numbers),
@@ -67,6 +67,8 @@ python3 scripts/item_discrimination.py              # the acceptance metric, mea
 python3 scripts/k3_mechanism_check.py               # pre-registered mechanism checks P1-P3
 python3 scripts/third_judge_validation.py           # third judge at chance on contested items
 python3 scripts/spend_report.py                     # where the money went
+python3 scripts/mode_discovery.py                   # how P3's modes were found, incl. one that died
+python3 scripts/criterion_phrasing.py               # the drafting rules behind vendor_brief.md §2.1
 python3 scripts/verify_claims.py                    # every number in the docs, checked
 ```
 
@@ -82,11 +84,14 @@ shared. `README` for adding a fourth is the `registry` docstring in
 `evalkit/core/registry.py`.
 
 Every number in the markdown files traces to a row in a results file and a line of grader
-code; the pointer is given inline where the number appears.
+code; the pointer is given inline where the number appears, and
+`python3 scripts/verify_claims.py` checks all 67 of them against the results on every run.
+`python3 scripts/build_failure_modes_tables.py --check` does the same for the criteria,
+verdicts and model excerpts quoted in P3.
 
 ## Reading order for a reviewer with 30 minutes
 
 1. `claude_run_eval_improvement.md` §1.2 and §1.4 — the two findings the rest depends on
 2. §2.4 — the result, and the control arm that stopped it being written up as a success
-3. `failure_modes.md` — read "This is the second taxonomy" first, then Mode A
+3. `failure_modes.md` §1 — the four modes and the rule for classifying a new failure
 4. `not_done.md`
