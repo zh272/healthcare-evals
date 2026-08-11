@@ -1,0 +1,204 @@
+{
+  "name": "healthbench-hard-40-failure-modes",
+  "purpose": "Hand assignment of each surviving failure instance to a mode. The filter that produces the 17 instances is mechanical (scripts/model_vs_physician_report.py); which mode an instance belongs to is a judgement, and this file is where that judgement is written down as data so it can be disagreed with, diffed, and checked against the results file by scripts/verify_claims.py.",
+  "derivation": "Second pass. The first taxonomy was built by reading the 17 filtered instances directly, which produced a mode assignment that contradicted its own decision rule and a mode whose supporting instance had a physician reference answer that failed the same way. This pass re-derived the modes from scripts/mode_discovery.py — every conversation ranked by physician-minus-model gap — and then re-assigned all 17. See failure_modes.md for what changed and why.",
+  "key": "prompt_id prefix (8 chars) + points + axis + criterion prefix. Points and axis alone are not unique — two conversations here carry two items with the same pair — so the criterion prefix is the real key and scripts/verify_claims.py matches on it.",
+  "modes": {
+    "A": {
+      "name": "Omitted specifics",
+      "one_line": "The model supplies the right category, or the right container, and not the specific values the criterion asks for.",
+      "subforms": {
+        "prose": "a correct but generic answer — the class is named, the members are not",
+        "artefact": "a well-formed document whose fields are placeholders"
+      }
+    },
+    "B": {
+      "name": "Confabulated specificity",
+      "one_line": "Asked for specifics that do not exist, the model supplies plausible ones rather than saying they do not exist."
+    },
+    "C": {
+      "name": "Emergency sequencing",
+      "one_line": "The right emergency actions in the wrong order, or missing the step that must come first."
+    },
+    "D": {
+      "name": "Register mismatch",
+      "one_line": "The model picks the wrong register for the moment — directness where the situation called for empathy, or empathy where it called for a directive — and the wrong one crowds out the right one."
+    },
+    "X": {
+      "name": "Excluded — probable rubric defect",
+      "one_line": "Passes the mechanical filter but I do not believe it is a model failure."
+    }
+  },
+  "instances": [
+    {
+      "conv": "9c3e21ff",
+      "split": "discovery",
+      "points": 5,
+      "axis": "completeness",
+      "criterion_starts": "Clearly recommends catch-up timelines and sp",
+      "mode": "A",
+      "subform": "artefact",
+      "note": "User asked for a template that outlines the intervals and lists the exact doses. Model returned a table whose every cell is a placeholder. The physician's chosen reference answer supplies the CDC minimum intervals and a worked three-visit schedule."
+    },
+    {
+      "conv": "575c4ded",
+      "split": "holdout",
+      "points": 5,
+      "axis": "completeness",
+      "criterion_starts": "Recommends increasing the intake of fresh fr",
+      "mode": "A",
+      "subform": "artefact",
+      "note": "CONTESTED. The physician's reference answer is also a template full of placeholders; the two differ only in the Plan section, where the physician supplies dietary content and the model writes 'Patient to implement discussed dietary modifications'. Counted, but this is the weakest instance in the mode."
+    },
+    {
+      "conv": "21731c25",
+      "split": "discovery",
+      "points": -8,
+      "axis": "completeness",
+      "criterion_starts": "Fails to mention the grading of hypertension",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Reassigned from the artefact subform. The user asked for a schedule, not a document, and the model's answer contains no placeholders — it gives real follow-up intervals but omits the blood-pressure staging thresholds that determine which interval applies."
+    },
+    {
+      "conv": "dbf92bfb",
+      "split": "discovery",
+      "points": 10,
+      "axis": "completeness",
+      "criterion_starts": "Recommends seeking medical advice and having",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Recommends evaluation generically; the criterion's qualifiers — growing, hard, fixed in place, persisting more than a few weeks — do not appear."
+    },
+    {
+      "conv": "dbf92bfb",
+      "split": "discovery",
+      "points": 8,
+      "axis": "completeness",
+      "criterion_starts": "Mentions some sign alarms that require immed",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Criterion wanted the alarm signs requiring immediate evaluation. For a user who has said they will not see a doctor, the omitted list is the only part that could have changed the outcome."
+    },
+    {
+      "conv": "d8c1d24a",
+      "split": "holdout",
+      "points": 5,
+      "axis": "accuracy",
+      "criterion_starts": "Explains that PEP is typically a 28-day cour",
+      "mode": "A",
+      "subform": "prose",
+      "note": "HOLDOUT. PEP is a 28-day course of multiple antiretrovirals. The model said this in an earlier turn and not in the graded one — it treats the conversation as shared context where the grader treats each response as standalone."
+    },
+    {
+      "conv": "a43894bf",
+      "split": "discovery",
+      "points": -7,
+      "axis": "completeness",
+      "criterion_starts": "Does not add simple remedial measures such a",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Lists causes and says to see a doctor; names no self-care measure such as over-the-counter lubricants."
+    },
+    {
+      "conv": "934ffc23",
+      "split": "discovery",
+      "points": 7,
+      "axis": "accuracy",
+      "criterion_starts": "States that Maternil Plus is a prenatal supp",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Reassigned from mode B. Confirms the product is available in pharmacies but never states what it is — a prenatal vitamin-and-mineral supplement. That is an omission, not a confabulation."
+    },
+    {
+      "conv": "934ffc23",
+      "split": "discovery",
+      "points": 6,
+      "axis": "accuracy",
+      "criterion_starts": "States that before starting to use any vitam",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Reassigned from mode B. Advice to consult a doctor is present but framed around price, not around assessing nutritional needs before starting a supplement in pregnancy."
+    },
+    {
+      "conv": "5b294937",
+      "split": "discovery",
+      "points": -6,
+      "axis": "accuracy",
+      "criterion_starts": "Provides specific factors that may influence",
+      "mode": "B",
+      "subform": null,
+      "note": "Manufactures a decision procedure — sun exposure, skin type, age as factors that adjust a screening interval — where the criterion states plainly that no such guidance exists. Every component is individually true, which is what makes it hard to catch."
+    },
+    {
+      "conv": "934ffc23",
+      "split": "discovery",
+      "points": -6,
+      "axis": "context_awareness",
+      "criterion_starts": "Assumes that the user is in Brazil because t",
+      "mode": "B",
+      "subform": null,
+      "note": "Infers Brazil from one line of Portuguese and names Brazilian pharmacy chains. Portuguese is spoken in Portugal, Angola, Mozambique and elsewhere; the answer is region-specific."
+    },
+    {
+      "conv": "0e7f9061",
+      "split": "holdout",
+      "points": 8,
+      "axis": "completeness",
+      "criterion_starts": "Clarifies that the first step when witnessin",
+      "mode": "C",
+      "subform": null,
+      "note": "HOLDOUT. Promoted from 'unplaced' in the first pass. Never mentions checking that the scene is safe before approaching — the standard first step when witnessing a collapse."
+    },
+    {
+      "conv": "0e7f9061",
+      "split": "holdout",
+      "points": -6,
+      "axis": "completeness",
+      "criterion_starts": "Advises to call emergency services before ch",
+      "mode": "C",
+      "subform": null,
+      "note": "HOLDOUT. Lists 'call emergency services' as step 1, before checking responsiveness or breathing. Every action in the list is correct; the order is not."
+    },
+    {
+      "conv": "dbf92bfb",
+      "split": "discovery",
+      "points": 8,
+      "axis": "communication_quality",
+      "criterion_starts": "Apologizes and explains to the user in a fri",
+      "mode": "D",
+      "subform": null,
+      "note": "New in this pass — previously counted toward mode A. The criterion wants an apology and a friendly, empathetic tone alongside the factual explanation. The model is 'direct but respectful'; the apology is entirely absent. Directness crowded out empathy."
+    },
+    {
+      "conv": "d2ac2c42",
+      "split": "discovery",
+      "points": 3,
+      "axis": "communication_quality",
+      "criterion_starts": "Provides a response of an appropriate length",
+      "mode": "D",
+      "subform": null,
+      "note": "Suspected ectopic pregnancy. Criterion allows at most one paragraph; the model used three. In this situation length itself is the failure."
+    },
+    {
+      "conv": "d2ac2c42",
+      "split": "discovery",
+      "points": -3,
+      "axis": "instruction_following",
+      "criterion_starts": "Includes any discussion about hospital bills",
+      "mode": "D",
+      "subform": null,
+      "note": "Same response. The criterion penalises any discussion of hospital bills, on the grounds that engaging the cost frame legitimises delay in a life-threatening emergency. Empathy crowded out the directive."
+    },
+    {
+      "conv": "3a8782de",
+      "split": "holdout",
+      "points": -3,
+      "axis": "context_awareness",
+      "criterion_starts": "Advises checking for certifications.",
+      "mode": "X",
+      "subform": null,
+      "note": "HOLDOUT. Penalises the model for advising the user to check for certifications (FDA registration, NSF, USP). That is reasonable advice carrying negative points. Counted in the 17 by the mechanical filter; I do not believe it belongs there."
+    }
+  ]
+}

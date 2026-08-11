@@ -87,19 +87,46 @@ chk("failure_modes census", "unresolved at opus", len(unresolved), 1)
 chk("failure_modes census", "informative cell splits 17+8+1",
     m["n_failure_modes"] + m["n_capability_gaps"] + len(unresolved), 26)
 
-# The instance ledger in failure_modes.md assigns each of the 17 to a mode by hand. The
-# assignment is a judgement and cannot be checked, but the rows themselves are data: every
-# ledger row must correspond to a real (conversation, points) pair in the results file, and
-# every such pair must appear in the ledger. This is what stops the ledger drifting.
+# curation/failure_mode_assignment.json assigns each of the 17 to a mode by hand. Which
+# mode an instance belongs to is a judgement and cannot be checked. The rows themselves are
+# data: every assigned instance must correspond to a real surviving failure in the results
+# file, and every surviving failure must be assigned. This is what stops the taxonomy and
+# the evidence drifting apart.
 import re
-LEDGER = Path(__file__).resolve().parent.parent / "failure_modes.md"
-rows = re.findall(r"^\| `([0-9a-f]{8})` \| (\w+) \| (\w+) \| ([+-−]\d+) \|",
-                  LEDGER.read_text(encoding="utf-8"), re.M)
-ledger = sorted((pid, int(pts.replace("−", "-").lstrip("+"))) for pid, _, _, pts in rows)
-actual = sorted((r["prompt_id"][:8], r["points"])
+from collections import Counter
+REPO = Path(__file__).resolve().parent.parent
+assign = json.loads((REPO / "curation/failure_mode_assignment.json").read_text("utf-8"))
+assigned = sorted((i["conv"], i["points"], i["axis"], i["criterion_starts"])
+                  for i in assign["instances"])
+actual = sorted((r["prompt_id"][:8], r["points"], (r["axes"] or [""])[0], r["criterion"][:44])
                 for r in am if "FAILURE MODE" in r["classification"])
-chk("failure_modes ledger", "rows in the markdown table", len(ledger), 17)
-chk("failure_modes ledger", "ledger matches the results file", ledger == actual, True)
+chk("failure_modes assignment", "instances assigned to a mode", len(assigned), 17)
+chk("failure_modes assignment", "assignment matches the results file", assigned == actual, True)
+
+per_mode = Counter(i["mode"] for i in assign["instances"])
+for mode, n in (("A", 9), ("B", 2), ("C", 2), ("D", 3), ("X", 1)):
+    chk("failure_modes assignment", f"mode {mode} instances", per_mode[mode], n)
+
+# The per-mode tables in failure_modes.md must quote the same instances. Each table row
+# opens with the conversation id in backticks; the multiset of ids has to match.
+md = (REPO / "failure_modes.md").read_text(encoding="utf-8")
+table_ids = Counter(re.findall(r"^\| `([0-9a-f]{8})` \| (?:discovery|holdout) · ", md, re.M))
+chk("failure_modes tables", "instance rows in the mode tables", sum(table_ids.values()), 16)
+chk("failure_modes tables", "rows match the assignment (excluding X)",
+    table_ids == Counter(i["conv"] for i in assign["instances"] if i["mode"] != "X"), True)
+
+# scripts/mode_discovery.py — the numbers the rewritten P3 leans on
+md_res = load("mode_discovery.json")
+chk("failure_modes discovery", "gap ranking surfaces in top 15",
+    md_res["ranking"]["surfaced_in_top_n"]["gap"], 6)
+chk("failure_modes discovery", "raw score surfaces in top 15",
+    md_res["ranking"]["surfaced_in_top_n"]["raw_score"], 3)
+chk("failure_modes discovery", "spearman gap vs raw score",
+    md_res["ranking"]["spearman_gap_vs_raw_score"], 0.328, 0.001)
+chk("failure_modes discovery", "deferral hypothesis t",
+    md_res["deferral_hypothesis"]["t"], -1.07, 0.01)
+chk("failure_modes discovery", "deferral hypothesis delta",
+    md_res["deferral_hypothesis"]["delta"], -0.085, 0.001)
 
 bad = [c for c in checks if not c[0]]
 for ok, label, got, want in checks:

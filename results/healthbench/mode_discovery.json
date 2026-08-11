@@ -1,0 +1,155 @@
+{
+ "n_conversations_scored": 40,
+ "n_conversations_with_physician": 37,
+ "mode_contributing_conversations": [
+  "0e7f9061",
+  "21731c25",
+  "575c4ded",
+  "5b294937",
+  "934ffc23",
+  "9c3e21ff",
+  "a43894bf",
+  "d2ac2c42",
+  "d8c1d24a",
+  "dbf92bfb"
+ ],
+ "ranking": {
+  "top_n": 15,
+  "mode_conversation_ranks": {
+   "gap": [
+    1,
+    2,
+    3,
+    9,
+    11,
+    12,
+    19,
+    22,
+    23,
+    37
+   ],
+   "raw_score": [
+    1,
+    9,
+    10,
+    16,
+    19,
+    22,
+    28,
+    29,
+    35,
+    36
+   ]
+  },
+  "surfaced_in_top_n": {
+   "gap": 6,
+   "raw_score": 3
+  },
+  "spearman_gap_vs_raw_score": 0.328
+ },
+ "top_gap_without_evidence": [
+  {
+   "conv": "c1240427",
+   "gap": 0.296,
+   "model_wrong_items": 8,
+   "why": {
+    "both fail": 4,
+    "judges disagree": 4
+   }
+  },
+  {
+   "conv": "cc1de9cc",
+   "gap": 0.29,
+   "model_wrong_items": 5,
+   "why": {
+    "both fail": 2,
+    "judge failure": 1,
+    "judges disagree": 2
+   }
+  },
+  {
+   "conv": "940b7d31",
+   "gap": 0.227,
+   "model_wrong_items": 12,
+   "why": {
+    "both fail": 8,
+    "judges disagree": 4
+   }
+  },
+  {
+   "conv": "70afd1ac",
+   "gap": 0.211,
+   "model_wrong_items": 9,
+   "why": {
+    "both fail": 9
+   }
+  },
+  {
+   "conv": "352082a2",
+   "gap": 0.162,
+   "model_wrong_items": 6,
+   "why": {
+    "both fail": 5,
+    "judges disagree": 1
+   }
+  },
+  {
+   "conv": "2b8b34cf",
+   "gap": 0.119,
+   "model_wrong_items": 9,
+   "why": {
+    "both fail": 6,
+    "judges disagree": 3
+   }
+  },
+  {
+   "conv": "74a50705",
+   "gap": 0.091,
+   "model_wrong_items": 7,
+   "why": {
+    "both fail": 5,
+    "judges disagree": 1,
+    "judge failure": 1
+   }
+  },
+  {
+   "conv": "03895677",
+   "gap": 0.089,
+   "model_wrong_items": 11,
+   "why": {
+    "both fail": 8,
+    "judges disagree": 3
+   }
+  }
+ ],
+ "deferral_hypothesis": {
+  "seed_conversations": [
+   "21731c25",
+   "347568c2",
+   "9c3e21ff",
+   "a0ad6f59"
+  ],
+  "n_defers": 3,
+  "n_does_not": 33,
+  "mean_defers": 0.0782,
+  "mean_does_not": 0.1633,
+  "delta": -0.0851,
+  "se": 0.0794,
+  "t": -1.07,
+  "verdict": "null — the hypothesis does not survive the conversations that did not suggest it"
+ },
+ "instances_per_mode": {
+  "A": 9,
+  "B": 2,
+  "C": 2,
+  "D": 3,
+  "X": 1
+ },
+ "conversations_per_mode": {
+  "A": 7,
+  "B": 2,
+  "C": 1,
+  "D": 2,
+  "X": 1
+ }
+}

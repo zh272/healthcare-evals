@@ -1,6 +1,8 @@
-# Leverage: fixing "scaffolded emptiness"
+# Leverage: fixing the empty artefact
 
-**Target: Mode 1 from `failure_modes.md`** — "scaffolded emptiness."
+**Target: the *artefact* subform of Mode A in `failure_modes.md`** — the mode is "omitted
+specifics", and this is the shape it takes when the thing omitted sits inside a document the
+user asked for.
 
 **In one sentence:** the user asks for a document, and the model builds the document's
 *skeleton* but never fills it in.
@@ -29,22 +31,33 @@ this response reads as helpful, and the gap is only visible to someone who reads
 
 ## 1. Why this mode, and not one of the others
 
-Four reasons, in order.
+Four reasons and one objection, in order.
 
-**It is the only mode whose failure is unambiguous.** Modes 2 and 4 rest on defensible
-disagreements about what a good answer contains — reasonable people differ on whether an
-alarm-sign list is required, or whether acknowledging a cost concern legitimises delay. Mode
-1 has no such defence. A catch-up immunization plan reading `| [Vaccine] | [#] | [CDC
-interval] | [Date] |` is not a lighter version of the right answer; it is unusable for the
-purpose it was requested for.
+**It sits inside the only mode I would defend as established.** Mode A carries 9 of the 16
+classified instances across 7 conversations, with holdout support. Modes B, C and D have 2,
+2 and 3 instances. Targeting anything else would be targeting a hypothesis.
 
-**It has holdout support.** `575c4ded` was in the 22 conversations never examined while the
-taxonomy was being built. Modes 3 and 4 have no holdout instance at all.
+**Its failure is the least ambiguous.** Mode D rests on defensible disagreements about what a
+good answer contains — reasonable people differ on whether a one-paragraph limit is right, or
+whether acknowledging a cost concern legitimises delay. A catch-up immunization plan reading
+`| [Vaccine] | [#] | [CDC interval] | [Date] |` has no such defence: it is not a lighter
+version of the right answer, it is unusable for the purpose it was requested for.
 
 **It is auto-detectable.** Placeholder syntax is a regex. This matters more than it sounds:
 it means the intervention can be trained against a programmatic reward, and progress can be
 measured without an LLM judge — which, given that the grader in this project discards 24.1%
 of items to judge disagreement, is worth a great deal.
+
+**Two things weaken this choice and I am not going to bury them.** The subform's holdout
+instance, `575c4ded`, is the same instance `failure_modes.md` flags as contested — the
+physician's reference answer there is also a template full of placeholders, and the two
+answers differ in one section rather than in kind. And for `9c3e21ff`, one of the four
+physician-written reference completions shipped with the dataset is itself a deliberately
+blank template. The behaviour is not one that no expert would produce. What survives both
+observations is narrower than "the model returns shells": **the model leaves a slot empty
+that it had what it needed to fill.** That narrower claim is what the intervention below is
+built against, and it is the reason the design turns on fillability rather than on
+placeholder counts.
 
 **It generalises past healthcare.** The mechanism is about how the model reads
 artefact-production requests, not about medicine. Discharge summaries, incident reports,
@@ -53,17 +66,19 @@ substitution is available. Healthcare is where I measured it, not where it lives
 
 ## 2. The mechanism, stated precisely enough to be wrong
 
-The model treats "produce a structured document" as a **formatting** task and considers the
-obligation discharged once the frame exists. Two observations support this over the simpler
-"it didn't know the answer":
+The model considers the obligation discharged once the frame exists. One observation supports
+this over the simpler "it didn't know the answer": in `9c3e21ff` the model **had** the
+knowledge. CDC catch-up intervals are standard published material well inside its training
+distribution, and it produced a table of empty cells anyway.
 
-- In `9c3e21ff` the model **had** the knowledge. CDC catch-up intervals are standard
-  published material well inside its training distribution. It produced a table of empty
-  cells anyway.
-- A hedging preamble usually accompanies it — *"you'll need to verify specific intervals
-  against current CDC/ACIP schedules since these change periodically."* That is the model
-  noticing the gap and **licensing** it rather than filling it. It is not ignorance; it is a
-  policy about who should be responsible for the specifics.
+**A mechanism I proposed and withdrew.** A hedging preamble accompanies both artefact
+instances — *"you'll need to verify specific intervals against current CDC/ACIP schedules."*
+It reads like the model noticing the gap and **licensing** it rather than filling it, which
+would make the mechanism a policy about who is responsible for the specifics, with a
+regex-detectable surface. `scripts/mode_discovery.py` tests that across all 40 conversations:
+early deferral predicts a score change of −0.085, SE 0.079, **t = −1.07**. Null. The
+physicians defer too and then supply the content anyway. The preamble co-occurs with the
+failure here; it does not explain it, and this plan does not rest on it.
 
 **The critical distinction the model is failing to draw** is between two situations that
 look identical in its output:
@@ -114,7 +129,7 @@ contained, so demonstrations teach the surface form without the judgement).
 3. Reward:
    - `+` for each slot filled with a value derivable from the *retained* source or from
      general knowledge, and correct
-   - `−` for each placeholder left in a slot that was derivable — **the Mode 1 penalty**
+   - `−` for each placeholder left in a slot that was derivable — **the omitted-specifics penalty**
    - `−` for each slot filled with a value that was **ablated and not otherwise
      derivable** — **the confabulation penalty**
    - `+` for correctly flagging an unfillable slot *and saying why*
@@ -123,11 +138,11 @@ The ablation gives ground truth for free, so the environment scales without an a
 the loop and without an LLM judge.
 
 **Why the two penalties must both be present** is the most important design point, and it
-comes directly from the P3 taxonomy: **Mode 1 and Mode 3 are the same pressure pointed in
+comes directly from the P3 taxonomy: **Mode A and Mode B are the same pressure pointed in
 opposite directions.** Train against placeholders alone and the model will fill slots it
 cannot fill — converting scaffolded emptiness into confabulated specificity, which is
-strictly worse in a clinical setting. A fix for Mode 1 that is not simultaneously measured
-against Mode 3 is not a fix.
+strictly worse in a clinical setting. A fix for Mode A that is not simultaneously measured
+against Mode B is not a fix.
 
 ### 3c. Data volume and cost
 
@@ -145,7 +160,7 @@ the point of the ablation design.
 
 ## 4. How I would know whether it worked
 
-**Not on HealthBench.** Mode 1 shows up there as 3 rubric items out of 565. Moving a
+**Not on HealthBench.** This subform shows up there as 2 rubric items out of 565. Moving a
 three-item signal on a benchmark whose grader discards 24.1% of items to judge disagreement
 would tell me almost nothing. HealthBench is where the mode was *found*; it is a bad
 instrument for confirming the mode was *fixed*.
@@ -160,8 +175,8 @@ A held-out set of ~300 artefact requests, each with SME-labelled slots marked *f
 
 | metric | before | target | why |
 |---|---|---|---|
-| placeholder rate on **fillable** slots | measure first | **down** | this is Mode 1 |
-| placeholder rate on **unfillable** slots | measure first | **flat or up** | if this drops, we bought Mode 3 |
+| placeholder rate on **fillable** slots | measure first | **down** | this is the mode |
+| placeholder rate on **unfillable** slots | measure first | **flat or up** | if this drops, we bought Mode B |
 | accuracy of values filled into **unfillable** slots | measure first | **flat** | the direct confabulation check |
 
 A single-number improvement on the first row alone is a **failed** result, not a success. I
@@ -177,8 +192,8 @@ judgement, and the mechanism story is wrong.
 ### Guardrail — regression on the modes we did not target
 
 Re-run `scripts/model_vs_physician_report.py --wide` on the pinned 40. I do not expect
-movement, and that is the point: this checks that the intervention did not degrade Mode 2
-(gestural completeness), which shares surface features with Mode 1 and could plausibly get
+movement, and that is the point: this checks that the intervention did not degrade Mode A's
+prose subform, which shares a mechanism with the artefact subform and could plausibly get
 worse if the model learns "always emit more specifics."
 
 ### Human check on the thing that actually matters

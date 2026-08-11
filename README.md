@@ -36,7 +36,7 @@ export SSL_CERT_FILE=/etc/ssl/cert.pem                # macOS only, if certifica
 | **`selected_evals.md`** | **P1** — which benchmarks, grouped by what they can and cannot measure, and why these were picked |
 | **`claude_run_eval_improvement.md`** | **P2** — critique on top, the improvement in the middle, runnable instructions at the bottom |
 | **`failure_modes.md`** | **P3** — four named failure modes with item-level evidence, and what did not make the cut |
-| **`leverage_finding.md`** | **P4** — how Anthropic could act on Mode 1, including where I don't know how to fix things |
+| **`leverage_finding.md`** | **P4** — how Anthropic could act on Mode A's artefact subform, including where I don't know how to fix things |
 | **`vendor_brief.md`** | **P5** — commissioning brief to extend the eval to 200 items |
 | **`not_done.md`** | The cross-family judge run, and why I chose not to do it |
 
@@ -54,6 +54,8 @@ Working documents, not deliverables: `HANDOFF.md` (session-to-session state),
 | Acceptance test | `scripts/k3_acceptance.py` — three arms, paired, plus the P5 decomposition |
 | Results | `results/healthbench/k3_acceptance.json`, `k3_mechanism.json`, `item_discrimination*.json` |
 | Tests | `python3 -m unittest discover -s tests -q` — 250 tests, offline, no API key |
+| **Failure explorer** | `python3 scripts/build_failure_explorer.py` → `results/healthbench/failure_explorer.html`. All 40 conversations, sortable and filterable: prompt, physician reference answer, both model answers, per-item verdicts from both judges. Open this before reading P3. |
+| **How P3 was derived** | `python3 scripts/mode_discovery.py` — the discovery pass, including the hypothesis it killed. Mode assignments live in `curation/failure_mode_assignment.json`. |
 
 ## Everything else that is free to run
 
@@ -86,5 +88,5 @@ code; the pointer is given inline where the number appears.
 
 1. `claude_run_eval_improvement.md` §1.2 and §1.4 — the two findings the rest depends on
 2. §2.4 — the result, and the control arm that stopped it being written up as a success
-3. `failure_modes.md` — the filter section first, then Modes 1 and 2
+3. `failure_modes.md` — read "This is the second taxonomy" first, then Mode A
 4. `not_done.md`

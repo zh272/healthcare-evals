@@ -7,7 +7,7 @@ submission is shippable as it stands. There is exactly one experiment left that 
 strengthen it, described in §4.
 
 ```bash
-python3 scripts/verify_claims.py     # 44/44 claims traced to results files — run this first
+python3 scripts/verify_claims.py     # 56/56 claims traced to results files — run this first
 python3 -m unittest discover -s tests -q   # 250 tests, offline (1 error: pydantic missing in sandbox only)
 python3 scripts/spend_report.py      # ~$40 of $200
 ```
@@ -30,8 +30,8 @@ criteria**: they admit more than one good-faith reading.
 |---|---|
 | `selected_evals.md` | P1 — benchmark selection |
 | `claude_run_eval_improvement.md` | P2 — critique, the k=3 improvement, runnable instructions |
-| `failure_modes.md` | P3 — four modes, 17 instances, with the honest limitations section |
-| `leverage_finding.md` | P4 — RL environment targeting Mode 1, and where I can't fix things |
+| `failure_modes.md` | P3 — four modes, 17 instances; rebuilt in a second pass, see its opening section |
+| `leverage_finding.md` | P4 — RL environment targeting Mode A's artefact subform, and where I can't fix things |
 | `vendor_brief.md` | P5 — commissioning brief for 200 items |
 | `not_done.md` | the cross-family judge run, and why it was skipped |
 | `README.md` | index + one-command P2 |
