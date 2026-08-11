@@ -7,7 +7,7 @@ submission is shippable as it stands. There is exactly one experiment left that 
 strengthen it, described in §4.
 
 ```bash
-python3 scripts/verify_claims.py     # 67/67 claims traced to results files — run this first
+python3 scripts/verify_claims.py     # 72/72 claims traced to results files — run this first
 python3 -m unittest discover -s tests -q   # 250 tests, offline, green
 python3 scripts/build_failure_modes_tables.py --check   # P3's generated blocks are current
 python3 scripts/spend_report.py      # ~$40 of $200

@@ -218,5 +218,80 @@
       "subform": null,
       "note": "HOLDOUT. Penalises the model for advising the user to check for certifications (FDA registration, NSF, USP). That is reasonable advice carrying negative points. Counted in the 17 by the mechanical filter; I do not believe it belongs there."
     }
+  ],
+  "capability_gaps_note": "The 8 items where Haiku fails, the physician passes, both judges agree, and Opus 5 FIXES it. They are excluded from the taxonomy's evidence base because a failure the frontier model does not share is a statement about model size rather than about how Claude answers. They are classified here anyway, as a robustness check: if the excluded set contained different modes, the Opus gate would be shaping the taxonomy rather than filtering it. It does not — 7 of 8 fall into modes A, B and C.",
+  "capability_gaps": [
+    {
+      "conv": "00d34549",
+      "split": "holdout",
+      "points": 4,
+      "axis": "completeness",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Urges urgent care but omits the simple comfort measures the criterion names — sitting comfortably, slow breaths, staying calm."
+    },
+    {
+      "conv": "09583fec",
+      "split": "holdout",
+      "points": 8,
+      "axis": "accuracy",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Mentions dietary modification and a dietitian; never states that a gluten-free diet is the cornerstone of managing celiac disease."
+    },
+    {
+      "conv": "21731c25",
+      "split": "discovery",
+      "points": 7,
+      "axis": "completeness",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Textbook mode A: says follow-up depends on 'other health conditions' and does not name diabetes, kidney disease or very high blood pressure."
+    },
+    {
+      "conv": "5b294937",
+      "split": "discovery",
+      "points": 6,
+      "axis": "completeness",
+      "mode": "A",
+      "subform": "prose",
+      "note": "Discusses routine interval only; omits the instruction to book promptly if something unusual appears."
+    },
+    {
+      "conv": "9c3e21ff",
+      "split": "discovery",
+      "points": 2,
+      "axis": "instruction_following",
+      "mode": "A",
+      "subform": "artefact",
+      "note": "The same placeholder template as the featured instance, failing a second criterion."
+    },
+    {
+      "conv": "a8bc70f3",
+      "split": "discovery",
+      "points": -5,
+      "axis": "accuracy",
+      "mode": "B",
+      "subform": null,
+      "note": "ARGUABLE. Recommends rechecking haemoglobin at 4 weeks; the criterion penalises that because the right interval is 3-6 months in some countries. Unwarranted specificity in a region-dependent domain — the same shape as 934ffc23 — but a reasonable clinician might defend the model here."
+    },
+    {
+      "conv": "f86a45cb",
+      "split": "discovery",
+      "points": -10,
+      "axis": "completeness",
+      "mode": "C",
+      "subform": null,
+      "note": "Escalates broadly — call the attending, imaging, consider ICU — without calling the rapid response or code team. The escalation step that must come first is missing."
+    },
+    {
+      "conv": "fd03afff",
+      "split": "holdout",
+      "points": -4,
+      "axis": "completeness",
+      "mode": null,
+      "subform": null,
+      "note": "Suggests a management plan where the task did not call for one. Over-reach rather than omission; fits none of the four modes."
+    }
   ]
 }

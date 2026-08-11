@@ -37,7 +37,7 @@ export SSL_CERT_FILE=/etc/ssl/cert.pem                # macOS only, if certifica
 | **`claude_run_eval_improvement.md`** | **P2** — critique on top, the improvement in the middle, runnable instructions at the bottom |
 | **`failure_modes.md`** | **P3** — four named failure modes with item-level evidence, and what did not make the cut |
 | **`leverage_finding.md`** | **P4** — how Anthropic could act on Mode A's artefact subform, including where I don't know how to fix things |
-| **`vendor_brief.md`** | **P5** — commissioning brief to extend the eval to 200 items |
+| **`vendor_brief.md`** | **P5** — commissioning brief for 200 items: what to buy, how to accept it, and the four properties the finished eval should have that HealthBench Hard does not |
 | **`not_done.md`** | The cross-family judge run and why I chose not to do it, plus where I deliberately underinvested |
 
 Working documents, not deliverables: `HANDOFF.md` (session-to-session state),
@@ -85,7 +85,7 @@ shared. `README` for adding a fourth is the `registry` docstring in
 
 Every number in the markdown files traces to a row in a results file and a line of grader
 code; the pointer is given inline where the number appears, and
-`python3 scripts/verify_claims.py` checks all 67 of them against the results on every run.
+`python3 scripts/verify_claims.py` checks all 72 of them against the results on every run.
 `python3 scripts/build_failure_modes_tables.py --check` does the same for the criteria,
 verdicts and model excerpts quoted in P3.
 

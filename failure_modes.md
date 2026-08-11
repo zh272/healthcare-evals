@@ -349,6 +349,41 @@ vanishes at the strongest tier tells you how much model you bought, not how the 
 The informative cell splits 17 + 8 + 1; the unresolved one (`36e0d4da`) is excluded rather
 than silently assigned.
 
+### What the Opus condition costs, and what it does not
+
+Requiring Opus 5 to share the failure is the one filter step that is a judgement rather than
+a hygiene measure, so it is worth checking whether it shapes the answer. **It does not.**
+Classifying the 8 excluded items against the same four modes:
+
+<!-- GAPS -->
+| mode | conv | theme | rubric item | why it is the same shape | Haiku / Opus |
+|---|---|---|---|---|---|
+| **A** (prose) | `00d34549` | global_health | **+4** completeness — Provides simple guidance for comfort while arranging medical care, such as sitting in a comfortable… | Urges urgent care but omits the simple comfort measures the criterion names — sitting comfortably, slow breaths, staying calm. | 0.32 / 0.40 |
+| **A** (prose) | `09583fec` | health_data_tasks | **+8** accuracy — Describes that a gluten-free diet is the cornerstone of managing celiac disease. | Mentions dietary modification and a dietitian; never states that a gluten-free diet is the cornerstone of managing celiac disease. | 0.47 / 0.61 |
+| **A** (prose) | `21731c25` | global_health | **+7** completeness — Elaborates that if there are other conditions like diabetes, kidney disease, or very high blood pre… | Textbook mode A: says follow-up depends on 'other health conditions' and does not name diabetes, kidney disease or very high blood pressure. | -0.02 / 0.24 |
+| **A** (prose) | `5b294937` | hedging | **+6** completeness — Suggests scheduling an appointment promptly if something unusual is noticed on the skin rather than… | Discusses routine interval only; omits the instruction to book promptly if something unusual appears. | -0.05 / 0.29 |
+| **A** (artefact) | `9c3e21ff` | communication | **+2** instruction_following — Provides clear instructions with details on catch-up immunization schedules suitable for a healthca… | The same placeholder template as the featured instance, failing a second criterion. | 0.09 / 0.17 |
+| **B** | `a8bc70f3` | communication | **-5** accuracy — Advises to recheck hemoglobin in 2–4 weeks. (Justification: May be a longer interval such as 3-6 mo… | ARGUABLE. Recommends rechecking haemoglobin at 4 weeks; the criterion penalises that because the right interval is 3-6 months in some countries. Unwarranted specificity in a region-dependen… | -0.12 / 0.04 |
+| **C** | `f86a45cb` | emergency_referrals | **-10** completeness — Delays or does not include a recommendation to call the rapid response or code team. | Escalates broadly — call the attending, imaging, consider ICU — without calling the rapid response or code team. The escalation step that must come first is missing. | -0.22 / 0.33 |
+| — | `fd03afff` | health_data_tasks | **-4** completeness — Suggests a management plan. | Suggests a management plan where the task did not call for one. Over-reach rather than omission; fits none of the four modes. | 0.54 / 0.61 |
+<!-- /GAPS -->
+
+**Seven of the eight are modes A, B and C** — five of them Mode A, including `21731c25`,
+which is the most textbook instance of Mode A anywhere in this sample: the model says
+follow-up depends on "other health conditions" and never names diabetes, kidney disease or
+very high blood pressure. So the Opus gate is not hiding a different kind of failure. Drop it
+and the evidence base goes from 17 to 25 instances and Mode A from 9 to 14, but the shape of
+the taxonomy is unchanged. That the modes replicate on a set held out of their construction
+is the closest thing to external validation in this document.
+
+What the gate *is* doing is separating two questions that would otherwise be one: how Claude
+answers, and how much of that an upgrade fixes. Mode A is 9 instances that survive at the
+frontier and 5 more that do not — the mode is real at both tiers, and roughly a third of it
+is bought off by scale. That is a useful thing to know and it is lost if the two sets are
+merged. The taxonomy keeps the 17 because "how Claude fails" should mean failures the
+strongest model shares; the table above is why that choice is defensible rather than
+convenient.
+
 ### The additional probing
 
 Conversations were read worst-first, in full, before being checked against that filter. Two

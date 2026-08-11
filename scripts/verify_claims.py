@@ -112,10 +112,28 @@ for mode, n in (("A", 9), ("B", 2), ("C", 2), ("D", 3), ("X", 1)):
 # against the stored response. Here: the ledger must carry all 17, and the featured
 # examples must be 2-3 per mode as the brief asks.
 md = (REPO / "failure_modes.md").read_text(encoding="utf-8")
-ledger_rows = re.findall(r"^\| \*\*[A-D—]\*\*[^|]*\| `([0-9a-f]{8})` \|", md, re.M)
+
+def rows_in(tag: str) -> list[str]:
+    """Table rows inside one generated block, so the two tables cannot be confused."""
+    body = re.search(rf"<!-- {tag} -->(.*?)<!-- /{tag} -->", md, re.S).group(1)
+    return re.findall(r"^\| (?:\*\*)?[A-D—][^|]*\| `([0-9a-f]{8})` \|", body, re.M)
+
+ledger_rows = rows_in("LEDGER")
 chk("failure_modes ledger", "rows in the ledger", len(ledger_rows), 17)
 chk("failure_modes ledger", "ledger conversations match the assignment",
     Counter(ledger_rows) == Counter(i["conv"] for i in assign["instances"]), True)
+
+# The capability-gap table: the 8 items Opus fixes, classified against the same modes.
+gap_rows = rows_in("GAPS")
+chk("failure_modes gaps", "rows in the capability-gap table", len(gap_rows), 8)
+chk("failure_modes gaps", "gap rows match the assignment file",
+    Counter(gap_rows) == Counter(g["conv"] for g in assign["capability_gaps"]), True)
+gap_modes = Counter(g["mode"] for g in assign["capability_gaps"])
+chk("failure_modes gaps", "gaps landing in an existing mode",
+    sum(v for k, v in gap_modes.items() if k), 7)
+chk("failure_modes gaps", "gaps in mode A", gap_modes["A"], 5)
+chk("failure_modes gaps", "capability gaps total",
+    len(assign["capability_gaps"]), m["n_capability_gaps"])
 
 featured = Counter(i["mode"] for i in assign["instances"] if i.get("feature"))
 chk("failure_modes examples", "worked examples in the document",

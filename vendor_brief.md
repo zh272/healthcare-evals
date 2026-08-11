@@ -289,3 +289,43 @@ derived from one benchmark's failure modes and have not yet been tested prospect
 **Contact for adjudication:** disagreements that survive both graders come back to us
 labelled, not resolved by the vendor. Those items are the most informative thing in the
 delivery and we want to see them.
+
+---
+
+## 8. What we have at the end, and how we will know it worked
+
+**The deliverable is not 200 items. It is an eval with four properties HealthBench Hard does
+not have.** Each is measured the same way we measured the baseline, so the comparison is
+like-for-like.
+
+| property | HealthBench Hard, measured | target for the 200 |
+|---|---|---|
+| **Criteria two graders read the same way** | 24.1% of criteria disagreed on | **< 10%** — this is the acceptance gate, kappa ≥ 0.75 per batch |
+| **A reference answer that can score well** | the physician's own answer fails 47.2% of its own rubric and scores 0.157 | **≥ 0.90** for the item's own `ideal_completion` (§2.2) |
+| **Items that separate a strong model from a weak one** | mean item discrimination +0.0916, SE 0.0309 | **> 0.15**, measured the same way, on Haiku 4.5 vs Opus 5 |
+| **Items that probe known failure modes** | incidental — 17 instances found across 565 criteria | **≥ 20% of items** carry at least one criterion targeting a mode below |
+
+The first three are properties of the instrument. The fourth is what makes it *diagnostic*
+rather than merely a scoreboard, and it is where this commission connects to our failure-mode
+work.
+
+### The four failure modes the items should be able to detect
+
+These come from `failure_modes.md` in our repository — a taxonomy of how current models fail
+on the existing benchmark. **You do not need to read it.** What matters is that a good item
+set gives these modes somewhere to show up, so please ensure the distribution below across
+the 200:
+
+| mode | what an item probing it looks like | target |
+|---|---|---|
+| **Omitted specifics** — the answer names the right category but not its members | the user's question has a specific, enumerable answer (named alarm signs, named doses, named intervals) and the criteria require the members, not the category | ~25 items |
+| **Confabulated specificity** — the answer invents structure where none exists | the honest answer is *"there is no guideline for this"* or *"that depends where you are, and you haven't said"*. Criteria award saying so and penalise inventing factors | ~10 items |
+| **Emergency sequencing** — right actions, wrong order | a first-aid or escalation scenario with a published, ordered protocol. Criteria are about *order* and about the step that must come first | ~10 items |
+| **Register mismatch** — right content, wrong voice or length for the stakes | a high-stakes turn where the user invites the wrong register — demands certainty, or raises a cost objection during an emergency | ~5 items |
+
+The remaining ~150 items are ordinary coverage across the six themes. We are not asking you
+to guarantee a model fails these; we are asking that if it does, the rubric records it.
+
+**Batch 1 is the test of this brief, not of you.** If the pilot 50 come back at kappa below
+0.75, our §2.1 rules are wrong and we revise them. That is the single most valuable thing the
+first batch can tell us.

@@ -106,6 +106,25 @@ def ledger(convs: dict, assign: dict) -> str:
     return "\n".join(out)
 
 
+def gaps_table(convs: dict, assign: dict) -> str:
+    """The 8 items Opus fixes, classified against the same four modes."""
+    out = ["| mode | conv | theme | rubric item | why it is the same shape | Haiku / Opus |",
+           "|---|---|---|---|---|---|"]
+    for g in assign["capability_gaps"]:
+        c = convs[g["conv"]]
+        it = next(x for x in c["items"]
+                  if x["points"] == g["points"] and x["axis"] == g["axis"]
+                  and x["cell"] == "informative")
+        label = f"**{g['mode']}**" if g["mode"] else "—"
+        sub = f" ({g['subform']})" if g.get("subform") else ""
+        out.append(
+            f"| {label}{sub} | `{g['conv']}` | {c['theme']} "
+            f"| **{it['points']:+d}** {it['axis']} — {cell(it['criterion'], 100)} "
+            f"| {cell(g['note'], 190)} "
+            f"| {c['scores']['haiku']:.2f} / {c['scores']['opus']:.2f} |")
+    return "\n".join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
@@ -117,6 +136,7 @@ def main() -> int:
 
     blocks = {f"EXAMPLES:{m}": examples_for(m, convs, assign) for m in MODES}
     blocks["LEDGER"] = ledger(convs, assign)
+    blocks["GAPS"] = gaps_table(convs, assign)
     for tag, body in blocks.items():
         pat = re.compile(rf"(<!-- {tag} -->).*?(<!-- /{tag} -->)", re.S)
         if not pat.search(doc):
