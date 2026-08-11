@@ -54,7 +54,7 @@ Working documents, not deliverables: `HANDOFF.md` (session-to-session state),
 | Acceptance test | `scripts/k3_acceptance.py` — three arms, paired, plus the P5 decomposition |
 | Results | `results/healthbench/k3_acceptance.json`, `k3_mechanism.json`, `item_discrimination*.json` |
 | Tests | `python3 -m unittest discover -s tests -q` — 250 tests, offline, no API key |
-| **Failure explorer** | `python3 scripts/build_failure_explorer.py` → `results/healthbench/failure_explorer.html`. All 40 conversations, sortable and filterable: prompt, physician reference answer, both model answers, per-item verdicts from both judges. Open this before reading P3. |
+| **Failure explorer** | **Open `results/healthbench/failure_explorer.html`** — it is checked in, no build step. All 40 conversations, sortable and filterable: prompt, physician reference answer, both model answers, per-item verdicts from both judges. Open this before reading P3. Rebuilding it (`scripts/build_failure_explorer.py`) needs the dataset downloaded first. |
 | **How P3 was derived** | `python3 scripts/mode_discovery.py` — the discovery pass, including the hypothesis it killed. Mode assignments live in `curation/failure_mode_assignment.json`. |
 
 ## Everything else that is free to run

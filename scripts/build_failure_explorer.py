@@ -118,6 +118,14 @@ def axis_of(item: dict) -> str:
 
 
 def build() -> dict:
+    if not DATA.exists():
+        raise SystemExit(
+            f"[explorer] {DATA.relative_to(REPO)} is missing.\n"
+            "  The benchmark data is not redistributed in this repo. Fetch it (free, network\n"
+            "  only) with:\n"
+            "      python3 scripts/download_healthbench.py --subset hard\n"
+            "  You only need this to REBUILD the explorer. The built page is checked in at\n"
+            "  results/healthbench/failure_explorer.html — just open it.")
     dataset = {}
     for line in DATA.read_text(encoding="utf-8").splitlines():
         if line.strip():
